@@ -1,0 +1,11 @@
+# Don't reformat the imported app (AGENTS.md: edit apps/medsophia only in patches that say so), assets,
+# agent-instruction/planning docs, or generated files.
+apps/medsophia
+brand
+docs
+AGENTS.md
+CLAUDE.md
+README.md
+node_modules
+dist
+package-lock.json

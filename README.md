@@ -25,11 +25,26 @@ maa42-website/
 ```bash
 nvm use            # Node 20+
 npm install        # installs both apps
-npm run dev:web    # marketing site  → http://localhost:5173
-npm run dev:app    # MedSophia app   → http://localhost:3000   (needs apps/medsophia/.env — see .env.example there)
+npm run dev        # starts BOTH: marketing site (:5173) + MedSophia app/server (:3000)
+npm run dev:web    # marketing site only → http://localhost:5173
+npm run dev:app    # MedSophia app only  → http://localhost:3000   (needs apps/medsophia/.env — see .env.example there)
 npm run build      # builds both
-npm run lint       # type-checks both
+npm run lint       # type-checks both + ESLint (incl. jsx-a11y & react-hooks rules) for apps/web
+npm run format     # Prettier (config: .prettierrc; apps/medsophia and docs/ are ignored)
 ```
+
+### Dev proxy
+
+While developing, the web dev server (`:5173`) forwards `/app/*` and `/api/*` to the MedSophia server on `http://localhost:3000`
+(configured in `apps/web/vite.config.ts`). So with `npm run dev` running, `http://localhost:5173/app/` and
+`http://localhost:5173/api/health` work from the marketing site's origin, with no env vars and no CORS. This mirrors the
+production layout (one domain; see `docs/03-architecture.md`). The proxy is dev-only. If the app server isn't running, those
+paths return a proxy error — start it with `npm run dev:app` (or just use `npm run dev`).
+
+### CI
+
+`.github/workflows/ci.yml` runs on every pull request (and pushes to `main`) with Node 20: `npm ci` → `npm run lint` → `npm run build`.
+PRs use `.github/pull_request_template.md`, which embeds the Definition of done from `AGENTS.md`.
 
 > The app needs `GROQ_API_KEY` (Sophia) and Firebase config to be fully functional. The marketing site needs no secrets.
 

@@ -1,6 +1,6 @@
 # PATCH-00 — Bootstrap, tooling & CI
 
-**Status:** `todo`  ·  **Branch:** `patch/00-bootstrap`  ·  **Size:** S  ·  **Depends on:** —
+**Status:** `review`  ·  **Branch:** `patch/00-bootstrap`  ·  **Size:** S  ·  **Depends on:** —
 
 ## Goal
 Make the repo pleasant and safe to work in: run everything with one command, format/lint consistently, CI on every PR.
@@ -27,12 +27,12 @@ Make the repo pleasant and safe to work in: run everything with one command, for
 6. Configure Vite dev proxy in `apps/web` so `/app` and `/api` forward to `http://localhost:3000` (used by PATCH-03).
 
 ## Acceptance criteria
-- [ ] `npm run dev` starts both apps
+- [x] `npm run dev` starts both apps
 - [ ] CI workflow green on a PR
-- [ ] `npm run lint` includes ESLint a11y rules for web
-- [ ] Proxy configured (documented in README)
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] `npm run lint` includes ESLint a11y rules for web
+- [x] Proxy configured (documented in README)
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash

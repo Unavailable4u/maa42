@@ -3,14 +3,25 @@
   "private": true,
   "version": "0.1.0",
   "description": "Maa42 marketing website + MedSophia app (monorepo)",
-  "workspaces": ["apps/*"],
-  "engines": { "node": ">=20" },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "dev": "concurrently -k -n web,app -c cyan,magenta \"npm:dev:web\" \"npm:dev:app\"",
     "dev:web": "npm run dev -w apps/web",
     "dev:app": "npm run dev -w apps/medsophia",
     "build:web": "npm run build -w apps/web",
     "build:app": "npm run build -w apps/medsophia",
     "build": "npm run build:web && npm run build:app",
-    "lint": "npm run lint -w apps/web && npm run lint -w apps/medsophia"
+    "lint": "npm run lint -w apps/web && npm run lint -w apps/medsophia",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.2"
   }
 }
