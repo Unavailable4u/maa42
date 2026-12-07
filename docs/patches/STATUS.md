@@ -1,0 +1,30 @@
+# Patch status board
+
+Update this file in every patch PR. Statuses: `todo` · `in-progress` · `review` · `done` · `blocked`.
+
+| Patch | Title | Size | Depends on | Status | Branch / PR |
+|---|---|---|---|---|---|
+| [00](PATCH-00-bootstrap.md) | Bootstrap, tooling & CI | S | — | `todo` | |
+| [01](PATCH-01-design-system.md) | Design system & UI primitives | M | PATCH-00 | `todo` | |
+| [02](PATCH-02-layout-shell.md) | Layout shell: header, footer, SEO helper, 404 | M | PATCH-01 | `todo` | |
+| [03](PATCH-03-integrate-medsophia-app.md) | Integrate the MedSophia app at /app (single deployable site) | L | PATCH-00 | `todo` | |
+| [04](PATCH-04-home-hero.md) | Home page: hero | M | PATCH-01, PATCH-02 | `todo` | |
+| [05](PATCH-05-home-sections.md) | Home page: tabs, bento, scenarios, safety, how-it-works, CTA | L | PATCH-04 | `todo` | |
+| [06](PATCH-06-app-launch-blockers.md) | MedSophia app: launch blockers & honesty fixes | L | PATCH-03 | `todo` | |
+| [07](PATCH-07-product-hub-sophia.md) | Product overview + Sophia page | M | PATCH-05 | `todo` | |
+| [08](PATCH-08-product-feature-pages.md) | Recovery Tracker, Care Circle & MaterniBot pages | L | PATCH-07 | `todo` | |
+| [09](PATCH-09-trust-pages.md) | Safety, About & FAQ pages | M | PATCH-05 | `todo` | |
+| [10](PATCH-10-contact-and-leads.md) | Contact, early access & lead capture | M | PATCH-02 | `todo` | |
+| [11](PATCH-11-legal-pages.md) | Privacy, Terms & Medical Disclaimer | S | PATCH-02 | `todo` | |
+| [12](PATCH-12-i18n-bangla.md) | Internationalisation (English + বাংলা) | M | PATCH-09 | `todo` | |
+| [13](PATCH-13-seo-analytics-prerender.md) | SEO, prerendering, analytics & performance | M | PATCH-09 | `todo` | |
+| [14](PATCH-14-a11y-qa.md) | Accessibility, responsive & end-to-end QA | M | PATCH-10, PATCH-11 | `todo` | |
+| [15](PATCH-15-deploy-launch.md) | Deploy & launch | M | all | `todo` | |
+
+## Suggested order
+`00 → 01 → 02 → 03 → 06 → 04 → 05 → 07 → 08 → 09 → 10 → 11 → 12 (optional for v1) → 13 → 14 → 15`
+
+(03 and 06 are early on purpose: the app is the main focus and must be safe before the site promotes it.)
+
+## Backlog (phase 2, not planned yet)
+Blog/Resources (`/resources`), For clinics (`/for-clinics`), Press kit, Careers, PWA install guide, Changelog, real photography & video, Bangla for the app itself.

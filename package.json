@@ -1,0 +1,16 @@
+{
+  "name": "maa42-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Maa42 marketing website + MedSophia app (monorepo)",
+  "workspaces": ["apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:app": "npm run dev -w apps/medsophia",
+    "build:web": "npm run build -w apps/web",
+    "build:app": "npm run build -w apps/medsophia",
+    "build": "npm run build:web && npm run build:app",
+    "lint": "npm run lint -w apps/web && npm run lint -w apps/medsophia"
+  }
+}

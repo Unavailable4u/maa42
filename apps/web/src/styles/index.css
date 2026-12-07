@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory-50 text-ink-900 font-sans antialiased; }
+  :focus-visible { outline: 3px solid var(--color-coral-500); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
