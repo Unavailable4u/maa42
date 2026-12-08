@@ -1,6 +1,6 @@
 # PATCH-08 — Recovery Tracker, Care Circle & MaterniBot pages
 
-**Status:** `todo`  ·  **Branch:** `patch/08-product-feature-pages`  ·  **Size:** L  ·  **Depends on:** PATCH-07
+**Status:** `review`  ·  **Branch:** `patch/08-product-feature-pages`  ·  **Size:** L  ·  **Depends on:** PATCH-07
 
 ## Goal
 The remaining three feature pages.
@@ -28,7 +28,7 @@ The remaining three feature pages.
 - [ ] Each claim traceable to app code or LinkedIn text
 - [ ] MaterniBot page has no price/specs/hardware claims unless D3 answered
 - [ ] All pages pass a11y + responsive checks
-- [ ] `npm run lint` and `npm run build` pass
+- [x] `npm run lint` and `npm run build` pass
 - [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify

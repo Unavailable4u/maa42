@@ -3,11 +3,22 @@ import { CalendarDays, Check, CircleCheck, House, MessageCircle, Sparkles, Users
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
 import type { HeroPhoneContent } from '@/content/home';
 
-/** 42-day progress ring. The number and text carry the meaning; the arc is a graphic (it "draws" on load). */
-function ProgressRing({ day, total }: { day: number; total: number }) {
+/**
+ * 42-day progress ring. The number and text carry the meaning; the arc is a graphic (it "draws" on load).
+ * Exported for reuse (the tracker page passes a larger `className`, keeping `-rotate-90` so the arc starts at the top).
+ */
+export function ProgressRing({
+  day,
+  total,
+  className = 'size-14 shrink-0 -rotate-90',
+}: {
+  day: number;
+  total: number;
+  className?: string;
+}) {
   const reduce = useReducedMotion();
   return (
-    <svg aria-hidden focusable="false" viewBox="0 0 64 64" className="size-14 shrink-0 -rotate-90">
+    <svg aria-hidden focusable="false" viewBox="0 0 64 64" className={className}>
       <circle cx={32} cy={32} r={26} fill="none" strokeWidth={7} className="stroke-ivory-200" />
       <motion.circle
         cx={32}

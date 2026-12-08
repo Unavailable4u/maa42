@@ -1,19 +1,38 @@
 import type { ReactNode } from 'react';
+import { Badge } from '@/components/ui/Badge';
 import { PillButton } from '@/components/ui/PillButton';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { site } from '@/content/site';
 
-export function Hero({ title, text }: { title: string; text: string }) {
+type HeroProps = {
+  title: string;
+  text: string;
+  /** Small label above the title, e.g. "Prototype". */
+  badge?: string;
+  /** Overrides the default "Open the app · Beta" button with an internal link. */
+  cta?: { label: string; to: string };
+};
+
+export function Hero({ title, text, badge, cta }: HeroProps) {
   return (
     <Section>
+      {badge && (
+        <p className="mb-5 text-center">
+          <Badge tone="coral">{badge}</Badge>
+        </p>
+      )}
       <SectionHeading as="h1" align="center" description={text}>
         {title}
       </SectionHeading>
       <div className="mt-8 text-center">
-        <PillButton to={site.appCta.to} external>
-          {site.appCta.label}
-        </PillButton>
+        {cta ? (
+          <PillButton to={cta.to}>{cta.label}</PillButton>
+        ) : (
+          <PillButton to={site.appCta.to} external>
+            {site.appCta.label}
+          </PillButton>
+        )}
       </div>
     </Section>
   );
