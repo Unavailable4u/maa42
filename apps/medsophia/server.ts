@@ -1,4 +1,5 @@
 import express from "express";
+import { detectRedFlag, URGENT_REPLY } from "./src/utils/redFlags";
 import fs from "fs";
 import path from "path";
 import dotenv from "dotenv";
@@ -113,10 +114,15 @@ app.post("/api/chat", async (req, res) => {
       return res.status(400).json({ error: "Message is required" });
     }
 
+    const flag = detectRedFlag(String(message));
+    if (flag) {
+      return res.json({ reply: URGENT_REPLY[flag] });
+    }
+
     const stage = describeStage(profile);
     const name = profile?.name ? ` ${profile.name}` : "";
 
-    const systemInstruction = `You are Sophia, an empathetic, supportive AI maternal companion. You do not diagnose, and you never claim to have alerted or contacted anyone for MedSophia Maa42.
+    const systemInstruction = `You are Sophia, an empathetic, supportive AI maternal companion for MedSophia Maa42. You do not diagnose, and you never claim to have alerted or contacted anyone.
 The user${name} is currently at ${stage.label}${
       profile?.isPostpartum
         ? ", in their 42-day golden postpartum recovery (Maa42)"
@@ -158,7 +164,7 @@ Keep responses concise, beautifully structured, and avoid medical jargon without
       reply = profile?.isPostpartum
         ? `${opener} Mild cramping or pelvic pressure this early in recovery is often your uterus contracting back down (afterpains) — this is normal, especially while breastfeeding.
 
-**Triage Status**: Low Risk / Routine Monitoring (No red flags detected. Rest recommended).
+**Triage Status**: Low Risk / Routine Monitoring.
 
 **Step-by-Step Relief Guide**:
 1. **Warmth**: A warm compress on your lower abdomen can ease afterpain cramping.
@@ -166,7 +172,7 @@ Keep responses concise, beautifully structured, and avoid medical jargon without
 3. **Rest lying down**: Lying flat for a while can reduce pelvic pressure between feeds.`
         : `${opener} Pelvic pressure at this stage is often caused by the growing uterus and shifting ligaments (like round ligaments). Let's make sure you're safe and comfortable.
 
-**Triage Status**: Low Risk / Routine Monitoring (No red flags detected. Rest recommended).
+**Triage Status**: Low Risk / Routine Monitoring.
 
 **Step-by-Step Relief Guide**:
 1. **Change Positions**: Lie down on your left side to improve blood flow to the uterus and relieve pelvic load.

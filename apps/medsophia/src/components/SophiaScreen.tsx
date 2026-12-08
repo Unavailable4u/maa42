@@ -1,3 +1,4 @@
+import { detectRedFlag, URGENT_REPLY } from "../utils/redFlags";
 import { BetaNote } from "./BetaNote";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -85,6 +86,22 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
 
     setMessages((prev) => [...prev, userMsg]);
     setInputText("");
+    // Checked on the device first, so urgent replies don't depend on the network or the AI.
+    const flag = detectRedFlag(textToSend);
+    if (flag) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `sophia-${Date.now()}`,
+          sender: "sophia",
+          text: URGENT_REPLY[flag],
+          timestamp: userMsg.timestamp,
+          triage: { status: "Seek care now", description: "Contact a person now.", level: "high" },
+        },
+      ]);
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -115,11 +132,6 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
         data.reply ||
         "I am here to support you. Let's make sure you're feeling rested and cared for today.";
 
-      const isUrgent =
-        textToSend.toLowerCase().includes("bleed") ||
-        textToSend.toLowerCase().includes("severe") ||
-        textToSend.toLowerCase().includes("leak");
-
       const botMsg: ChatMessage = {
         id: `sophia-${Date.now()}`,
         sender: "sophia",
@@ -128,14 +140,6 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
           hour: "2-digit",
           minute: "2-digit",
         }),
-        triage: isUrgent
-          ? {
-              status: "Talk to your doctor",
-              description:
-                "Please reach out to your doctor or call your local emergency number.",
-              level: "high",
-            }
-          : undefined,
       };
 
       setMessages((prev) => [...prev, botMsg]);

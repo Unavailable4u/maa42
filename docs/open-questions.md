@@ -10,7 +10,7 @@
 - Emergency number (D5).
 - Remove demo care-team entries already seeded into existing accounts.
 
-## Sophia urgent-message detection (found in PATCH-07)
-- The app flags only "bleed", "severe" and "leak". Fever, reduced baby movement and self-harm thoughts are not flagged.
-- Prepared fallback replies can say "No red flags detected" without checking for them.
-- Fix before launch, with clinician review.
+## Sophia urgent-message detection
+- Fixed: `src/utils/redFlags.ts` checks messages on the device and the server before the AI is used.
+- Open: clinician review of phrases and replies; English only (no Bangla or Banglish); keyword matching will miss some wording.
+- Open: add a verified crisis line to the self-harm reply.
