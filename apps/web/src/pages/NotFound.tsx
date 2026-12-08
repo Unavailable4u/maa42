@@ -1,12 +1,12 @@
-import { site } from '@/content/site';
 import { PillButton } from '@/components/ui/PillButton';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { useContent } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
-/** 404 — warm copy (docs/01 §7.12). Used by the router for every unknown URL. Copy lives in content/site.ts. */
+/** 404 — warm copy (docs/01 §7.12). Used by the router for every unknown URL. Copy lives in content/<locale>/site.ts. */
 export default function NotFound() {
-  const c = site.notFound;
+  const c = useContent().site.notFound;
   return (
     <>
       <Seo title={c.seoTitle} description={c.seoDescription} noindex />

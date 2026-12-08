@@ -29,6 +29,32 @@
   }
 }
 
+/* Bangla typography (PATCH-12). Bangla letters carry marks above and below the line, so every size gets more room,
+   and letter spacing is removed because it pulls the joined letters apart. Hind Siliguri comes from --font-sans. */
+html:lang(bn) {
+  --text-display: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  --text-display--line-height: 1.3;
+  --text-h2: clamp(1.875rem, 1.4rem + 1.2vw, 2.5rem);
+  --text-h2--line-height: 1.4;
+  --text-lead--line-height: 1.8;
+  --text-body--line-height: 1.8;
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.7;
+  --text-lg--line-height: 1.7;
+  --text-xl--line-height: 1.6;
+  --text-2xl--line-height: 1.5;
+  --text-4xl--line-height: 1.35;
+  --leading-tight: 1.45;
+  --leading-snug: 1.55;
+  --leading-relaxed: 1.8;
+  --tracking-tight: 0em;
+  --tracking-widest: 0em;
+}
+/* Numbered lists drawn by the browser use Bangla digits too. */
+html:lang(bn) :is(.localized-list, .legal-contents) {
+  list-style-type: bengali;
+}
+
 /* Printing a legal page: keep the document, drop the header, footer and bottom bar around it. */
 @media print {
   div:has(> main .legal-doc) > :not(main) {

@@ -6,9 +6,11 @@ import { Container } from '@/components/ui/Container';
 import { PillButton } from '@/components/ui/PillButton';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import type { Sections } from '@/content/home';
+import type { Sections } from '@/content/en/home';
+import { useI18n } from '@/lib/i18n';
 
 export function HowItWorks({ title, steps }: Sections['how']) {
+  const { num } = useI18n();
   return (
     <Section id="how" aria-labelledby="how-title">
       <SectionHeading id="how-title" align="center">
@@ -18,7 +20,7 @@ export function HowItWorks({ title, steps }: Sections['how']) {
         {steps.map((s, i) => (
           <Card as="li" key={s.title}>
             <span aria-hidden className="text-h2 font-extrabold text-coral-700">
-              {i + 1}
+              {num(i + 1)}
             </span>
             <h3 className="mt-3 text-xl font-bold text-teal-900">{s.title}</h3>
             <p className="mt-2 text-ink-600">{s.text}</p>

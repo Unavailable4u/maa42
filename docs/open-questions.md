@@ -90,3 +90,18 @@ Notes:
 - Added outside the listed scope: `components/legal/LegalPage.tsx`, print rules in `styles/index.css`, three routes in `App.tsx`, `docs/legal-checklist.md`.
 - Follow-up left by PATCH-10: the consent sentence now mentions the Privacy Policy, the forms link to it and `CONSENT_VERSION` is `2026-12-08`.
 - Draft pages are `noindex`.
+
+## English and Bangla (PATCH-12)
+Content files named in the sections above are now in `content/en/`, and settings such as the public email are in `content/config.ts`.
+
+Before Bangla can go live (`docs/translation-review.md`):
+- Name a native Bangla speaker and a clinician. All sections are unreviewed.
+- Counsel (D12): review the Bangla legal pages and consent sentence, and say which language wins if the two differ.
+
+Owner to answer:
+- A lead record stores `CONSENT_VERSION` but not the language the person agreed in. Add it in `apps/medsophia/leads.ts` before Bangla goes live?
+- The app and the share image (Open Graph) are in English only. Is a Bangla website acceptable while Sophia's urgent-word check does not catch Bangla or Banglish?
+
+Follow-ups:
+- A comment in `apps/medsophia/leads.ts` still points to `content/contact.ts` (now `content/en/contact.ts`). Not edited: the app is out of scope.
+- PATCH-13: prerendering and the sitemap must include `/bn` only when the review gate is open.

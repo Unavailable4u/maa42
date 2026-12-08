@@ -4,9 +4,8 @@ import { EarlyAccess } from '@/components/home/Closing';
 import { Block, Hero, List } from '@/components/product/blocks';
 import { Card } from '@/components/ui/Card';
 import { PillButton } from '@/components/ui/PillButton';
-import { sections } from '@/content/home';
-import { safety as s } from '@/content/safety';
-import { site } from '@/content/site';
+import { config } from '@/content/config';
+import { useContent } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 function Points({ items }: { items: { title: string; text: string }[] }) {
@@ -23,7 +22,8 @@ function Points({ items }: { items: { title: string; text: string }[] }) {
 }
 
 function ReportButton() {
-  const email: string = site.email;
+  const { safety: s } = useContent();
+  const email: string = config.email;
   if (email) {
     return (
       <PillButton to={`mailto:${email}?subject=${encodeURIComponent(s.report.emailSubject)}`}>
@@ -31,9 +31,9 @@ function ReportButton() {
       </PillButton>
     );
   }
-  if (!site.social.linkedin) return null;
+  if (!config.social.linkedin) return null;
   return (
-    <PillButton to={site.social.linkedin} target="_blank">
+    <PillButton to={config.social.linkedin} target="_blank">
       {s.report.linkedinLabel}
       <span className="sr-only"> {s.report.newTab}</span>
     </PillButton>
@@ -41,6 +41,7 @@ function ReportButton() {
 }
 
 export default function Safety() {
+  const { site, sections, safety: s } = useContent();
   return (
     <>
       <Seo {...site.seo.pages['/safety']} />

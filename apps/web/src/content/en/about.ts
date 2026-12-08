@@ -32,7 +32,7 @@ export const about = {
     paragraphs: [] as string[],
     // Development only: Vite replaces DEV with `false` in production, so this text is not even bundled.
     placeholder: import.meta.env.DEV
-      ? '[OWNER TO WRITE] The founding story, 150–250 words, in the founders’ own words. Add it to `story.paragraphs` in content/about.ts. This box shows in development only.'
+      ? '[OWNER TO WRITE] The founding story, 150–250 words, in the founders’ own words. Add it to `story.paragraphs` in content/en/about.ts. This box shows in development only.'
       : '',
   },
 
@@ -46,7 +46,7 @@ export const about = {
     ],
   },
 
-  team: { title: 'The team', linkedinLabel: 'LinkedIn profile of' },
+  team: { title: 'The team', linkedinLabel: (name: string) => `LinkedIn profile of ${name} (opens in a new tab)` },
 
   // Verified dates only. Add a milestone only with a date that can be proven.
   timeline: {

@@ -1,7 +1,7 @@
 // Privacy Policy draft. Every statement about data must match the code. Re-check these when they change:
 // apps/medsophia/{server.ts, leads.ts, firestore.rules, index.html, public/sw.js},
 // src/hooks/*, src/components/{AuthModal, SophiaScreen, CareCircleScreen, CareTeamModal, BotScreen, BetaNote}.tsx
-// and apps/web/src/content/contact.ts. Decision D7: processors are named here and not on marketing pages.
+// and apps/web/src/content/en/contact.ts. Decision D7: processors are named here and not on marketing pages.
 import type { LegalDoc } from '.';
 
 export const privacy: LegalDoc = {

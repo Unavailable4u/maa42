@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { site } from '@/content/site';
 import { Logo } from '@/components/ui/Logo';
 import { PillButton } from '@/components/ui/PillButton';
 import { cx } from '@/components/ui/cx';
+import { useContent } from '@/lib/i18n';
 import { EmergencyStrip } from './EmergencyStrip';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -15,6 +15,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
  */
 export function MobileMenu({ dark }: { dark: boolean }) {
   const { pathname } = useLocation();
+  const { site, ui } = useContent();
   // Open only on the route where it was opened: navigating (links, back button) closes it without an effect.
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === pathname;
@@ -88,7 +89,7 @@ export function MobileMenu({ dark }: { dark: boolean }) {
     <>
       <button
         type="button"
-        aria-label="Open menu"
+        aria-label={ui.openMenu}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={dialogId}
@@ -104,18 +105,18 @@ export function MobileMenu({ dark }: { dark: boolean }) {
       <dialog
         ref={dialogRef}
         id={dialogId}
-        aria-label="Menu"
+        aria-label={ui.menu}
         onClose={close}
         className="m-0 h-dvh max-h-none w-dvw max-w-none overflow-y-auto border-0 bg-teal-950 p-0 text-white backdrop:bg-transparent open:animate-fade-in"
       >
         <div className="flex min-h-full flex-col px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))]">
           <div className="flex h-16 shrink-0 items-center justify-between">
-            <Link to="/" onClick={close} aria-label="Maa42 home" className="inline-flex min-h-11 items-center">
+            <Link to="/" onClick={close} aria-label={ui.homeLink} className="inline-flex min-h-11 items-center">
               <Logo variant="light" />
             </Link>
             <button
               type="button"
-              aria-label="Close menu"
+              aria-label={ui.closeMenu}
               onClick={close}
               className="grid size-11 place-items-center rounded-full text-white transition-colors hover:bg-white/10"
             >
@@ -123,7 +124,7 @@ export function MobileMenu({ dark }: { dark: boolean }) {
             </button>
           </div>
 
-          <nav aria-label="Mobile" className="mt-6 flex-1">
+          <nav aria-label={ui.mobileNav} className="mt-6 flex-1">
             <ul className="space-y-1">
               <li>
                 <p className="mb-1 text-sm font-bold uppercase tracking-widest text-coral-300">{product.label}</p>

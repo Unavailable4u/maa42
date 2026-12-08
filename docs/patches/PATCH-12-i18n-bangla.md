@@ -1,6 +1,6 @@
 # PATCH-12 — Internationalisation (English + বাংলা)
 
-**Status:** `todo`  ·  **Branch:** `patch/12-i18n-bangla`  ·  **Size:** M  ·  **Depends on:** PATCH-09
+**Status:** `review`  ·  **Branch:** `patch/12-i18n-bangla`  ·  **Size:** M  ·  **Depends on:** PATCH-09
 
 ## Goal
 Bangla version of the site without duplicating components.
@@ -22,11 +22,19 @@ Bangla version of the site without duplicating components.
 4. Bangla typography: Hind Siliguri (self-hosted), larger line-height; verify layouts with longer strings.
 
 ## Acceptance criteria
-- [ ] Switching language works on every page
-- [ ] Unreviewed Bangla never ships by default
-- [ ] No layout breakage in Bangla
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] Switching language works on every page
+- [x] Unreviewed Bangla never ships by default
+- [x] No layout breakage in Bangla
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+
+## Decisions (put these in the PR)
+- **No i18n library.** There are two languages, the language comes from the URL and the copy is already structured TypeScript. A small context gives type-checked dictionaries with no new runtime code to maintain; react-i18next would mean flattening the copy into string keys.
+- **Routing:** the router uses `basename="/bn"`, so every internal link stays in the current language. Switching is a full page load that keeps path, query and `#section`.
+- **Review gate:** one flag per dictionary section (`content/bn/review.ts`), checked at build time. Unless all are signed off, the Bangla copy is not in the bundle and `/bn` is a 404 page.
+- **New dependency:** `@fontsource/hind-siliguri`, to self-host the Bangla font the design asks for.
+- The legal pages are translated too, so that "switching works on every page". `/design` stays in English.
+- Non-translated settings moved to `content/config.ts`. `npm run lint` now also runs `scripts/check-i18n.mjs`.
 
 ## Verify
 ```bash

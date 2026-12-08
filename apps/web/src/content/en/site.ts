@@ -1,10 +1,6 @@
-// Single source of truth for site-wide content. Keep copy OUT of components (see docs/04-content-and-claims.md).
-
-const beta = true;
-// The MedSophia app is part of this repo and mounted at /app (PATCH-03). Override in dev with VITE_APP_URL.
-const appUrl = (import.meta.env.VITE_APP_URL as string | undefined) ?? '/app/';
-// Public origin of the marketing site. Used for canonical + Open Graph absolute URLs (lib/seo.tsx).
-const siteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://maa42.com').replace(/\/+$/, '');
+// Site-wide English copy. Keep copy OUT of components (see docs/04-content-and-claims.md).
+// URLs and switches that do not change with the language are in content/config.ts.
+import { config } from '../config';
 
 // Shared by the header "Product" dropdown and the footer. `description` is only shown in the dropdown.
 const productLinks = [
@@ -13,7 +9,7 @@ const productLinks = [
   { label: 'Recovery Tracker', to: '/product/recovery-tracker', description: 'A gentle 42-day roadmap' },
   { label: 'Care Circle', to: '/product/care-circle', description: 'Share updates with family and your own doctor' },
   { label: 'MaterniBot', to: '/product/maternibot', description: 'A companion for reminders and symptom logs' },
-] as const;
+];
 
 export type PageMeta = {
   /** Page title. `<Seo>` appends " | Maa42" unless the title already contains "Maa42". Keep ≤ 60 characters in total. */
@@ -24,16 +20,11 @@ export type PageMeta = {
 };
 
 export const site = {
-  name: 'Maa42',
+  name: config.name,
   tagline: 'AI-assisted care for the moments mothers need it most.',
-  url: siteUrl,
-  appUrl,
-  beta,
   /** Primary call to action. The "Beta" label is mandatory wherever the app is promoted (AGENTS.md). */
-  appCta: { label: `Open the app${beta ? ' · Beta' : ''}`, to: appUrl },
+  appCta: { label: `Open the app${config.beta ? ' · Beta' : ''}`, to: config.appUrl },
   address: 'Dhaka, Bangladesh',
-  social: { linkedin: 'https://www.linkedin.com/company/maa42/' },
-  email: '', // decision D10 — leave empty until confirmed; components must hide empty values
 
   nav: {
     product: { label: 'Product', to: '/product', items: productLinks },
@@ -43,11 +34,6 @@ export const site = {
       { label: 'FAQ', to: '/faq' },
     ],
     contact: { label: 'Contact', to: '/contact' },
-  },
-
-  header: {
-    /** Routes whose first section is a dark hero: the header is transparent over it. Add a path here when a page gets one. */
-    darkHeroPaths: ['/'] as readonly string[],
   },
 
   footer: {
@@ -68,37 +54,16 @@ export const site = {
   emergency: {
     lead: 'Maa42 is not an emergency service.',
     body: 'If you think you or your baby are in danger, call your local emergency number or go to the nearest hospital now.',
-    // Decision D5: wording stays generic until the owner confirms local numbers. Entries render automatically; never guess one.
-    localNumbers: [] as ReadonlyArray<{ label: string; number: string }>,
-    /** Routes that show the slim strip under the header (symptom / triage pages). The footer always shows it. */
-    stripPaths: [
-      '/product/sophia',
-      '/product/recovery-tracker',
-      '/product/care-circle',
-      '/product/maternibot',
-      '/safety',
-    ] as readonly string[],
   },
 
   disclaimer:
     'Maa42 provides supportive information and is not a substitute for professional medical advice, diagnosis, or treatment. Not an emergency service.',
-
-  // Language switcher is built but hidden until PATCH-12 (i18n) turns it on.
-  i18n: {
-    enabled: false as boolean,
-    defaultLocale: 'en',
-    locales: [
-      { code: 'en', label: 'EN', name: 'English' },
-      { code: 'bn', label: 'বাংলা', name: 'বাংলা' },
-    ] as ReadonlyArray<{ code: string; label: string; name: string }>,
-  },
 
   seo: {
     defaultTitle: 'Maa42 — AI-assisted care for the moments mothers need it most',
     defaultDescription:
       'Helps mothers track symptoms, understand danger signs and know when to seek a doctor, from pregnancy to day 42. Supportive guidance, not diagnosis.',
     titleSuffix: ' | Maa42',
-    ogImage: '/og-default.png', // 1200×630, public/og-default.png
     ogImageAlt: 'Maa42 — AI-assisted care for the moments mothers need it most',
     /** Placeholder metadata for every route. Page patches move their own entry into their page's content file. */
     pages: {
@@ -185,4 +150,4 @@ export const site = {
       { label: 'Contact us', to: '/contact' },
     ],
   },
-} as const;
+};

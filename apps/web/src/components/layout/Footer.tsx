@@ -1,9 +1,10 @@
 import type { Ref } from 'react';
 import { Link } from 'react-router-dom';
 import { Linkedin, Mail, type LucideIcon } from 'lucide-react';
-import { site } from '@/content/site';
+import { config } from '@/content/config';
 import { Container } from '@/components/ui/Container';
 import { Logo } from '@/components/ui/Logo';
+import { useI18n } from '@/lib/i18n';
 import { EmergencyStrip } from './EmergencyStrip';
 
 const linkClass =
@@ -34,12 +35,14 @@ function Column({ title, items }: { title: string; items: readonly Item[] }) {
  * Anything without a value (e.g. the email, decision D10) is hidden — never an empty item or heading.
  */
 export function Footer({ ref }: { ref?: Ref<HTMLElement> }) {
+  const { content, num } = useI18n();
+  const { site, ui } = content;
   const connect: ConnectItem[] = [];
-  if (site.social.linkedin) {
-    connect.push({ key: 'linkedin', label: 'LinkedIn', href: site.social.linkedin, icon: Linkedin, external: true });
+  if (config.social.linkedin) {
+    connect.push({ key: 'linkedin', label: 'LinkedIn', href: config.social.linkedin, icon: Linkedin, external: true });
   }
-  if (site.email) {
-    connect.push({ key: 'email', label: site.email, href: `mailto:${site.email}`, icon: Mail, external: false });
+  if (config.email) {
+    connect.push({ key: 'email', label: config.email, href: `mailto:${config.email}`, icon: Mail, external: false });
   }
 
   return (
@@ -47,7 +50,7 @@ export function Footer({ ref }: { ref?: Ref<HTMLElement> }) {
       <Container className="pb-10 pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_3fr]">
           <div>
-            <Link to="/" aria-label="Maa42 home" className="inline-flex min-h-11 items-center">
+            <Link to="/" aria-label={ui.homeLink} className="inline-flex min-h-11 items-center">
               <Logo variant="light" />
             </Link>
             <p className="mt-4 max-w-xs text-lead text-teal-200">{site.tagline}</p>
@@ -63,7 +66,7 @@ export function Footer({ ref }: { ref?: Ref<HTMLElement> }) {
                     >
                       <Icon size={18} strokeWidth={1.75} aria-hidden />
                       {label}
-                      {external && <span className="sr-only"> (opens in a new tab)</span>}
+                      {external && <span className="sr-only"> {ui.newTab}</span>}
                     </a>
                   </li>
                 ))}
@@ -71,17 +74,17 @@ export function Footer({ ref }: { ref?: Ref<HTMLElement> }) {
             )}
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-            <Column title="Product" items={site.footer.product} />
-            <Column title="Company" items={site.footer.company} />
-            <Column title="Legal" items={site.footer.legal} />
+          <nav aria-label={ui.footerNav} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+            <Column title={ui.footerColumns.product} items={site.footer.product} />
+            <Column title={ui.footerColumns.company} items={site.footer.company} />
+            <Column title={ui.footerColumns.legal} items={site.footer.legal} />
           </nav>
         </div>
 
         <EmergencyStrip variant="panel-dark" className="mt-12" />
 
         <p className="mt-8 border-t border-teal-800 pt-6 text-sm text-teal-300">
-          © {new Date().getFullYear()} {site.name}. {site.disclaimer}
+          © {num(new Date().getFullYear())} {site.name}. {site.disclaimer}
         </p>
       </Container>
     </footer>

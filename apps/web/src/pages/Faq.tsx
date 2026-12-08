@@ -1,32 +1,37 @@
 import { ChevronDown } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { EarlyAccess } from '@/components/home/Closing';
 import { Block, Hero } from '@/components/product/blocks';
 import { Container } from '@/components/ui/Container';
-import { faqPage as f } from '@/content/faq';
-import { sections } from '@/content/home';
-import { site } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
-
-// FAQPage structured data, built from the same entries the page shows. "<" is escaped so no answer can close the tag.
-const jsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: f.groups.flatMap((group) =>
-    group.items.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  ),
-}).replace(/</g, '\\u003c');
 
 const anchorClass =
   'inline-flex min-h-11 items-center rounded-full border border-teal-600 px-4 font-semibold text-teal-900 hover:bg-teal-900/5';
 
 export default function Faq() {
   const { hash } = useLocation();
+  const { locale, content } = useI18n();
+  const { site, sections, faqPage: f } = content;
+
+  // FAQPage structured data, built from the same entries the page shows. "<" is escaped so no answer can close the tag.
+  const jsonLd = useMemo(
+    () =>
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: locale,
+        mainEntity: f.groups.flatMap((group) =>
+          group.items.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        ),
+      }).replace(/</g, '\\u003c'),
+    [f, locale],
+  );
 
   // A link to a single answer (/faq#emergency) opens it. Layout does the scrolling.
   useEffect(() => {

@@ -6,13 +6,12 @@ import { Block, Hero } from '@/components/product/blocks';
 import { Card } from '@/components/ui/Card';
 import { DottedList } from '@/components/ui/DottedList';
 import { IconChip } from '@/components/ui/IconChip';
-import { sections } from '@/content/home';
-import { trackerFaq } from '@/content/faq';
-import { site } from '@/content/site';
-import { tracker as t } from '@/content/tracker';
+import { useI18n } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 export default function RecoveryTracker() {
+  const { content, num } = useI18n();
+  const { site, sections, trackerFaq, tracker: t } = content;
   const { ring, checkIn, pregnancy, mood } = t;
   return (
     <>
@@ -36,16 +35,12 @@ export default function RecoveryTracker() {
                 <div className="relative mx-auto grid size-44 place-items-center">
                   <ProgressRing day={ring.day} total={ring.total} className="absolute inset-0 size-full -rotate-90" />
                   <div>
-                    <p className="text-4xl font-extrabold text-teal-900">
-                      {ring.dayWord} {ring.day}
-                    </p>
-                    <p className="text-sm text-ink-600">
-                      {ring.ofWord} {ring.total}
-                    </p>
+                    <p className="text-4xl font-extrabold text-teal-900">{ring.dayLabel(num(ring.day))}</p>
+                    <p className="text-sm text-ink-600">{ring.ofLabel(num(ring.total))}</p>
                   </div>
                 </div>
                 <p className="mt-4 inline-block rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-teal-900 ring-1 ring-line">
-                  {ring.total - ring.day} {ring.remainingWord}
+                  {ring.remaining(num(ring.total - ring.day))}
                 </p>
                 <p className="mt-4 text-ink-600">
                   <span className="font-semibold text-teal-900">{ring.milestoneLabel}:</span> {ring.milestone}
@@ -109,7 +104,7 @@ export default function RecoveryTracker() {
           {pregnancy.sizes.map((s) => (
             <li key={s.week} className="rounded-2xl bg-white p-4 ring-1 ring-line">
               <span className="block text-sm font-semibold text-coral-700">
-                {pregnancy.weekWord} {s.week}
+                {pregnancy.weekWord} {num(s.week)}
               </span>
               <span className="text-teal-900">{s.size}</span>
             </li>

@@ -8,6 +8,10 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   { ignores: ['dist', 'node_modules'] },
   {
+    files: ['scripts/**/*.mjs'],
+    extends: [js.configs.recommended],
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
@@ -26,8 +30,8 @@ export default tseslint.config(
     },
   },
   {
-    // Config files run in Node, not the browser.
-    files: ['*.config.{js,ts}'],
+    // Config files and scripts run in Node, not the browser.
+    files: ['*.config.{js,ts}', 'scripts/**/*.mjs'],
     languageOptions: { globals: globals.node },
   },
 );

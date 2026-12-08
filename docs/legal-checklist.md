@@ -1,6 +1,6 @@
 # Legal pages checklist (PATCH-11)
 
-Draft text, not legal advice. Every `[placeholder]` in `apps/web/src/content/legal/` is listed here. Tick one when it is filled **everywhere** it appears.
+Draft text, not legal advice. Every `[placeholder]` in `apps/web/src/content/en/legal/` is listed here. Tick one when it is filled **everywhere** it appears, including the Bangla copy in `content/bn/legal/` (the same number of placeholders; `npm run lint` checks this).
 
 | Page | Placeholders on the page |
 |---|---|
@@ -41,12 +41,12 @@ Draft text, not legal advice. Every `[placeholder]` in `apps/web/src/content/leg
 - [ ] `[Governing law and courts]` — Terms
 - [ ] `[Legal contact email]` — Terms
 
-## Before `legal.status` becomes `final`
+## Before `legalStatus` (`content/config.ts`) becomes `final`
 
 - [ ] Counsel has reviewed all three pages, including the text with no placeholder (D12)
 - [ ] A clinician has read the Medical Disclaimer
 - [ ] Owner confirms that MaterniBot readings are not medical-grade
-- [ ] Statements about data re-checked against the code (see the note at the top of `content/legal/privacy.ts`)
+- [ ] Statements about data re-checked against the code (see the note at the top of `content/en/legal/privacy.ts`)
 - [ ] No placeholder left (a page with one keeps its draft banner even if the status is `final`)
 - [ ] Version, date and version history updated
 - [ ] `CONSENT_VERSION` in `apps/medsophia/leads.ts` bumped

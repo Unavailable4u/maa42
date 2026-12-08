@@ -4,10 +4,7 @@ import { Block, Hero } from '@/components/product/blocks';
 import { Card } from '@/components/ui/Card';
 import { IconChip } from '@/components/ui/IconChip';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
-import { maternibotFaq } from '@/content/faq';
-import { sections } from '@/content/home';
-import { maternibot as m } from '@/content/maternibot';
-import { site } from '@/content/site';
+import { useContent } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 // Icons are presentation, not copy. They line up with `m.what.items` and `m.preview.tiles` by position.
@@ -15,6 +12,7 @@ const whatIcons = [HeartPulse, Bell, ClipboardList, Languages];
 const tileIcons = [HeartPulse, Droplets, Thermometer, Wind];
 
 export default function MaterniBot() {
+  const { site, sections, maternibotFaq, maternibot: m } = useContent();
   const { preview } = m;
   return (
     <>

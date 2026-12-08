@@ -1,5 +1,6 @@
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 import { cx } from './cx';
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
   children: ReactNode;
   /** Slide width (flex-basis). Default: 85% on phones, 2-up on tablets, 3-up on desktop. */
   itemClassName?: string;
-  /** i18n strings for the controls (PATCH-12). */
+  /** Control labels. Default: the current language's (content/<locale>/ui.ts). */
   prevLabel?: string;
   nextLabel?: string;
   slideLabel?: (index: number, total: number) => string;
@@ -25,11 +26,14 @@ export function Carousel({
   label,
   children,
   itemClassName = 'basis-[85%] sm:basis-[calc(50%-0.5rem)] lg:basis-[calc((100%-2rem)/3)]',
-  prevLabel = 'Previous',
-  nextLabel = 'Next',
-  slideLabel = (i, n) => `${i} of ${n}`,
+  prevLabel,
+  nextLabel,
+  slideLabel,
   className,
 }: Props) {
+  const { content, num } = useI18n();
+  const t = content.ui.carousel;
+  const nameSlide = slideLabel ?? ((i: number, n: number) => t.slide(num(i), num(n)));
   const track = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
   const slides = Children.toArray(children);
@@ -66,7 +70,7 @@ export function Carousel({
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         role="group"
-        aria-label={`${label}: slides`}
+        aria-label={t.slides(label)}
         onScroll={measure}
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
@@ -75,7 +79,7 @@ export function Carousel({
             key={i}
             role="group"
             aria-roledescription="slide"
-            aria-label={slideLabel(i + 1, slides.length)}
+            aria-label={nameSlide(i + 1, slides.length)}
             className={cx('shrink-0 snap-start', itemClassName)}
           >
             {slide}
@@ -86,7 +90,7 @@ export function Carousel({
         <button
           type="button"
           className={btn}
-          aria-label={prevLabel}
+          aria-label={prevLabel ?? t.previous}
           aria-disabled={edges.start}
           onClick={() => !edges.start && scrollByPage(-1)}
         >
@@ -95,7 +99,7 @@ export function Carousel({
         <button
           type="button"
           className={btn}
-          aria-label={nextLabel}
+          aria-label={nextLabel ?? t.next}
           aria-disabled={edges.end}
           onClick={() => !edges.end && scrollByPage(1)}
         >

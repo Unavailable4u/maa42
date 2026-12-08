@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { site } from '@/content/site';
 import { PillButton } from '@/components/ui/PillButton';
 import { cx } from '@/components/ui/cx';
+import { useContent } from '@/lib/i18n';
 import { useScrolled } from './useScrolled';
 
 /**
@@ -10,6 +10,7 @@ import { useScrolled } from './useScrolled';
  */
 export function MobileCtaBar({ footerRef }: { footerRef: RefObject<HTMLElement | null> }) {
   const scrolled = useScrolled(120);
+  const { site, ui } = useContent();
   const [nearFooter, setNearFooter] = useState(false);
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export function MobileCtaBar({ footerRef }: { footerRef: RefObject<HTMLElement |
 
   return (
     <section
-      aria-label="Open the app"
+      aria-label={ui.openApp}
       aria-hidden={!visible}
       inert={!visible}
       className={cx(

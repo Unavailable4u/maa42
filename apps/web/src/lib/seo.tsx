@@ -1,21 +1,23 @@
 import { useLocation } from 'react-router-dom';
-import { site } from '@/content/site';
+import { config } from '@/content/config';
+import { useI18n } from '@/lib/i18n';
+import { localePath, LOCALES, type Locale } from '@/lib/i18n-paths';
 
 /** Turn a site path ("/safety") into an absolute URL on the public origin. Absolute URLs pass through. */
 export function absoluteUrl(pathOrUrl: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
-  return `${site.url}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+  return `${config.url}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
 }
 
 // Canonical URLs never carry a query, a hash or a trailing slash (except the home page).
-function canonicalFor(pathname: string): string {
+function cleanPath(pathname: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  return absoluteUrl(path || '/');
+  return path || '/';
 }
 
-function formatTitle(title?: string): string {
-  if (!title) return site.seo.defaultTitle;
-  return title.includes(site.name) ? title : `${title}${site.seo.titleSuffix}`;
+/** The absolute URL of a page in one language. `path` has no language prefix. */
+function urlFor(locale: Locale, path: string): string {
+  return absoluteUrl(localePath(locale, path));
 }
 
 export type SeoProps = {
@@ -23,7 +25,7 @@ export type SeoProps = {
   title?: string;
   /** Meta description (≤ 155 characters). Omit for the site default. */
   description?: string;
-  /** Path ("/safety") or absolute URL. Defaults to the current route without query, hash or trailing slash. */
+  /** Path ("/safety", without the language prefix) or absolute URL. Defaults to the current route without query, hash or trailing slash. */
   canonical?: string;
   /** Path or absolute URL of a 1200×630 image. Defaults to /og-default.png. */
   ogImage?: string;
@@ -36,6 +38,8 @@ export type SeoProps = {
 
 /**
  * Per-page metadata using React 19 document metadata: the tags below are hoisted into <head> by React.
+ * It reads the current language: canonical points to this language's URL, indexable pages list their `hreflang`
+ * alternates (only once Bangla is reviewed), and unreviewed Bangla is never indexed. <html lang/dir> is set in main.tsx.
  * Render it once per page, anywhere in the page's tree. Every page must render exactly one.
  *
  * ```tsx
@@ -53,12 +57,26 @@ export function Seo({
   noindex = false,
   type = 'website',
 }: SeoProps) {
-  const { pathname } = useLocation();
-  const fullTitle = formatTitle(title);
+  const { pathname } = useLocation(); // without the language prefix
+  const { locale, content } = useI18n();
+  const { site } = content;
+  const fullTitle = !title
+    ? site.seo.defaultTitle
+    : title.includes(site.name)
+      ? title
+      : `${title}${site.seo.titleSuffix}`;
   const desc = description ?? site.seo.defaultDescription;
-  const url = canonical ? absoluteUrl(canonical) : canonicalFor(pathname);
+  const path = cleanPath(pathname);
+  const url = !canonical
+    ? urlFor(locale, path)
+    : canonical.startsWith('/')
+      ? urlFor(locale, canonical)
+      : absoluteUrl(canonical);
+  const hidden = noindex || (locale === 'bn' && !__BN_REVIEWED__);
+  // hreflang must only point at public, indexable pages.
+  const alternates = __BN_REVIEWED__ && !hidden && !canonical;
   const customImage = ogImage !== undefined;
-  const image = absoluteUrl(ogImage ?? site.seo.ogImage);
+  const image = absoluteUrl(ogImage ?? config.ogImage);
   const imageAlt = ogImageAlt ?? (customImage ? fullTitle : site.seo.ogImageAlt);
 
   return (
@@ -66,10 +84,18 @@ export function Seo({
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={url} />
-      {noindex && <meta name="robots" content="noindex, follow" />}
+      {alternates &&
+        LOCALES.map((l) => <link key={l.code} rel="alternate" hrefLang={l.code} href={urlFor(l.code, path)} />)}
+      {alternates && <link rel="alternate" hrefLang="x-default" href={urlFor('en', path)} />}
+      {hidden && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:site_name" content={site.name} />
       <meta property="og:type" content={type} />
+      <meta property="og:locale" content={LOCALES.find((l) => l.code === locale)?.ogLocale} />
+      {alternates &&
+        LOCALES.filter((l) => l.code !== locale).map((l) => (
+          <meta key={l.code} property="og:locale:alternate" content={l.ogLocale} />
+        ))}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={desc} />
       <meta property="og:url" content={url} />

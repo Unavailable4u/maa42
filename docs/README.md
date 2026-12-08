@@ -6,5 +6,6 @@
 | `03-architecture.md` | You touch routing, the app integration, build or deploy. |
 | `04-content-and-claims.md` | You write or review ANY text. |
 | `05-decisions.md` | You hit something that depends on an owner decision (D1–D12). |
+| `translation-review.md` | You review or change the Bangla copy. |
 | `patches/` | You want to know **what to do next**. |
 | `reference/` | You need the visual reference (Xenon template crops). |

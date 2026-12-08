@@ -1,8 +1,8 @@
 import { Link, NavLink } from 'react-router-dom';
-import { site } from '@/content/site';
 import { Logo } from '@/components/ui/Logo';
 import { PillButton } from '@/components/ui/PillButton';
 import { cx } from '@/components/ui/cx';
+import { useContent } from '@/lib/i18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileMenu } from './MobileMenu';
 import { NavDropdown } from './NavDropdown';
@@ -22,6 +22,7 @@ export const HEADER_HEIGHT_CLASS = 'h-20';
  */
 export function Header({ dark }: Props) {
   const scrolled = useScrolled(8);
+  const { site, ui } = useContent();
   const { product: _product, links, contact } = site.nav;
 
   // Shared by every text link and the dropdown trigger. Underline (not only colour) marks the current page.
@@ -57,11 +58,11 @@ export function Header({ dark }: Props) {
           scrolled ? 'h-16' : HEADER_HEIGHT_CLASS,
         )}
       >
-        <Link to="/" aria-label="Maa42 home" className="inline-flex min-h-11 items-center">
+        <Link to="/" aria-label={ui.homeLink} className="inline-flex min-h-11 items-center">
           <Logo variant={dark ? 'light' : 'dark'} />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={ui.mainNav} className="hidden items-center gap-1 lg:flex">
           <NavDropdown dark={dark} triggerClass={linkClass} />
           {links.map((item) => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => linkClass(isActive)}>

@@ -4,11 +4,11 @@ import { LeadForm } from '@/components/forms/LeadForm';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Tabs } from '@/components/ui/Tabs';
-import { contact as c } from '@/content/contact';
-import { site } from '@/content/site';
+import { useContent } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 export default function Contact() {
+  const { site, contact: c } = useContent();
   const d = c.details;
   return (
     <>

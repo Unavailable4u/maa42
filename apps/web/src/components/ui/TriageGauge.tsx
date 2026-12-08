@@ -1,5 +1,6 @@
 import { CircleCheck, OctagonAlert, TriangleAlert, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useContent } from '@/lib/i18n';
 import { cx } from './cx';
 
 export type TriageLevel = 'low' | 'mid' | 'high';
@@ -37,7 +38,7 @@ type Props = {
   descriptions?: Partial<Record<TriageLevel, string>>;
   /** Accessible name of the whole gauge. */
   label: string;
-  /** Screen-reader text appended to the active level (i18n). */
+  /** Screen-reader text appended to the active level. Default: the current language's. */
   currentLabel?: string;
   /** Always-present statement wherever triage appears (docs/04 §2b), e.g. the emergency line. */
   footnote?: ReactNode;
@@ -45,15 +46,8 @@ type Props = {
 };
 
 /** Three-level triage gauge (the template's "approval gauge" analogue): icon + text + colour for every level. */
-export function TriageGauge({
-  level,
-  labels,
-  descriptions,
-  label,
-  currentLabel = 'Current level',
-  footnote,
-  className,
-}: Props) {
+export function TriageGauge({ level, labels, descriptions, label, currentLabel, footnote, className }: Props) {
+  const { ui } = useContent();
   return (
     <div role="group" aria-label={label} className={className}>
       <ol className="m-0 grid list-none grid-cols-3 gap-2 p-0">
@@ -72,7 +66,7 @@ export function TriageGauge({
               >
                 <Icon size={22} strokeWidth={1.75} aria-hidden className={active ? m.iconColor : undefined} />
                 {labels[l]}
-                {active && <span className="sr-only">{currentLabel}</span>}
+                {active && <span className="sr-only">{currentLabel ?? ui.currentLevel}</span>}
               </span>
             </li>
           );

@@ -1,7 +1,8 @@
 import { LifeBuoy } from 'lucide-react';
-import { site } from '@/content/site';
+import { config } from '@/content/config';
 import { Container } from '@/components/ui/Container';
 import { cx } from '@/components/ui/cx';
+import { useI18n } from '@/lib/i18n';
 
 type Props = {
   /** band = slim full-width strip (under the header) · panel-dark = rounded box for dark surfaces (footer, menu). */
@@ -14,10 +15,12 @@ type Props = {
  * Icon + text, never colour alone. Local emergency numbers render only if the owner has confirmed them (decision D5).
  */
 export function EmergencyStrip({ variant = 'band', className }: Props) {
-  const { lead, body, localNumbers } = site.emergency;
+  const { content: c, locale, num } = useI18n();
+  const { lead, body } = c.site.emergency;
+  const { localNumbers } = config;
   const dark = variant === 'panel-dark';
 
-  const content = (
+  const message = (
     <div className="flex items-start gap-3">
       <LifeBuoy
         size={20}
@@ -33,9 +36,9 @@ export function EmergencyStrip({ variant = 'band', className }: Props) {
             {localNumbers.map((n, i) => (
               <span key={n.number}>
                 {i > 0 && ' · '}
-                {n.label}:{' '}
+                {n.label[locale]}:{' '}
                 <a href={`tel:${n.number.replace(/\s+/g, '')}`} className="font-semibold underline underline-offset-4">
-                  {n.number}
+                  {num(n.number)}
                 </a>
               </span>
             ))}
@@ -49,17 +52,17 @@ export function EmergencyStrip({ variant = 'band', className }: Props) {
     return (
       <div
         role="note"
-        aria-label="Emergency information"
+        aria-label={c.ui.emergencyInfo}
         className={cx('rounded-card bg-teal-900 px-5 py-4 text-sm text-teal-200', className)}
       >
-        {content}
+        {message}
       </div>
     );
   }
   // The band sits at the top level of the page, so it is a complementary landmark (the panel lives inside the footer).
   return (
-    <aside aria-label="Emergency information" className={cx('bg-teal-50 py-2.5 text-sm text-teal-900', className)}>
-      <Container>{content}</Container>
+    <aside aria-label={c.ui.emergencyInfo} className={cx('bg-teal-50 py-2.5 text-sm text-teal-900', className)}>
+      <Container>{message}</Container>
     </aside>
   );
 }

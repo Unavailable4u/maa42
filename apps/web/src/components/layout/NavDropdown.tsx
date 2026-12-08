@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
-import { site } from '@/content/site';
 import { cx } from '@/components/ui/cx';
+import { useContent } from '@/lib/i18n';
 
 /**
  * "Product ▾" disclosure menu for the desktop header (disclosure pattern, not an ARIA menu: it is a list of links).
@@ -17,7 +17,7 @@ export function NavDropdown({ dark, triggerClass }: { dark: boolean; triggerClas
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
-  const { product } = site.nav;
+  const { product } = useContent().site.nav;
 
   useEffect(() => {
     if (!open) return;

@@ -1,44 +1,46 @@
-import { site } from '@/content/site';
+import { useLocation } from 'react-router-dom';
 import { cx } from '@/components/ui/cx';
+import { useI18n } from '@/lib/i18n';
+import { localePath, LOCALES } from '@/lib/i18n-paths';
 
 type Props = {
   /** light = for light surfaces · dark = for dark surfaces. */
   tone?: 'light' | 'dark';
-  /** Active locale code. PATCH-12 passes the real one from the i18n context. */
-  current?: string;
-  onChange?: (code: string) => void;
   className?: string;
 };
 
 /**
- * EN ⇄ বাংলা switcher. Built now, hidden behind `site.i18n.enabled` until PATCH-12 wires it to routing and <html lang>.
- * Renders nothing while disabled, so no dead control ever reaches users.
+ * EN ⇄ বাংলা switcher. Two real links to the same page in each language, so it works with "open in new tab" and the
+ * browser loads the right language, font and <html lang>. Renders nothing while Bangla is not available (review gate),
+ * so no dead control ever reaches users.
  */
-export function LanguageSwitcher({ tone = 'light', current = site.i18n.defaultLocale, onChange, className }: Props) {
-  if (!site.i18n.enabled) return null;
+export function LanguageSwitcher({ tone = 'light', className }: Props) {
+  const { locale, content } = useI18n();
+  const { pathname, search, hash } = useLocation(); // without the language prefix
+  if (!__BN_AVAILABLE__) return null;
   const dark = tone === 'dark';
   return (
     <div
       role="group"
-      aria-label="Language"
+      aria-label={content.ui.language}
       className={cx(
         'inline-flex items-center rounded-full border p-1',
         dark ? 'border-teal-300' : 'border-teal-600',
         className,
       )}
     >
-      {site.i18n.locales.map((l) => {
-        const active = l.code === current;
+      {LOCALES.map((l) => {
+        const active = l.code === locale;
         return (
-          <button
+          <a
             key={l.code}
-            type="button"
+            href={`${localePath(l.code, pathname)}${search}${hash}`}
+            hrefLang={l.code}
             lang={l.code}
-            aria-pressed={active}
+            aria-current={active ? 'true' : undefined}
             aria-label={l.name}
-            onClick={() => onChange?.(l.code)}
             className={cx(
-              'min-h-9 min-w-11 rounded-full px-3 text-sm font-semibold transition-colors',
+              'inline-flex min-h-9 min-w-11 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors',
               active
                 ? dark
                   ? 'bg-white text-teal-950'
@@ -49,7 +51,7 @@ export function LanguageSwitcher({ tone = 'light', current = site.i18n.defaultLo
             )}
           >
             {l.label}
-          </button>
+          </a>
         );
       })}
     </div>

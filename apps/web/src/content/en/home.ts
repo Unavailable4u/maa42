@@ -56,7 +56,12 @@ export const home = {
       },
       // CLINICIAN_REVIEW — level name from docs/01 §7.1 (Routine monitoring → Talk to your doctor → Seek care now).
       triageLabel: 'Routine monitoring',
-      ring: { title: '42-day recovery', day: 9, total: 42 },
+      ring: {
+        title: '42-day recovery',
+        day: 9,
+        total: 42,
+        progress: (day: string, total: string) => `Day ${day} of ${total}`,
+      },
     },
   },
 };
@@ -77,7 +82,7 @@ export const sections = {
     title: 'Care between visits, with Maa42',
     bold: 'Maa42',
     tabsLabel: 'Maa42 features',
-    cta: 'Learn about',
+    cta: (name: string) => `Learn about ${name}`,
     example: 'Example screen',
     tabs: [
       {

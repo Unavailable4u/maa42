@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { Card } from '@/components/ui/Card';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import type { Recognition } from '@/content/recognition';
-import type { Story } from '@/content/stories';
-import type { Testimonial } from '@/content/testimonials';
+import type { Recognition } from '@/content/en/recognition';
+import type { Story } from '@/content/en/stories';
+import type { Testimonial } from '@/content/en/testimonials';
 
 type Entry = { key: string; heading: string; body: string; href?: string };
 

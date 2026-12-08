@@ -1,7 +1,7 @@
 import { CircleAlert } from 'lucide-react';
 import { cx } from '@/components/ui/cx';
-import { contact } from '@/content/contact';
 import type { FieldSpec } from '@/lib/forms';
+import { useContent } from '@/lib/i18n';
 
 // scroll-mb keeps a focused control clear of the fixed bottom bar on small screens.
 const control =
@@ -63,6 +63,7 @@ type Props = {
 };
 
 export function Field({ id, field, value, error, onChange }: Props) {
+  const { contact } = useContent();
   const describedBy = cx(field.hint && `${id}-hint`, error && `${id}-error`) || undefined;
   const shared = {
     id,

@@ -142,7 +142,7 @@ export const safety = {
 
   oversight: oversight as Oversight | null,
 
-  // Contact comes from config (content/site.ts): email if set (decision D10), otherwise LinkedIn.
+  // Contact comes from content/config.ts: email if set (decision D10), otherwise LinkedIn.
   report: {
     title: 'Report a safety concern',
     text: 'Tell us if something on this site or in the app seems wrong or unsafe. This is not for emergencies, and please don’t share medical details.',

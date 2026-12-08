@@ -3,7 +3,8 @@ import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Card } from '@/components/ui/Card';
 import { PillButton } from '@/components/ui/PillButton';
-import { contact, type LeadFormContent } from '@/content/contact';
+import type { LeadFormContent } from '@/content/en/contact';
+import { useI18n } from '@/lib/i18n';
 import { sendLead, trackFormSubmit, validate, type ErrorKey, type Values } from '@/lib/forms';
 import { ContactLinks } from './ContactLinks';
 import { CheckField, ErrorText, Field } from './Field';
@@ -14,6 +15,8 @@ const HONEYPOT = 'leave_blank';
 export function LeadForm({ form }: { form: LeadFormContent }) {
   const uid = useId();
   const navigate = useNavigate();
+  const { content, path } = useI18n();
+  const { contact } = content;
   const [values, setValues] = useState<Values>({});
   const [errors, setErrors] = useState<Record<string, ErrorKey>>({});
   const [sending, setSending] = useState(false);
@@ -117,7 +120,7 @@ export function LeadForm({ form }: { form: LeadFormContent }) {
         />
         {/* A new tab, so reading the policy does not lose what has been typed. Outside the label on purpose. */}
         <a
-          href={contact.common.privacyLink.to}
+          href={path(contact.common.privacyLink.to)}
           target="_blank"
           rel="noopener"
           className="inline-flex min-h-11 items-center text-sm font-semibold text-teal-600 underline underline-offset-4"

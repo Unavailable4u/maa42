@@ -5,7 +5,7 @@ Agents: build to the **assumption** column, keep the choice behind config/conten
 |---|---|---|---|
 | D1 | App public or invite-only? | **Public beta with early access.** Primary CTA “Open the app · Beta”; secondary “Get early access”. | assumed |
 | D2 | App URL | Same domain: **`/app`** (site and app ship as one). | decided (owner: app is part of the website) |
-| D3 | MaterniBot = device? | Treat as **prototype / waitlist**; no price, no hardware specs. Copy variant switch in `content/maternibot.ts`. | assumed |
+| D3 | MaterniBot = device? | Treat as **prototype / waitlist**; no price, no hardware specs. Copy variant switch in `content/en/maternibot.ts` (and `content/bn/maternibot.ts`). | assumed |
 | D4 | Clinical partner / reviewer | **None claimed.** No doctor names, no “reviewed by”. Safety lists marked “pending clinician review”. | assumed |
 | D5 | Market | **Bangladesh first.** Emergency wording generic until local numbers confirmed. | assumed |
 | D6 | Languages | English at launch; **i18n-ready**; Bangla in PATCH-12. | assumed |
@@ -16,4 +16,4 @@ Agents: build to the **assumption** column, keep the choice behind config/conten
 | D11 | Traction / awards | **None shown.** Gated `recognition` content stays empty. | assumed |
 | D12 | Regulatory position | **Wellness / information app, not a medical device.** Needs counsel review before launch. | open |
 
-When an owner answers, update this table and the relevant `content/*` file only.
+When an owner answers, update this table and the relevant `content/*` file only (both languages; see docs/translation-review.md).

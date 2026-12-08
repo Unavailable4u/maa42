@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
 import { PillButton } from '@/components/ui/PillButton';
-import type { BreathingContent } from '@/content/tracker';
+import type { BreathingContent } from '@/content/en/tracker';
+import { useI18n } from '@/lib/i18n';
 
 /**
  * A small working version of the app's guided breathing (BreathingVisualizer.tsx): in 4 s, hold 4 s, out 4 s, rest 2 s.
@@ -11,6 +12,7 @@ import type { BreathingContent } from '@/content/tracker';
  */
 export function BreathingDemo({ content }: { content: BreathingContent }) {
   const reduce = useReducedMotion();
+  const { num } = useI18n();
   const [running, setRunning] = useState(false);
   const [index, setIndex] = useState(0);
   const [cycles, setCycles] = useState(0);
@@ -53,7 +55,7 @@ export function BreathingDemo({ content }: { content: BreathingContent }) {
             <p className="font-bold">{running ? phase.name : content.ready}</p>
             {running && (
               <p className="text-sm text-teal-200">
-                {phase.seconds} {content.seconds}
+                {num(phase.seconds)} {content.seconds}
               </p>
             )}
           </div>
@@ -75,7 +77,7 @@ export function BreathingDemo({ content }: { content: BreathingContent }) {
             {running ? content.pause : content.start}
           </PillButton>
           <p className="text-ink-600">
-            {content.cycles}: <span className="font-bold text-teal-900">{cycles}</span>
+            {content.cycles}: <span className="font-bold text-teal-900">{num(cycles)}</span>
           </p>
         </div>
         <p className="mt-6 text-ink-600">{content.safety}</p>

@@ -3,7 +3,7 @@
 // Decision D3 (docs/05-decisions.md): until the owner answers, MaterniBot is a PROTOTYPE with a waitlist.
 // That means no price, no hardware specifications, no device photo and no release date. To switch the page to another
 // variant (a real device in a pilot, or software only), add an entry below with owner-confirmed facts, point `variant`
-// at it, and update `seo.pages['/product/maternibot']` in content/site.ts to match.
+// at it, and update `seo.pages['/product/maternibot']` in content/en/site.ts (and the same two in content/bn) to match.
 // Claims rules: docs/04-content-and-claims.md.
 
 const prototype = {

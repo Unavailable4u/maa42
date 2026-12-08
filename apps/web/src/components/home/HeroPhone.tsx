@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { CalendarDays, Check, CircleCheck, House, MessageCircle, Sparkles, Users } from 'lucide-react';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
-import type { HeroPhoneContent } from '@/content/home';
+import type { HeroPhoneContent } from '@/content/en/home';
+import { useI18n } from '@/lib/i18n';
 
 /**
  * 42-day progress ring. The number and text carry the meaning; the arc is a graphic (it "draws" on load).
@@ -43,6 +44,7 @@ export function ProgressRing({
  */
 export function HeroPhone({ content }: { content: HeroPhoneContent }) {
   const { ring } = content;
+  const { num } = useI18n();
   return (
     <div className="relative mx-auto flex h-full w-full max-w-md items-center justify-center overflow-hidden rounded-panel bg-coral-400 px-2 pb-10 pt-16 sm:px-6 lg:max-w-none">
       {/* decorative shapes */}
@@ -96,9 +98,7 @@ export function HeroPhone({ content }: { content: HeroPhoneContent }) {
             <ProgressRing day={ring.day} total={ring.total} />
             <div>
               <p className="font-semibold text-teal-900">{ring.title}</p>
-              <p className="text-ink-600">
-                Day {ring.day} of {ring.total}
-              </p>
+              <p className="text-ink-600">{ring.progress(num(ring.day), num(ring.total))}</p>
             </div>
           </div>
 

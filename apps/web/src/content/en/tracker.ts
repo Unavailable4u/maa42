@@ -26,9 +26,9 @@ export const tracker = {
     label: 'Illustrative example of the 42-day ring in the Maa42 app: day 9 of 42, with 33 days remaining.',
     day: 9,
     total: 42,
-    dayWord: 'Day',
-    ofWord: 'of',
-    remainingWord: 'days remaining',
+    dayLabel: (day: string) => `Day ${day}`,
+    ofLabel: (total: string) => `of ${total}`,
+    remaining: (days: string) => `${days} days remaining`,
     milestoneLabel: 'Milestone',
     // CLINICIAN_REVIEW: the app's own milestone line for days 8–14.
     milestone: 'Lochia is typically lightening. Gentle walking can begin as tolerated.',

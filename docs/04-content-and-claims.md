@@ -24,7 +24,7 @@ Warm, steady, plain language (≈ grade 8), short sentences. Speak to the mother
 - Forms: *"Please don't share medical details here."*
 
 ## 3. Gated content (renders only when real)
-Files in `apps/web/src/content/`: `team.ts`, `testimonials.ts`, `recognition.ts`, `stories.ts`, `stats.ts`, `partners.ts`. All start as **empty arrays**. Each entry requires:
+Files in `apps/web/src/content/en/`: `team.ts`, `testimonials.ts`, `recognition.ts`, `stories.ts`, `stats.ts`, `partners.ts`. All start as **empty arrays**. Each entry requires:
 ```ts
 { ..., source: 'who/where it came from', consentRef: 'link or note proving permission', verifiedOn: '2027-01-15' }
 ```

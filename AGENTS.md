@@ -20,7 +20,7 @@ Never add yourself as author or co author. always keep the actual author as Unav
 ## Code conventions
 - TypeScript strict; React 19 function components; no `any` without a comment.
 - **Tailwind v4 + tokens only**: use classes backed by `apps/web/src/styles/tokens.css`. No raw hex in components.
-- **Copy lives in `apps/web/src/content/*`**, not inside JSX. Components receive data. Empty/absent data ⇒ the section renders nothing (gating).
+- **Copy lives in `apps/web/src/content/en/*` and `content/bn/*`**, not inside JSX. Change both languages together and reset the Bangla review flag (docs/translation-review.md). Settings that are not copy are in `content/config.ts`. Components receive data. Empty/absent data ⇒ the section renders nothing (gating).
 - Accessibility: semantic landmarks, one `<h1>` per page, visible focus, `alt` text, ≥44px tap targets, contrast AA (coral text only `coral-700` on light), respect `prefers-reduced-motion`, never rely on colour alone (triage levels = icon + text + colour).
 - Mobile‑first. Test at 360 / 768 / 1024 / 1280 px.
 - Page metadata (title, description, canonical, OG) on every page (React 19 `<title>`/`<meta>` in the component, or the helper from PATCH-02).

@@ -3,8 +3,9 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { legal, type LegalBlock, type LegalDoc } from '@/content/legal';
-import { site } from '@/content/site';
+import { config } from '@/content/config';
+import type { LegalBlock, LegalDoc } from '@/content/en/legal';
+import { useI18n } from '@/lib/i18n';
 import { Seo, type SeoProps } from '@/lib/seo';
 
 const PLACEHOLDER = /(\[[^\]]+\])/;
@@ -100,11 +101,13 @@ function Block({ block }: { block: LegalBlock }) {
 
 /** Shared layout of the three legal pages: draft banner, version, summary, contents, sections and history. */
 export function LegalPage({ doc, seo }: { doc: LegalDoc; seo: SeoProps }) {
-  const l = legal.labels;
+  const { content, num } = useI18n();
+  const { site } = content;
+  const l = content.legal.labels;
   const [current] = doc.history;
   const placeholders = countPlaceholders(doc);
   // A page with placeholders left is a draft, whatever the status says.
-  const draft = legal.status !== 'final' || placeholders > 0;
+  const draft = config.legalStatus !== 'final' || placeholders > 0;
 
   return (
     <>
@@ -120,14 +123,14 @@ export function LegalPage({ doc, seo }: { doc: LegalDoc; seo: SeoProps }) {
             <p>
               <strong className="block font-bold">{l.banner}</strong>
               {l.bannerText}
-              {placeholders > 0 && ` ${l.placeholders(placeholders)}`}
+              {placeholders > 0 && ` ${l.placeholders(placeholders, num(placeholders))}`}
             </p>
           </div>
         )}
 
         <SectionHeading as="h1">{doc.title}</SectionHeading>
         <p className="mt-3 text-ink-600">
-          {`${l.version} ${current.version} · ${l.updated} `}
+          {`${l.version} ${num(current.version)} · ${l.updated} `}
           <time dateTime={current.date}>{current.dateLabel}</time>
         </p>
 
@@ -146,7 +149,7 @@ export function LegalPage({ doc, seo }: { doc: LegalDoc; seo: SeoProps }) {
           <h2 id="legal-contents" className="text-xl font-bold text-teal-900">
             {l.contents}
           </h2>
-          <ol className="mt-2 list-decimal pl-6">
+          <ol className="legal-contents mt-2 list-decimal pl-6">
             {doc.sections.map((section) => (
               <li key={section.id}>
                 <a href={`#${section.id}`} className={linkClass}>
@@ -160,7 +163,7 @@ export function LegalPage({ doc, seo }: { doc: LegalDoc; seo: SeoProps }) {
         {doc.sections.map((section, i) => (
           <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="mt-10 scroll-mt-24">
             <h2 id={`${section.id}-title`} className="text-2xl font-bold text-teal-900">
-              {`${i + 1}. ${section.title}`}
+              {`${num(i + 1)}. ${section.title}`}
             </h2>
             <div className="mt-4 space-y-4">
               {section.blocks.map((block, j) => (
@@ -174,7 +177,7 @@ export function LegalPage({ doc, seo }: { doc: LegalDoc; seo: SeoProps }) {
           <h2 className="font-bold text-teal-900">{l.history}</h2>
           <ul className="mt-2 space-y-1">
             {doc.history.map((entry) => (
-              <li key={entry.version}>{`${l.version} ${entry.version} · ${entry.dateLabel} · ${entry.note}`}</li>
+              <li key={entry.version}>{`${l.version} ${num(entry.version)} · ${entry.dateLabel} · ${entry.note}`}</li>
             ))}
           </ul>
           {/* The footer is not printed, so a printed copy carries these lines itself. */}

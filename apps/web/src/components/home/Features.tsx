@@ -7,7 +7,7 @@ import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Tabs } from '@/components/ui/Tabs';
 import { TriageGauge } from '@/components/ui/TriageGauge';
-import type { Sections } from '@/content/home';
+import type { Sections } from '@/content/en/home';
 
 export function Problem({ title, items }: Sections['problem']) {
   return (
@@ -51,7 +51,9 @@ export function ProductTabs({ title, bold, tabsLabel, cta, example, tabs }: Sect
                     </li>
                   ))}
                 </ul>
-                <PillButton to={t.to} variant="teal" className="mt-auto">{`${cta} ${t.label}`}</PillButton>
+                <PillButton to={t.to} variant="teal" className="mt-auto">
+                  {cta(t.label)}
+                </PillButton>
               </Card>
               <div className="flex flex-col items-center gap-4 rounded-card bg-coral-400 p-6">
                 <p className="rounded-full bg-teal-950 px-3 py-1 text-sm font-semibold text-teal-200">{example}</p>

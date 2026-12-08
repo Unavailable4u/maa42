@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { site } from '@/content/site';
+import { config } from '@/content/config';
+import { useI18n } from '@/lib/i18n';
 import { EmergencyStrip } from './EmergencyStrip';
 import { Footer } from './Footer';
 import { Header, HEADER_HEIGHT_CLASS } from './Header';
@@ -23,12 +24,13 @@ function scrollToElement(el: HTMLElement) {
  */
 export function Layout() {
   const { pathname, hash } = useLocation();
+  const { locale, content } = useI18n();
   const mainRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
 
-  const dark = site.header.darkHeroPaths.includes(pathname);
-  const showStrip = site.emergency.stripPaths.includes(pathname);
+  const dark = config.darkHeroPaths.includes(pathname);
+  const showStrip = config.stripPaths.includes(pathname);
 
   // Route change: scroll to the top (or to the #hash target) and move focus into the new page so keyboard and
   // screen-reader users start at its <h1>. Skipped on first load so the browser keeps its natural behaviour.
@@ -66,7 +68,7 @@ export function Layout() {
         onClick={skipToContent}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-6 focus:py-3 focus:font-semibold focus:text-teal-900 focus:shadow-soft"
       >
-        Skip to content
+        {content.ui.skipToContent}
       </a>
 
       <Header dark={dark} />
@@ -85,6 +87,13 @@ export function Layout() {
 
       <Footer ref={footerRef} />
       <MobileCtaBar footerRef={footerRef} />
+
+      {/* Never reaches production by default: unreviewed Bangla is only in development and preview builds. */}
+      {locale === 'bn' && !__BN_REVIEWED__ && (
+        <p className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-triage-mid px-2 text-center text-[0.6875rem] font-semibold leading-4 text-triage-mid-text lg:inset-x-auto lg:bottom-3 lg:left-3 lg:top-auto lg:rounded-full lg:border-2 lg:border-triage-mid-accent lg:px-3 lg:py-1 lg:text-xs">
+          {content.ui.unreviewedTranslation}
+        </p>
+      )}
     </div>
   );
 }

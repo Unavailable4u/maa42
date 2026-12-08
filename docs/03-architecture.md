@@ -58,6 +58,8 @@ routes.ts           the sitemap + which patch builds each page
 | `PORT` | server | default 3000 |
 | `LEADS_WEBHOOK_URL` | server | early-access/contact forms (PATCH-10) |
 | `VITE_APP_URL` | web (dev only) | override “Open the app” target |
+| `VITE_SITE_URL` | web | public origin for canonical, `hreflang` and Open Graph URLs |
+| `VITE_BN_PREVIEW` | web (reviewers only) | `true` puts unreviewed Bangla in a build. Never on production (docs/translation-review.md) |
 | `VITE_ANALYTICS_*` | web | privacy-friendly analytics (PATCH-13) |
 
 ## 8. Security & privacy notes

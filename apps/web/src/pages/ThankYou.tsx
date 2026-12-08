@@ -2,12 +2,12 @@ import { useLocation } from 'react-router-dom';
 import { PillButton } from '@/components/ui/PillButton';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { thankYou as t } from '@/content/contact';
-import { site } from '@/content/site';
+import { useContent } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 import type { LeadType } from '@/lib/forms';
 
 export default function ThankYou() {
+  const { site, thankYou: t } = useContent();
   const type = (useLocation().state as { type?: LeadType } | null)?.type;
   const sent = type ? t.sent[type] : undefined;
   return (

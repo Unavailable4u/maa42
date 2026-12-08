@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/Badge';
 import { PillButton } from '@/components/ui/PillButton';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { site } from '@/content/site';
+import { useContent } from '@/lib/i18n';
 
 type HeroProps = {
   title: string;
@@ -15,6 +15,7 @@ type HeroProps = {
 };
 
 export function Hero({ title, text, badge, cta }: HeroProps) {
+  const { site } = useContent();
   return (
     <Section>
       {badge && (

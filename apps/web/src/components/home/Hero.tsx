@@ -4,13 +4,13 @@ import { DottedList } from '@/components/ui/DottedList';
 import { PillButton } from '@/components/ui/PillButton';
 import { Reveal } from '@/components/ui/Reveal';
 import { StatChip } from '@/components/ui/StatChip';
-import type { HeroContent } from '@/content/home';
+import type { HeroContent } from '@/content/en/home';
 import { HeroMotif } from './HeroMotif';
 import { HeroPhone } from './HeroPhone';
 
 /**
  * Home hero (PATCH-04): dark teal panel, inset from the viewport sides, large rounded bottom. The fixed header is
- * transparent on top of it (site.header.darkHeroPaths). DOM order = mobile order (docs/02 §4):
+ * transparent on top of it (config.darkHeroPaths). DOM order = mobile order (docs/02 §4):
  * headline → CTA → phone card → bullets → chips; on desktop the grid puts the phone card on the right.
  */
 export function Hero({ content }: { content: HeroContent }) {

@@ -1,13 +1,11 @@
 import { Block, Hero, List } from '@/components/product/blocks';
 import { EarlyAccess, Faq } from '@/components/home/Closing';
 import { Card } from '@/components/ui/Card';
-import { sections } from '@/content/home';
-import { sophiaFaq } from '@/content/faq';
-import { site } from '@/content/site';
-import { sophia as s } from '@/content/sophia';
+import { useContent } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 export default function Sophia() {
+  const { site, sections, sophiaFaq, sophia: s } = useContent();
   return (
     <>
       <Seo {...site.seo.pages['/product/sophia']} />

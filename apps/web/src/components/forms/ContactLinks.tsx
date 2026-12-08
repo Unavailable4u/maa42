@@ -1,14 +1,14 @@
 import { Linkedin, Mail } from 'lucide-react';
-import { contact } from '@/content/contact';
-import { site } from '@/content/site';
+import { config } from '@/content/config';
+import { useContent } from '@/lib/i18n';
 
 const link = 'inline-flex min-h-11 items-center gap-2 font-semibold text-teal-600 underline underline-offset-4';
 
-/** Email and LinkedIn from content/site.ts. Each shows only if it has a value (decision D10). */
+/** Email and LinkedIn from content/config.ts. Each shows only if it has a value (decision D10). */
 export function ContactLinks() {
-  const email: string = site.email;
-  const linkedin: string = site.social.linkedin;
-  const c = contact.details;
+  const email: string = config.email;
+  const linkedin: string = config.social.linkedin;
+  const c = useContent().contact.details;
   return (
     <ul>
       {email && (

@@ -3,13 +3,13 @@ import { EarlyAccess } from '@/components/home/Closing';
 import { Awards } from '@/components/home/Gated';
 import { Block, Hero } from '@/components/product/blocks';
 import { Card } from '@/components/ui/Card';
-import { about as a } from '@/content/about';
-import { recognition } from '@/content/recognition';
-import { site } from '@/content/site';
-import { team, type TeamMember } from '@/content/team';
+import { config } from '@/content/config';
+import type { TeamMember } from '@/content/en/team';
+import { useContent } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 function TeamCard({ member }: { member: TeamMember }) {
+  const { about: a } = useContent();
   // Photo and bio are gated: both need recorded consent (docs/04 §3, decision D9).
   const consented = Boolean(member.consentRef && member.verifiedOn);
   return (
@@ -25,7 +25,7 @@ function TeamCard({ member }: { member: TeamMember }) {
           href={member.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${a.team.linkedinLabel} ${member.name} (opens in a new tab)`}
+          aria-label={a.team.linkedinLabel(member.name)}
           className="mt-3 inline-flex size-11 items-center justify-center rounded-full bg-white text-teal-600"
         >
           <Linkedin aria-hidden size={20} strokeWidth={1.75} />
@@ -37,6 +37,7 @@ function TeamCard({ member }: { member: TeamMember }) {
 
 // The founders' story. Empty in production ⇒ nothing renders; in development a marked box says what is missing.
 function Story() {
+  const { about: a } = useContent();
   const { title, paragraphs, placeholder } = a.story;
   if (!paragraphs.length && !placeholder) return null;
   return (
@@ -57,6 +58,7 @@ function Story() {
 }
 
 export default function About() {
+  const { site, about: a, recognition, team } = useContent();
   return (
     <>
       <Seo {...site.seo.pages['/about']} />
@@ -64,7 +66,7 @@ export default function About() {
 
       <Block id="mission" title={a.mission.title}>
         <figure className="max-w-3xl">
-          <blockquote cite={site.social.linkedin} className="border-l-4 border-coral-500 pl-5 text-lead">
+          <blockquote cite={config.social.linkedin} className="border-l-4 border-coral-500 pl-5 text-lead">
             {a.mission.quote}
           </blockquote>
           <figcaption className="mt-3 pl-6 text-sm text-ink-600">{a.mission.attribution}</figcaption>

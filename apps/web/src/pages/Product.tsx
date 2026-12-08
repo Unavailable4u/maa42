@@ -4,12 +4,12 @@ import { EarlyAccess } from '@/components/home/Closing';
 import { Card } from '@/components/ui/Card';
 import { Carousel } from '@/components/ui/Carousel';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
-import { sections } from '@/content/home';
-import { product as p } from '@/content/product';
-import { site } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 export default function Product() {
+  const { content, num } = useI18n();
+  const { site, sections, product: p } = content;
   return (
     <>
       <Seo {...site.seo.pages['/product']} />
@@ -35,12 +35,12 @@ export default function Product() {
               <g key={i}>
                 <circle cx={x} cy={y} r="22" />
                 <text x={x} y={y + 6} textAnchor="middle" className="fill-white text-lg font-bold">
-                  {i + 1}
+                  {num(i + 1)}
                 </text>
               </g>
             ))}
           </svg>
-          <ol className="list-decimal space-y-4 pl-6 text-lead">
+          <ol className="localized-list list-decimal space-y-4 pl-6 text-lead">
             {p.loop.steps.map((s) => (
               <li key={s}>{s}</li>
             ))}

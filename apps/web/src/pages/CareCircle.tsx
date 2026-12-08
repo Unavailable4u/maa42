@@ -7,10 +7,7 @@ import { Container } from '@/components/ui/Container';
 import { IconChip } from '@/components/ui/IconChip';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { careCircle as c } from '@/content/careCircle';
-import { careCircleFaq } from '@/content/faq';
-import { sections } from '@/content/home';
-import { site } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 import { Seo } from '@/lib/seo';
 
 // Icons are presentation, not copy. They line up with `c.circle.people` and `c.sos.parts` by position.
@@ -18,6 +15,8 @@ const peopleIcons = [HeartHandshake, Users, Stethoscope, ClipboardList];
 const sosIcons = [Timer, PhoneCall];
 
 export default function CareCircle() {
+  const { content, num } = useI18n();
+  const { site, sections, careCircleFaq, careCircle: c } = content;
   return (
     <>
       <Seo {...site.seo.pages['/product/care-circle']} />
@@ -76,7 +75,7 @@ export default function CareCircle() {
           {c.summary.steps.map((s, i) => (
             <Card as="li" key={s.title}>
               <span aria-hidden className="text-h2 font-extrabold text-coral-700">
-                {i + 1}
+                {num(i + 1)}
               </span>
               <h3 className="mt-3 text-xl font-bold text-teal-900">{s.title}</h3>
               <p className="mt-2 text-ink-600">{s.text}</p>
