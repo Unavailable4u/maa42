@@ -1,25 +1,62 @@
 /* Maa42 design tokens (Tailwind v4 @theme). Components must use these — never raw hex.
-   Brand colours were sampled from the official logo: teal #0C6E79, coral #F36C58. */
+   Brand colours were sampled from the official logo: teal #0C6E79, coral #F36C58.
+
+   The default Tailwind palette is switched off (`--color-*: initial`) so only the colours below exist as utilities:
+   a class like `bg-gray-100` produces nothing instead of silently introducing an off-brand colour.
+
+   ── CONTRAST AUDIT (WCAG 2.2, relative-luminance formula; AA = 4.5:1 text, 3:1 large text / UI graphics) ──
+   TEXT on LIGHT surfaces
+     ink-900  on ivory-50 16.3 · white 17.1 · ivory-100 15.4 · ivory-200 14.6   ✔ body text
+     ink-600  on ivory-50  8.9 · white  9.4 · ivory-100  8.5 · ivory-200  8.0   ✔ secondary text
+     teal-900 on ivory-50 10.5 · white 11.1 · ivory-100 10.0 · teal-50 9.9       ✔ headings
+     teal-600 on ivory-50  5.7 · white  6.0                                      ✔ links / icons / focus ring
+     coral-700 on ivory-50 6.1 · white  6.4 · ivory-100 5.8 · coral-200 5.0      ✔ the ONLY coral allowed for text on light
+   TEXT on DARK surfaces
+     white    on teal-950 16.0 · teal-900 11.1 · teal-800 7.7                    ✔
+     teal-200 on teal-950 12.4 · teal-900  8.6 · teal-800 6.0                    ✔ body text on dark
+     teal-300 on teal-950  9.4 · teal-900  6.5                                   ✔
+     coral-300 on teal-950 ≥9  · coral-400 on teal-950 6.5                       ✔ eyebrows / accents on dark
+   BUTTONS
+     teal-950 on coral-400 6.5 · coral-500 5.4 · coral-300 9.4                   ✔ coral buttons ALWAYS use dark text
+     white    on teal-900 11.1 · teal-800 7.7                                    ✔
+   TRIAGE (icon + text + colour — never colour alone)
+     teal-900 on triage-low 9.9 · ink-900 on triage-mid 14.4 · triage-high-text on triage-high 7.2   ✔
+     accents (icons / outlines) ≥4.5 on every triage background and on white/ivory:
+       triage-low-accent = teal-600 · triage-mid-accent #a14d00 (min 4.54) · triage-high-accent #ba1a1a (min 5.0)
+   NON-TEXT / GRAPHICS
+     focus ring: teal-600 on light 5.4–6.0 ✔ (two-tone with a white halo so it also works on dark; see index.css)
+     coral-400 on teal-950 6.5 · coral-500 on teal-950 5.4 ✔
+   ── KNOWN EXCEPTIONS (do not "fix" by using these for text) ──
+     ✘ white on coral-500 = 3.0 → never put white text on coral.
+     ✘ coral-500 / coral-400 as TEXT or as a state-bearing border on light surfaces = 2.8–2.9 → use coral-700.
+       Coral-500 on light is allowed only for DECORATION that carries no information: heading underline accent,
+       dotted-list bullets, the logo (logotypes are exempt from contrast requirements).
+     ✘ `line` (#ebe8e3) on ivory = 1.2 → decorative hairlines only; never the sole boundary of an interactive control.
+*/
 @theme {
+  --color-*: initial;
+
   --font-sans: 'Plus Jakarta Sans Variable', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+
+  --color-white: #ffffff;
 
   /* Deep teal = the "dark hero" colour (replaces the template's near-black) */
   --color-teal-950: #00262b;
   --color-teal-900: #004349;
   --color-teal-800: #0d5c63;
-  --color-teal-600: #0c6e79;   /* logo teal */
+  --color-teal-600: #0c6e79; /* logo teal */
   --color-teal-300: #8fd1d9;
   --color-teal-200: #abeef6;
-  --color-teal-50:  #e3f6f8;
+  --color-teal-50: #e3f6f8;
 
   /* Coral = the "green accent" of the template. Large text / graphics / buttons with dark text only. */
-  --color-coral-500: #f36c58;  /* logo coral */
+  --color-coral-500: #f36c58; /* logo coral */
   --color-coral-400: #ff8162;
   --color-coral-300: #ffb4a2;
   --color-coral-200: #ffdad2;
-  --color-coral-700: #a43d23;  /* coral for TEXT on light backgrounds (AA) */
+  --color-coral-700: #a43d23; /* coral for TEXT on light backgrounds (AA) */
 
-  --color-ivory-50:  #fcf9f4;
+  --color-ivory-50: #fcf9f4;
   --color-ivory-100: #f6f3ee;
   --color-ivory-200: #f0ede9;
   --color-line: #ebe8e3;
@@ -27,12 +64,43 @@
   --color-ink-900: #1c1c19;
   --color-ink-600: #3f484a;
 
+  /* Triage levels: background + text + accent (icon / outline). Always shown with an icon AND a text label. */
   --color-triage-low: #e3f6f8;
+  --color-triage-low-text: var(--color-teal-900);
+  --color-triage-low-accent: var(--color-teal-600);
   --color-triage-mid: #ffe9c9;
+  --color-triage-mid-text: var(--color-ink-900);
+  --color-triage-mid-accent: #a14d00;
   --color-triage-high: #ffdad6;
   --color-triage-high-text: #93000a;
+  --color-triage-high-accent: #ba1a1a;
 
+  /* Shape */
   --radius-card: 1.75rem;
+  --radius-panel: 2.5rem;
   --radius-hero: 3rem;
   --shadow-soft: 0 24px 60px rgb(0 67 73 / 0.12);
+
+  /* Type scale (docs/02 §3): H1 40–72 · H2 36–44 · body 17–18 / 1.6. Heading weight 300 with one 800 word. */
+  --text-display: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-h2: clamp(2.25rem, 1.6rem + 1.2vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-body: clamp(1.0625rem, 1.03rem + 0.1vw, 1.125rem);
+  --text-body--line-height: 1.6;
+
+  /* Motion: ≤ 400 ms. Disabled globally under prefers-reduced-motion (see index.css). */
+  --animate-fade-in: fade-in 300ms ease-out both;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

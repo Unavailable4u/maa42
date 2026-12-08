@@ -2,11 +2,29 @@
 @import './tokens.css';
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-ivory-50 text-ink-900 font-sans antialiased; }
-  :focus-visible { outline: 3px solid var(--color-coral-500); outline-offset: 3px; }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory-50 text-ink-900 font-sans text-body antialiased;
+  }
+  /* Two-tone focus ring that stays visible on ANY surface: a teal-600 outline (≥5.4:1 on light surfaces) over a
+     white halo (≥11:1 on teal-900/950). The old coral-500 ring was only 2.8:1 on ivory. */
+  :focus-visible {
+    outline: 3px solid var(--color-teal-600);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--color-white);
+  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

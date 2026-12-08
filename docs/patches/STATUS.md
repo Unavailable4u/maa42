@@ -5,7 +5,7 @@ Update this file in every patch PR. Statuses: `todo` · `in-progress` · `review
 | Patch | Title | Size | Depends on | Status | Branch / PR |
 |---|---|---|---|---|---|
 | [00](PATCH-00-bootstrap.md) | Bootstrap, tooling & CI | S | — | `review` | `patch/00-bootstrap` |
-| [01](PATCH-01-design-system.md) | Design system & UI primitives | M | PATCH-00 | `todo` | |
+| [01](PATCH-01-design-system.md) | Design system & UI primitives | M | PATCH-00 | `review` | `patch/01-design-system` |
 | [02](PATCH-02-layout-shell.md) | Layout shell: header, footer, SEO helper, 404 | M | PATCH-01 | `todo` | |
 | [03](PATCH-03-integrate-medsophia-app.md) | Integrate the MedSophia app at /app (single deployable site) | L | PATCH-00 | `todo` | |
 | [04](PATCH-04-home-hero.md) | Home page: hero | M | PATCH-01, PATCH-02 | `todo` | |

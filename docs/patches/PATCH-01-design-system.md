@@ -1,6 +1,6 @@
 # PATCH-01 — Design system & UI primitives
 
-**Status:** `todo`  ·  **Branch:** `patch/01-design-system`  ·  **Size:** M  ·  **Depends on:** PATCH-00
+**Status:** `review`  ·  **Branch:** `patch/01-design-system`  ·  **Size:** M  ·  **Depends on:** PATCH-00
 
 ## Goal
 Turn the tokens into reusable, accessible components that reproduce the Xenon-style feel in Maa42 colours.
@@ -29,12 +29,12 @@ Turn the tokens into reusable, accessible components that reproduce the Xenon-st
 6. Create `brand/logo-lockup.svg` (mark + 'Maa42' text converted to outlines or using the font) and a `<Logo>` component with `light` / `dark` variants.
 
 ## Acceptance criteria
-- [ ] All components typed, keyboard & screen-reader friendly
-- [ ] No raw hex values in components
-- [ ] `/_design` renders all components without console errors
-- [ ] Contrast of every text/background pair ≥ AA (note exceptions)
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] All components typed, keyboard & screen-reader friendly
+- [x] No raw hex values in components
+- [x] `/_design` renders all components without console errors
+- [x] Contrast of every text/background pair ≥ AA (note exceptions)
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash
