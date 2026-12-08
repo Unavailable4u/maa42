@@ -66,6 +66,8 @@ function aistudioMediaPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
+    // The app is mounted at /app/ on the single deployable site (docs/03-architecture.md). Marketing site owns /.
+    base: '/app/',
     plugins: [react(), tailwindcss(), aistudioMediaPlugin()],
     resolve: {
       alias: {

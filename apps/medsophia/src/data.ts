@@ -1,10 +1,13 @@
 import { CareMember, AudioTrack, ArticleItem } from "./types";
 
+// Files in public/ are served under the Vite base (/app/), so never hard-code a leading "/".
+const BASE = import.meta.env.BASE_URL;
+
 export const ASSETS = {
-  logo: "/logo.svg",
-  emblem: "/logo.svg",
-  signInLogo: "/logo.svg",
-  signUpLogo: "/logo.svg",
+  logo: `${BASE}logo.svg`,
+  emblem: `${BASE}logo.svg`,
+  signInLogo: `${BASE}logo.svg`,
+  signUpLogo: `${BASE}logo.svg`,
   article1:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuAfc6kyyhK017Ld0aDOrWJoz9nDZqvbjv8xz_2lM3qb-IkquCf7q82GtcSI20DFjX57kqY3Wh82H3JiXRay8qMFR2NCYKtl0luazbG46JG5ep-IeCb2NkJ36jXLZzCyRK4NdM0orVE9Sb9u4Hl1GwXG5lXysw_G0aoRhsa4MyAg-9HC4BJMMcjLlovvFxuxzODyODU4ha5v6BVobB1HyIC-HmqEWvka8qU1lg5GJny9NO9GGACV4udKag",
   article2:

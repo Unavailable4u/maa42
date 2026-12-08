@@ -34,40 +34,43 @@ interface HomeScreenProps {
   onOpenResources: () => void;
   onOpenFindPeople: () => void;
 }
+// public/ files live under the Vite base (/app/).
+const BASE = import.meta.env.BASE_URL;
+
 const BABY_WEEKS: WeekData[] = [
   {
     week: 4,
-    imageUrl: "/week4.png",
+    imageUrl: `${BASE}week4.png`,
     sizeLabel: "poppy seed",
     note: "The neural tube begins to form.",
   },
   {
     week: 8,
-    imageUrl: "/week8.jpg",
+    imageUrl: `${BASE}week8.jpg`,
     sizeLabel: "raspberry",
     note: "Tiny fingers and toes start to appear.",
   },
   {
     week: 12,
-    imageUrl: "/week12.png",
+    imageUrl: `${BASE}week12.png`,
     sizeLabel: "lime",
     note: "Reflexes are developing — baby can curl toes.",
   },
   {
     week: 16,
-    imageUrl: "/week16.png",
+    imageUrl: `${BASE}week16.png`,
     sizeLabel: "avocado",
     note: "Baby may start making facial expressions.",
   },
   {
     week: 20,
-    imageUrl: "/week20.jpg",
+    imageUrl: `${BASE}week20.jpg`,
     sizeLabel: "banana",
     note: "Halfway there! Hearing is developing.",
   },
   {
     week: 24,
-    imageUrl: "/week24.png",
+    imageUrl: `${BASE}week24.png`,
     sizeLabel: "ear of corn",
     note: "Lungs are developing branching airways.",
   },
@@ -76,7 +79,7 @@ const BABY_WEEKS: WeekData[] = [
     // "week28.jpg" — spaces in filenames become broken/unreliable URLs
     // once they go through a build, even when percent-encoded.
     week: 28,
-    imageUrl: "/week28.jpg",
+    imageUrl: `${BASE}week28.jpg`,
     sizeLabel: "eggplant",
     note: "Baby can now blink and has eyelashes.",
   },

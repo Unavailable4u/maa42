@@ -16,6 +16,7 @@
     "build:web": "npm run build -w apps/web",
     "build:app": "npm run build -w apps/medsophia",
     "build": "npm run build:web && npm run build:app",
+    "start": "npm start -w apps/medsophia",
     "lint": "npm run lint -w apps/web && npm run lint -w apps/medsophia",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

@@ -1,7 +1,7 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import dotenv from "dotenv";
-import { createServer as createViteServer } from "vite";
 
 dotenv.config();
 
@@ -505,20 +505,82 @@ app.post("/api/bot/symptoms", async (req, res) => {
 // Skipped when MATERNIBOT_API_URL still points at localhost (local dev),
 // since there's nothing on Render to keep awake in that case.
 
-// Vite middleware setup
+// ---------------------------------------------------------------------------
+// Single deployable site (docs/03-architecture.md):
+//   /api/*  → the routes above
+//   /app/*  → the MedSophia SPA (apps/medsophia/dist, built with base "/app/")
+//   /*      → the marketing site (apps/web/dist), SPA fallback to its index.html
+// ---------------------------------------------------------------------------
+
+// Serves one built SPA: static files plus a fallback to its own index.html.
+function serveSpa(dist: string): express.Router {
+  const router = express.Router();
+  router.use(
+    express.static(dist, {
+      index: false, // "/" is handled by the fallback below
+      setHeaders(res, filePath) {
+        // Vite content-hashes everything in assets/, so it can be cached forever.
+        // index.html, sw.js, manifest.json… must revalidate so deploys (and service
+        // worker updates) are picked up.
+        const hashed = path.relative(dist, filePath).split(path.sep)[0] === "assets";
+        res.setHeader(
+          "Cache-Control",
+          hashed ? "public, max-age=31536000, immutable" : "no-cache",
+        );
+      },
+    }),
+  );
+  router.get("*", (req, res) => {
+    // A missing *file* (it has an extension, e.g. a stale hashed asset after a
+    // deploy) is a real 404, not the HTML shell. Extension-less URLs are client routes.
+    if (path.extname(req.path)) {
+      return res.status(404).type("text/plain").send("Not found");
+    }
+    res.setHeader("Cache-Control", "no-cache");
+    res.sendFile(path.join(dist, "index.html"));
+  });
+  return router;
+}
+
+// Vite middleware (dev) / static serving (prod)
 async function startServer() {
+  // Unknown /api routes answer with JSON, never with an HTML page.
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Not found" });
+  });
+
   if (process.env.NODE_ENV !== "production") {
+    // Dev: Vite serves the app under its `base` (/app/, see vite.config.ts).
+    // Imported lazily so the production bundle never loads Vite.
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+    // This file is bundled to apps/medsophia/dist-server/server.cjs (npm run build),
+    // outside both public dist folders so the bundle and its source map are never served.
+    const appRoot = path.resolve(__dirname, "..");
+    const appDist = path.join(appRoot, "dist");
+    const webDist = path.resolve(appRoot, "..", "web", "dist");
+
+    for (const [label, dir] of [
+      ["MedSophia app", appDist],
+      ["marketing site", webDist],
+    ]) {
+      if (!fs.existsSync(path.join(dir, "index.html"))) {
+        console.warn(`WARNING: ${label} build not found at ${dir} — run "npm run build" from the repo root.`);
+      }
+    }
+
+    // Canonical URL for the app has the trailing slash.
+    app.use((req, res, next) => {
+      if (req.path !== "/app") return next();
+      res.redirect(302, `/app/${req.url.slice(req.path.length)}`);
     });
+    app.use("/app", serveSpa(appDist)); // must come before the marketing site
+    app.use(serveSpa(webDist));
   }
 
   app.listen(PORT, "0.0.0.0", () => {

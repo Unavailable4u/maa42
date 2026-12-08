@@ -109,7 +109,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, userNa
             className="w-24 h-24 rounded-3xl bg-white shadow-xl border border-surface-container flex items-center justify-center p-3 relative overflow-hidden"
           >
             <img
-              src="/logo.svg"
+              src={`${import.meta.env.BASE_URL}logo.svg`}
               alt="MedSophia Maa42"
               className="w-full h-full object-contain"
             />

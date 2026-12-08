@@ -28,7 +28,8 @@ npm install        # installs both apps
 npm run dev        # starts BOTH: marketing site (:5173) + MedSophia app/server (:3000)
 npm run dev:web    # marketing site only → http://localhost:5173
 npm run dev:app    # MedSophia app only  → http://localhost:3000   (needs apps/medsophia/.env — see .env.example there)
-npm run build      # builds both
+npm run build      # builds web → app → server bundle (one runnable output)
+npm start          # serves everything on :3000 (run npm run build first): / marketing · /app/ product · /api/* backend
 npm run lint       # type-checks both + ESLint (incl. jsx-a11y & react-hooks rules) for apps/web
 npm run format     # Prettier (config: .prettierrc; apps/medsophia and docs/ are ignored)
 ```
@@ -62,4 +63,4 @@ Patches are ordered so that every merge leaves the site working. Don't skip ahea
 - ✅ Both apps install, type-check and build.
 - ✅ Marketing site scaffold: tokens, fonts, routing for all 14 sitemap routes (as “Not built yet” stubs), minimal header/footer, a placeholder hero that proves the direction.
 - ✅ Official logo traced to a clean SVG (`brand/logo-mark.svg`).
-- ⚠️ The MedSophia app is imported **unchanged** and has launch blockers (fake SOS number, demo data, claim wording…). They are fixed in **PATCH-06**. Do not publicly launch before it’s done.
+- ✅ The MedSophia app is mounted at `/app/` (PATCH-03). It has launch blockers (fake SOS number, demo data, claim wording…). They are fixed in **PATCH-06**. Do not publicly launch before it’s done.

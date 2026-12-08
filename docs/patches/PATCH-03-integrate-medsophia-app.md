@@ -1,6 +1,6 @@
 # PATCH-03 — Integrate the MedSophia app at /app (single deployable site)
 
-**Status:** `todo`  ·  **Branch:** `patch/03-integrate-medsophia-app`  ·  **Size:** L  ·  **Depends on:** PATCH-00
+**Status:** `review`  ·  **Branch:** `patch/03-integrate-medsophia-app`  ·  **Size:** L  ·  **Depends on:** PATCH-00
 
 ## Goal
 Make the existing MedSophia frontend + server part of the website: `/` marketing, `/app/` product, `/api/*` backend.
@@ -28,13 +28,13 @@ Make the existing MedSophia frontend + server part of the website: `/` marketing
 7. Smoke-test: load `/app/`, sign in/out, open Sophia (API reachable), install PWA, refresh on `/app/`, 404 on `/app/nope` falls back to the app.
 
 ## Acceptance criteria
-- [ ] Dev: `localhost:5173/app/` loads the app
-- [ ] Prod: `npm run build && npm start` serves `/`, `/product` (SPA fallback), `/app/`, `/api/health`
-- [ ] PWA installs from `/app/` and does not cache marketing pages
-- [ ] No root-absolute asset URL left in the app (grep proves it)
-- [ ] `apps/medsophia` diff is limited to path/base/PWA/server changes
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] Dev: `localhost:5173/app/` loads the app
+- [x] Prod: `npm run build && npm start` serves `/`, `/product` (SPA fallback), `/app/`, `/api/health`
+- [x] PWA installs from `/app/` and does not cache marketing pages
+- [x] No root-absolute asset URL left in the app (grep proves it)
+- [x] `apps/medsophia` diff is limited to path/base/PWA/server changes
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash

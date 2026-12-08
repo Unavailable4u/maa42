@@ -1,5 +1,8 @@
 // Minimal service worker for PWA installability.
 //
+// This file is served at /app/sw.js, so its scope is /app/ (set in src/main.tsx). It only ever
+// handles requests inside /app/: marketing pages (/, /product, ...) and /api are never cached.
+//
 // Deliberately NOT a heavy offline-caching strategy: this app shows live
 // clinical data (vitals, chat, MaterniBot sensor readings), so caching API
 // responses could show a user stale/wrong health information while
@@ -7,8 +10,10 @@
 // JS) so the app can install and open instantly — every /api/* call and
 // every Firestore request always goes to the network, never the cache.
 
-const CACHE_NAME = "maa42-shell-v1";
-const SHELL_ASSETS = ["/", "/index.html", "/manifest.json"];
+const CACHE_NAME = "maa42-shell-v2";
+// "/app/" — the folder this worker is served from.
+const BASE = new URL("./", self.location.href).pathname;
+const SHELL_ASSETS = [BASE, `${BASE}index.html`, `${BASE}manifest.json`];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -33,10 +38,13 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
-  // Never intercept API calls or cross-origin requests (Firestore, Groq,
-  // MaterniBot, etc.) — always hit the network for these.
+  // Never intercept API calls, cross-origin requests (Firestore, Groq,
+  // MaterniBot, etc.), anything outside /app/ (marketing pages), or non-GET
+  // requests — always hit the network for these.
   if (
+    event.request.method !== "GET" ||
     url.pathname.startsWith("/api/") ||
+    !url.pathname.startsWith(BASE) ||
     url.origin !== self.location.origin
   ) {
     return;
@@ -48,8 +56,10 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(event.request)),

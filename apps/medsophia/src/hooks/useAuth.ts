@@ -306,7 +306,7 @@ export function useAuth() {
 
   const requestPasswordReset = useCallback(async (email: string) => {
     const actionCodeSettings = {
-      url: `${window.location.origin}/?mode=resetPassword`,
+      url: `${window.location.origin}${import.meta.env.BASE_URL}?mode=resetPassword`,
       handleCodeInApp: false,
     };
 

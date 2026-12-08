@@ -12,6 +12,7 @@ The owner wants the MedSophia frontend to be **part of the website**; this layou
 - `apps/web` → `vite build` → `apps/web/dist` (served at `/`, SPA fallback to `index.html`; PATCH-13 adds prerendered HTML per route).
 - `apps/medsophia` → `vite build` with **`base: '/app/'`** → `apps/medsophia/dist` (served at `/app/`, fallback to its own `index.html`).
 - The existing Express server (`apps/medsophia/server.ts`) becomes the **single production entry**: `express.static` for both dist folders + `/api/*`. (Today it serves only the app at `/`.) One deploy (e.g. Render), one domain, no CORS.
+  `npm run build` (web → app → server bundle) writes the server to `apps/medsophia/dist-server/server.cjs` — deliberately outside both `dist` folders so the bundle and its source map are never served. `npm start` runs it (the bundle defaults `NODE_ENV` to `production`). Missing files with an extension 404; extension-less URLs fall back to the owning SPA's `index.html`; unknown `/api/*` returns a JSON 404.
 - Alternative later (v2): web on a static CDN, server only for `/app` + `/api`. Keep paths identical so the move is config-only.
 
 ## 3. Dev model

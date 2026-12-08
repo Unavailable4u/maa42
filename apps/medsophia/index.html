@@ -2,7 +2,9 @@
 <html lang="en">
   <head>
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0f1115" />
+    <meta name="theme-color" content="#00262B" />
+    <!-- The app sits behind login; only the marketing site is for search engines. -->
+    <meta name="robots" content="noindex" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <meta charset="UTF-8" />
     <meta
@@ -36,12 +38,5 @@
   >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("/sw.js");
-        });
-      }
-    </script>
   </body>
 </html>
