@@ -182,7 +182,7 @@ export const CareCircleScreen: React.FC<CareCircleScreenProps> = ({
                 className="w-5 h-5 text-on-error fill-current animate-bounce"
                 style={{ animationDuration: "2s" }}
               />
-              <span>Instant OB Triage Hotline</span>
+              <span>Emergency help</span>
             </div>
             <span className="text-xs bg-on-error/20 px-2 py-0.5 rounded-full text-on-error font-bold">
               24/7
@@ -457,23 +457,7 @@ export const CareCircleScreen: React.FC<CareCircleScreenProps> = ({
             whileHover={{ scale: 1.01 }}
             className="bg-surface p-4 rounded-2xl flex items-center justify-between shadow-xs border border-surface-container"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-primary-fixed text-on-primary-fixed flex flex-col items-center justify-center text-xs font-bold shrink-0">
-                <span className="text-sm">24</span>
-                <span className="text-[9px] uppercase tracking-wide">Oct</span>
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-on-surface">
-                  24-Week Comprehensive OB Checkup
-                </h4>
-                <p className="text-xs text-on-surface-variant">
-                  Metro Maternal Health &bull; Dr. Ananya Sharma
-                </p>
-              </div>
-            </div>
-            <span className="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full shrink-0">
-              10:00 AM
-            </span>
+            <p className="text-xs text-on-surface-variant">No appointments added.</p>
           </motion.div>
 
           <motion.div

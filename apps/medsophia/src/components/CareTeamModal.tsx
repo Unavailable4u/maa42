@@ -181,7 +181,7 @@ export const CareTeamModal: React.FC<CareTeamModalProps> = ({
               <div className="flex flex-col gap-3">
                 <input
                   className="bg-surface-container-low border border-surface-container rounded-xl px-3 py-2.5 text-sm text-on-surface"
-                  placeholder="Full name (e.g. Dr. Ananya Sharma)"
+                  placeholder="Full name"
                   value={draft.name}
                   onChange={(e) => setDraft({ ...draft, name: e.target.value })}
                 />

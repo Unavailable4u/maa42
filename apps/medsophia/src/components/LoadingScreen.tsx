@@ -14,7 +14,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, userNa
   const phases = [
     { title: 'Opening your sacred care sanctuary...', detail: 'Harmonizing personalized clinical profile' },
     { title: 'Synchronizing Maa42 postpartum milestones...', detail: 'Loading 42-day maternal recovery protocol' },
-    { title: 'Connecting Dr. Sharma & Care Circle...', detail: 'Securing encrypted telehealth channels' },
+    { title: 'Opening your Care Circle...', detail: 'Loading your contacts' },
     { title: `Welcome, ${userName}`, detail: 'MedSophia AI companion is ready' },
   ];
 

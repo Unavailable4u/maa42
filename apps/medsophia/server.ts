@@ -128,7 +128,7 @@ When answering:
 2. Provide concise clinical context for exactly this stage (${stage.label}) — do not describe a different week, trimester, or postpartum day than the one given.
 3. If relevant, classify the triage status: Low Risk / Routine Monitoring, Moderate, or Immediate Clinical Attention.
 4. Give 2-3 clear, actionable comfort steps or relief tips appropriate to this stage.
-5. Remind them gently that you provide supportive guidance, and to consult their lead OB-GYN (Dr. Ananya Sharma) for any sudden or severe changes.
+5. Remind them gently that you provide supportive guidance, and to consult their own doctor for any sudden or severe changes.
 Keep responses concise, beautifully structured, and avoid medical jargon without explanation.`;
 
     try {
@@ -178,7 +178,7 @@ Keep responses concise, beautifully structured, and avoid medical jargon without
       lower.includes("emergency") ||
       lower.includes("sos")
     ) {
-      reply = `You should call Dr. Sharma or your on-call triage immediately if you experience:
+      reply = `You should call your doctor or your local emergency number immediately if you experience:
 ${
   profile?.isPostpartum
     ? `• Heavy bleeding (soaking a pad in an hour) or large clots
@@ -193,7 +193,7 @@ ${
 • Marked decrease in your baby's regular movement pattern`
 }
 
-You can use the **SOS Escalation** button at the top or in the Care Circle tab anytime for one-touch access to the 24/7 ${profile?.isPostpartum ? "postpartum" : "OB"} triage hotline.`;
+Maa42 is not an emergency service. If you are in danger, call your local emergency number or go to the nearest hospital now.`;
     } else if (
       lower.includes("sleep") ||
       lower.includes("tired") ||
@@ -213,9 +213,9 @@ Most healthcare providers recommend noting when baby is typically active (often 
     } else {
       reply = profile?.isPostpartum
         ? `${opener} Your body is doing remarkable work recovering right now. Focus on hydration, gentle movement when you feel ready, and accepting help where you can get it.
-If you'd like me to log any symptoms for Dr. Sharma's upcoming visit, just let me know!`
+If you'd like me to log any symptoms for your next doctor's visit, just let me know!`
         : `${opener} Both you and your baby are reaching wonderful milestones at this stage.
-Remember to stay well hydrated (6 to 8 glasses daily), take gentle postural breaks, and listen to your body. If you'd like me to log any symptoms for Dr. Sharma's upcoming visit, just let me know!`;
+Remember to stay well hydrated (6 to 8 glasses daily), take gentle postural breaks, and listen to your body. If you'd like me to log any symptoms for your next doctor's visit, just let me know!`;
     }
 
     return res.json({ reply });

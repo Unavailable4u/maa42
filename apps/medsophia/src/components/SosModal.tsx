@@ -24,16 +24,9 @@ export const SosModal: React.FC<SosModalProps> = ({
   const [isTiming, setIsTiming] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [intensity, setIntensity] = useState<'Mild' | 'Moderate' | 'Intense'>('Moderate');
-  const [contractions, setContractions] = useState<ContractionRecord[]>([
-    { id: '1', startTime: '10:14 AM', durationSeconds: 52, intensity: 'Moderate' },
-    { id: '2', startTime: '10:21 AM', durationSeconds: 60, intensity: 'Moderate' },
-    { id: '3', startTime: '10:28 AM', durationSeconds: 58, intensity: 'Intense' },
-  ]);
-  // Real hotline number this button dials via a tel: link — replace with
-  // your actual triage line before shipping. No more fake "Connecting..."
-  // UI on an emergency-facing feature.
-  const HOTLINE_TEL = '+18005556224';
-  const HOTLINE_DISPLAY = '1-800-555-MAA42';
+  const [contractions, setContractions] = useState<ContractionRecord[]>([]);
+  // Set at build time. Unset => no call button.
+  const emergencyNumber = (import.meta.env.VITE_EMERGENCY_NUMBER ?? '').trim();
 
   useEffect(() => {
     setActiveTab(initialTab);
@@ -123,7 +116,7 @@ export const SosModal: React.FC<SosModalProps> = ({
             }`}
           >
             <Phone className="w-4 h-4" />
-            <span>OB Triage Hotline (24/7)</span>
+            <span>Emergency help</span>
           </button>
         </div>
 
@@ -244,25 +237,18 @@ export const SosModal: React.FC<SosModalProps> = ({
             </div>
 
             <div className="bg-surface-container-low p-5 rounded-2xl border border-surface-container text-center">
-              <h4 className="text-sm font-bold text-on-surface mb-1">
-                Metro Maternal Health On-Call OB Desk
-              </h4>
-              <p className="text-xs text-on-surface-variant mb-4">
-                Staffed 24 hours by board-certified OB-GYNs and triage midwives.
-              </p>
+              <p className="text-sm font-bold text-on-surface mb-3">In danger? Call your local emergency number or go to the nearest hospital now. Maa42 is not an emergency service.</p>
 
+              {emergencyNumber && (
               <motion.a
                 whileTap={{ scale: 0.96 }}
-                href={`tel:${HOTLINE_TEL}`}
+                href={`tel:${emergencyNumber}`}
                 className="w-full py-4 rounded-full bg-error text-on-error font-bold text-sm shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Phone className="w-5 h-5 fill-current" />
-                <span>Call 24/7 OB Triage ({HOTLINE_DISPLAY})</span>
+                <span>Call {emergencyNumber}</span>
               </motion.a>
-              <p className="text-[11px] text-on-surface-variant text-center mt-2 flex items-center justify-center gap-1.5">
-                <HeartPulse className="w-3.5 h-3.5" />
-                <span>Tapping dials your device&apos;s phone app directly — no in-app simulation.</span>
-              </p>
+              )}
             </div>
           </div>
         )}

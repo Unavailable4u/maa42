@@ -41,9 +41,6 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
         x: 50, y, size: 14, font: fontBold, color: primary,
       });
       y -= 16;
-      page.drawText('Metro Maternal Health Clinic - Dr. Ananya Sharma, MD', {
-        x: 50, y, size: 9, font, color: muted,
-      });
       y -= 30;
 
       const fields: [string, string][] = [
@@ -59,7 +56,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
       }
 
       y -= 10;
-      page.drawText('7-Day Clinical Remote Digest & AI Triage Notes', {
+      page.drawText('Summary of your logs', {
         x: 50, y, size: 10, font: fontBold, color: primary,
       });
       y -= 18;
@@ -89,7 +86,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
       }
 
       y -= 10;
-      page.drawText('Electronically Signed & Audited by Sophia AI Clinical Engine', {
+      page.drawText('AI-drafted summary of what you logged - review with your doctor', {
         x: 50, y, size: 8, font, color: primary,
       });
 
@@ -128,15 +125,12 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
               <h2 className="text-sm font-bold text-primary tracking-wide">
                 MEDSOPHIA TELEHEALTH SUMMARY
               </h2>
-              <p className="text-[11px] text-on-surface-variant">
-                Metro Maternal Health Clinic &bull; Dr. Ananya Sharma, MD
-              </p>
+              
             </div>
           </div>
           <div className="text-right text-[11px] text-on-surface-variant font-mono">
             <span>Date: {new Date().toLocaleDateString()}</span>
-            <br />
-            <span className="text-primary font-bold">Confidential EHR</span>
+            
           </div>
         </div>
 
@@ -156,30 +150,22 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
             <span className="text-on-surface-variant block font-medium">Est. Due Date:</span>
             <span className="font-bold text-on-surface">{user.dueDate || '—'}</span>
           </div>
-          <div>
-            <span className="text-on-surface-variant block font-medium">Care Circle:</span>
-            <span className="font-bold text-primary">Active Synced</span>
-          </div>
+          
         </div>
 
         {/* Body content */}
         <div className="bg-surface p-4 rounded-xl border border-surface-container mb-4 text-xs text-on-surface leading-relaxed space-y-3">
           <h3 className="font-bold uppercase tracking-wider text-secondary text-[11px]">
-            7-Day Clinical Remote Digest &amp; AI Triage Notes
+            Summary of your logs
           </h3>
           <div className="whitespace-pre-line font-mono text-[11px] bg-surface-container-lowest p-3 rounded-lg border border-surface-container">
             {summaryText}
-          </div>
-          <div className="pt-2 text-[11px] text-on-surface-variant">
-            <p>
-              <strong>Clinical Action Plan:</strong> Continue maternal iron supplementation and daily 2.0L hydration. Patient advised to utilize side-lying rest for mild ligamentous stretch tension. No acute fetal compromise or hypertensive risks noted.
-            </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 text-xs text-primary font-semibold mb-6">
           <ShieldCheck className="w-4 h-4" />
-          <span>Electronically Signed &amp; Audited by Sophia AI Clinical Engine</span>
+          <span>AI-drafted summary of what you logged. Review it with your doctor.</span>
         </div>
 
         {/* Actions */}
@@ -189,7 +175,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
             className="flex items-center gap-2 bg-surface text-on-surface border border-surface-container-high px-4 py-2.5 rounded-full text-xs font-semibold hover:bg-surface-container transition-all cursor-pointer"
           >
             <Printer className="w-4 h-4" />
-            <span>Print Clinical PDF</span>
+            <span>Download summary PDF</span>
           </button>
 
           <button

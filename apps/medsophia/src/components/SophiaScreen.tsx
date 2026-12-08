@@ -176,7 +176,7 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
           ? {
               status: "Triage Status: Clinical Check Advised",
               description:
-                "Please reach out to your lead OB-GYN or use SOS hotline.",
+                "Please reach out to your lead OB-GYN or call your local emergency number.",
               level: "high",
             }
           : undefined,
@@ -190,8 +190,8 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
         id: `sophia-${Date.now()}`,
         sender: "sophia",
         text: user.isPostpartum
-          ? `Thank you for sharing. On ${stageLabel}, your body is doing tremendous work healing and recovering. If you feel cramping or discomfort, take a gentle 15-minute rest with a warm compress and stay hydrated. Dr. Sharma's team is alerted if any persistent discomfort arises.`
-          : `Thank you for sharing. Around ${stageLabel}, your body is doing tremendous work growing your baby. If you feel tightness, take a gentle 15-minute rest on your left side with an electrolyte beverage. Dr. Sharma's team is alerted if any persistent discomfort arises.`,
+          ? `Thank you for sharing. On ${stageLabel}, your body is doing tremendous work healing and recovering. If you feel cramping or discomfort, take a gentle 15-minute rest with a warm compress and stay hydrated. No one is alerted automatically. If it persists or worsens, contact your doctor.`
+          : `Thank you for sharing. Around ${stageLabel}, your body is doing tremendous work growing your baby. If you feel tightness, take a gentle 15-minute rest on your left side with an electrolyte beverage. No one is alerted automatically. If it persists or worsens, contact your doctor.`,
         timestamp: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",

@@ -132,7 +132,7 @@ export const MoodModal: React.FC<MoodModalProps> = ({
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Add personal notes or sensations for Dr. Sharma..."
+            placeholder="Add personal notes or sensations for your doctor..."
             className="w-full bg-surface-container-low p-3 rounded-xl text-xs text-on-surface border border-surface-container focus:outline-none focus:ring-2 focus:ring-primary h-16 resize-none"
           />
         </div>

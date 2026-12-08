@@ -91,7 +91,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
             transition={{ delay: 0.3 }}
             className="text-on-surface-variant text-base sm:text-lg mb-8 leading-relaxed font-body"
           >
-            Nurturing your 42-day postpartum recovery with intelligent guidance, seamless partner sync, and compassionate clinical oversight.
+            Nurturing your 42-day postpartum recovery with intelligent guidance, seamless partner sync, and easy sharing with your own doctor.
           </motion.p>
 
           {/* Action Buttons */}
@@ -203,36 +203,6 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         </div>
       </section>
 
-      {/* Testimonial Banner */}
-      <motion.section
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mb-12 bg-primary text-on-primary p-6 sm:p-8 rounded-3xl relative overflow-hidden shadow-md"
-      >
-        <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
-          <Heart className="w-48 h-48 fill-current" />
-        </div>
-        <div className="relative z-10 max-w-lg">
-          <div className="flex items-center gap-1 text-on-primary-fixed mb-3">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-current text-secondary-container" />
-            ))}
-          </div>
-          <p className="text-lg sm:text-xl font-medium italic mb-4 leading-snug">
-            &ldquo;Having Sophia answer my frantic 3 AM feeding questions while automatically updating my OB-GYN gave me the peace of mind every new mother deserves.&rdquo;
-          </p>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container font-bold flex items-center justify-center text-sm shadow-xs">
-              AM
-            </div>
-            <div>
-              <h4 className="text-sm font-bold">Aaliyah M.</h4>
-              <p className="text-xs text-primary-fixed-dim">New mom to baby Leo &bull; Day 14</p>
-            </div>
-          </div>
-        </div>
-      </motion.section>
 
       {/* Onboarding / Setup Modal */}
       <AnimatePresence>

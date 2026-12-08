@@ -37,8 +37,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose }) 
             <Clock className="w-3.5 h-3.5" />
             <span>{article.readTime}</span>
           </span>
-          <span>&bull;</span>
-          <span>Medically Reviewed by Dr. Ananya Sharma</span>
+          
         </div>
 
         <h2 className="text-xl font-bold font-headline text-primary mb-3 leading-snug">

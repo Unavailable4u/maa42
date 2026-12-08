@@ -333,8 +333,7 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           >
             <CheckCircle className="w-4 h-4 text-primary shrink-0" />
             <span>
-              Daily {user.isPostpartum ? "recovery" : "wellness"} log updated
-              &amp; synchronized with Dr. Sharma&apos;s chart.
+              Daily {user.isPostpartum ? "recovery" : "wellness"} log updated.
             </span>
           </motion.div>
         )}

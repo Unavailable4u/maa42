@@ -1,6 +1,6 @@
 # PATCH-06 — MedSophia app: launch blockers & honesty fixes
 
-**Status:** `todo`  ·  **Branch:** `patch/06-app-launch-blockers`  ·  **Size:** L  ·  **Depends on:** PATCH-03
+**Status:** `in-progress`  ·  **Branch:** `patch/06-app-launch-blockers`  ·  **Size:** L  ·  **Depends on:** PATCH-03
 
 ## Goal
 Fix everything in the imported app that would make the website (or app) say or do something untrue or unsafe. Calling it a public beta requires this patch.
@@ -33,7 +33,7 @@ Fix everything in the imported app that would make the website (or app) say or d
 - [ ] SOS button is hidden or dials a configured real number
 - [ ] App shows Beta + disclaimers + feedback link
 - [ ] Logo is the official one everywhere
-- [ ] Viewport allows zoom
+- [x] Viewport allows zoom
 - [ ] `npm run lint && npm run build` pass; manual smoke test of Home, Sophia, Tracker, Care Circle, SOS, PDF preview
 - [ ] `npm run lint` and `npm run build` pass
 - [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated

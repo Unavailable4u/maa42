@@ -103,7 +103,7 @@ export const BreathingVisualizer: React.FC = () => {
               Diaphragmatic &amp; Pelvic Floor Breathing
             </h3>
             <p className="text-[11px] text-on-surface-variant">
-              Clinically verified 4-4-4 rhythm for postpartum calmness
+              A 4-4-4 breathing rhythm for relaxation
             </p>
           </div>
         </div>
