@@ -10,6 +10,8 @@ import MaterniBot from '@/pages/MaterniBot';
 import Safety from '@/pages/Safety';
 import About from '@/pages/About';
 import Faq from '@/pages/Faq';
+import Contact from '@/pages/Contact';
+import ThankYou from '@/pages/ThankYou';
 import ComingSoon from '@/pages/ComingSoon';
 import NotFound from '@/pages/NotFound';
 import { routes } from '@/routes';
@@ -25,6 +27,8 @@ const BUILT_PATHS: readonly string[] = [
   '/safety',
   '/about',
   '/faq',
+  '/contact',
+  '/thank-you',
 ];
 
 // Internal design kit (noindex). Lazy so it never weighs on the main bundle.
@@ -51,6 +55,8 @@ export default function App() {
         <Route path="/safety" element={<Safety />} />
         <Route path="/about" element={<About />} />
         <Route path="/faq" element={<Faq />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/thank-you" element={<ThankYou />} />
         {routes
           .filter((r) => !BUILT_PATHS.includes(r.path))
           .map((r) => (

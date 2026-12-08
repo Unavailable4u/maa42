@@ -47,3 +47,21 @@ Owner to answer or provide:
 Notes:
 - `App.tsx` was edited only to wire the three routes. Safety was already in the header and footer.
 - The web bundle is now just over Vite's 500 kB warning (about 511 kB, 161 kB gzip). Route splitting fits PATCH-13.
+
+## Contact and lead capture (PATCH-10)
+Before the forms go live:
+- Set `LEADS_WEBHOOK_URL` on the server (name who receives the leads). Without it, production forms report an error.
+- Publish the Privacy Policy (PATCH-11): the forms collect personal details. Then refer to it in the consent sentence (`content/contact.ts`) and bump `CONSENT_VERSION` (`apps/medsophia/leads.ts`).
+- Set `TRUST_PROXY_HOPS` to match the host (PATCH-15). If it is wrong behind a proxy, all visitors can share one rate limit.
+
+Owner to answer:
+- "I am: expecting / a new mother" comes from blueprint §7.10, but it reveals pregnancy status. Keep it, or drop those two choices? (D12, counsel.)
+- Reply time (`contact.details.replyTime`) and public email (D10) are empty, so both are hidden.
+
+Notes:
+- Rate limit: 5 sends per IP per 10 minutes, in memory. Mobile networks often share IP addresses, so watch for real visitors being limited.
+- `maternibot` checkbox on the early access form covers the D3 waitlist.
+- Analytics: forms dispatch a `maa42:analytics` window event with the event name only. PATCH-13 should listen for it.
+- `/safety` "Report a safety concern" still points to LinkedIn or email; it could now point to `/contact` (outside this patch).
+- Added outside the listed scope: `content/contact.ts` (copy), `apps/medsophia/leads.ts` and `leads.test.ts` (so `server.ts` stays small and testable), and two routes in `App.tsx`.
+- Tests are not part of `npm run lint` or CI. Run `npx tsx --test leads.test.ts src/utils/redFlags.test.ts` in `apps/medsophia`.

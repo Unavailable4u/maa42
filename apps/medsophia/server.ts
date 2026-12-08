@@ -1,5 +1,6 @@
 import express from "express";
 import { detectRedFlag, URGENT_REPLY } from "./src/utils/redFlags";
+import { createLeadStore, leadsRouter } from "./leads";
 import fs from "fs";
 import path from "path";
 import dotenv from "dotenv";
@@ -8,6 +9,14 @@ dotenv.config();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+
+// Website forms. Mounted before the global JSON parser so its smaller size limit applies.
+// Behind a reverse proxy, set TRUST_PROXY_HOPS so the rate limit sees each visitor's IP, not the proxy's.
+const proxyHops = Number(process.env.TRUST_PROXY_HOPS);
+if (Number.isInteger(proxyHops) && proxyHops > 0) app.set("trust proxy", proxyHops);
+const leadStore = createLeadStore(process.env);
+if (!leadStore) console.warn("WARNING: LEADS_WEBHOOK_URL is not set. The website forms will report an error.");
+app.use("/api/leads", leadsRouter(leadStore));
 
 app.use(express.json());
 

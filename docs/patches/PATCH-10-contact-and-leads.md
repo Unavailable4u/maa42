@@ -1,6 +1,6 @@
 # PATCH-10 — Contact, early access & lead capture
 
-**Status:** `todo`  ·  **Branch:** `patch/10-contact-and-leads`  ·  **Size:** M  ·  **Depends on:** PATCH-02
+**Status:** `review`  ·  **Branch:** `patch/10-contact-and-leads`  ·  **Size:** M  ·  **Depends on:** PATCH-02
 
 ## Goal
 Working forms with a real backend endpoint.
@@ -26,12 +26,12 @@ Working forms with a real backend endpoint.
 5. Show contact email/LinkedIn only if present in `site.ts`.
 
 ## Acceptance criteria
-- [ ] Submitting each tab reaches the adapter (dev console shows payload)
-- [ ] Spam honeypot + rate limit tested
-- [ ] No health data fields anywhere
-- [ ] Forms usable by keyboard/screen reader
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] Submitting each tab reaches the adapter (dev console shows payload)
+- [x] Spam honeypot + rate limit tested
+- [x] No health data fields anywhere (owner to confirm the "I am: expecting / new mother" choice, see docs/open-questions.md)
+- [x] Forms usable by keyboard/screen reader (keyboard and markup checked; not tried with a real screen reader)
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash

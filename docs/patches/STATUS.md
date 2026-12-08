@@ -14,7 +14,7 @@ Update this file in every patch PR. Statuses: `todo` · `in-progress` · `review
 | [07](PATCH-07-product-hub-sophia.md) | Product overview + Sophia page | M | PATCH-05 | `review` | `patch/07-product-hub-sophia` |
 | [08](PATCH-08-product-feature-pages.md) | Recovery Tracker, Care Circle & MaterniBot pages | L | PATCH-07 | `review` | `patch/08-product-feature-pages` |
 | [09](PATCH-09-trust-pages.md) | Safety, About & FAQ pages | M | PATCH-05 | `review` | `patch/09-trust-pages` |
-| [10](PATCH-10-contact-and-leads.md) | Contact, early access & lead capture | M | PATCH-02 | `todo` | |
+| [10](PATCH-10-contact-and-leads.md) | Contact, early access & lead capture | M | PATCH-02 | `review` | `patch/10-contact-and-leads` |
 | [11](PATCH-11-legal-pages.md) | Privacy, Terms & Medical Disclaimer | S | PATCH-02 | `todo` | |
 | [12](PATCH-12-i18n-bangla.md) | Internationalisation (English + বাংলা) | M | PATCH-09 | `todo` | |
 | [13](PATCH-13-seo-analytics-prerender.md) | SEO, prerendering, analytics & performance | M | PATCH-09 | `todo` | |
