@@ -83,7 +83,7 @@ export const SosModal: React.FC<SosModalProps> = ({
             </div>
             <div>
               <h2 className="text-lg font-bold text-on-surface">Urgent Maternal Triage</h2>
-              <p className="text-xs text-on-surface-variant">Rapid Assessment &amp; Clinical Escalation</p>
+              <p className="text-xs text-on-surface-variant">Contraction timer and emergency help</p>
             </div>
           </div>
           <button

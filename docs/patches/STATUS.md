@@ -10,7 +10,7 @@ Update this file in every patch PR. Statuses: `todo` · `in-progress` · `review
 | [03](PATCH-03-integrate-medsophia-app.md) | Integrate the MedSophia app at /app (single deployable site) | L | PATCH-00 | `review` | `patch/03-integrate-medsophia-app` |
 | [04](PATCH-04-home-hero.md) | Home page: hero | M | PATCH-01, PATCH-02 | `review` | `patch/04-home-hero` |
 | [05](PATCH-05-home-sections.md) | Home page: tabs, bento, scenarios, safety, how-it-works, CTA | L | PATCH-04 | `review` | `patch/05-home-sections` |
-| [06](PATCH-06-app-launch-blockers.md) | MedSophia app: launch blockers & honesty fixes | L | PATCH-03 | `in-progress` | `patch/06-app-launch-blockers` |
+| [06](PATCH-06-app-launch-blockers.md) | MedSophia app: launch blockers & honesty fixes | L | PATCH-03 | `review` | `patch/06-app-launch-blockers` |
 | [07](PATCH-07-product-hub-sophia.md) | Product overview + Sophia page | M | PATCH-05 | `todo` | |
 | [08](PATCH-08-product-feature-pages.md) | Recovery Tracker, Care Circle & MaterniBot pages | L | PATCH-07 | `todo` | |
 | [09](PATCH-09-trust-pages.md) | Safety, About & FAQ pages | M | PATCH-05 | `todo` | |

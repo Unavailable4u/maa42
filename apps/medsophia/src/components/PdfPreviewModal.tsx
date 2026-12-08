@@ -37,7 +37,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
       const muted = rgb(0.4, 0.42, 0.42);
       let y = height - 60;
 
-      page.drawText('MEDSOPHIA TELEHEALTH SUMMARY', {
+      page.drawText('AI-DRAFTED SUMMARY OF YOUR LOGS', {
         x: 50, y, size: 14, font: fontBold, color: primary,
       });
       y -= 16;
@@ -123,7 +123,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
             </div>
             <div>
               <h2 className="text-sm font-bold text-primary tracking-wide">
-                MEDSOPHIA TELEHEALTH SUMMARY
+                AI-DRAFTED SUMMARY OF YOUR LOGS
               </h2>
               
             </div>

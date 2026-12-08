@@ -62,7 +62,8 @@ export const Header: React.FC<HeaderProps> = ({
           title="Return to Welcome Page"
         >
           <div className="w-10 h-10 rounded-xl bg-white shadow-xs border border-surface-container flex items-center justify-center p-1">
-            <Maa42Logo className="h-8 w-8 transition-transform group-hover:scale-105" />
+            <Maa42Logo className="h-8 w-8" />
+            <span className="rounded-full bg-primary text-on-primary px-2 py-0.5 text-[10px] font-bold">Beta</span>
           </div>
           <div className="flex flex-col">
             <AnimatePresence mode="wait">

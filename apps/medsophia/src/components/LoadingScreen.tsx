@@ -12,7 +12,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, userNa
   const [phaseIndex, setPhaseIndex] = useState(0);
 
   const phases = [
-    { title: 'Opening your sacred care sanctuary...', detail: 'Harmonizing personalized clinical profile' },
+    { title: 'Opening your sacred care sanctuary...', detail: 'Harmonizing your profile' },
     { title: 'Synchronizing Maa42 postpartum milestones...', detail: 'Loading 42-day maternal recovery protocol' },
     { title: 'Opening your Care Circle...', detail: 'Loading your contacts' },
     { title: `Welcome, ${userName}`, detail: 'MedSophia AI companion is ready' },
@@ -168,7 +168,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, userNa
 
         {/* Progress numbers & skip */}
         <div className="w-full flex items-center justify-between text-[11px] text-on-surface-variant font-semibold">
-          <span>Clinical sync {progress}%</span>
+          <span>Loading {progress}%</span>
           <button
             onClick={onComplete}
             className="text-primary hover:underline cursor-pointer transition-colors"

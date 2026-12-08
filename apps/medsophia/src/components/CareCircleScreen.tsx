@@ -1,3 +1,4 @@
+import { BetaNote } from "./BetaNote";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { CareMember, UserProfile } from "../types";
@@ -106,6 +107,7 @@ export const CareCircleScreen: React.FC<CareCircleScreenProps> = ({
       transition={{ duration: 0.35, ease: "easeOut" }}
       className="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-2 pb-28 flex flex-col"
     >
+      <BetaNote />
       {/* Top Welcome & Status Banner */}
       <div className="bg-primary-container text-on-primary-container p-6 rounded-3xl shadow-sm mb-6 relative overflow-hidden flex flex-col justify-between border border-primary/20">
         <motion.div
@@ -124,11 +126,10 @@ export const CareCircleScreen: React.FC<CareCircleScreenProps> = ({
             </span>
           </div>
           <h2 className="text-xl font-bold text-on-primary mb-1">
-            Your Care Circle is Synchronized
+            Your Care Circle
           </h2>
           <p className="text-sm text-on-primary-container/95 leading-relaxed">
-            Collaborative maternal care updates, direct escalation paths, and
-            automated telehealth summaries for your care team.
+            Keep your contacts close and prepare summaries to share with your own doctor.
           </p>
         </div>
       </div>
@@ -200,7 +201,7 @@ export const CareCircleScreen: React.FC<CareCircleScreenProps> = ({
             </div>
             <div>
               <h3 className="text-base font-bold text-on-surface">
-                Telehealth Clinical Summary
+                Summary for your doctor
               </h3>
               <p className="text-xs text-on-surface-variant">
                 AI-generated digest from your logged vitals ({stageLabel})
@@ -221,7 +222,7 @@ export const CareCircleScreen: React.FC<CareCircleScreenProps> = ({
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-primary flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 animate-spin" />
-                <span>AI Clinical Digest Generating...</span>
+                <span>Writing your summary...</span>
               </span>
               <span className="text-[11px] text-on-surface-variant">
                 Analyzing logged vitals

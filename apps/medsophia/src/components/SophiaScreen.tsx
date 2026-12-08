@@ -1,3 +1,4 @@
+import { BetaNote } from "./BetaNote";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChatMessage, UserProfile } from "../types";
@@ -29,57 +30,12 @@ function getStageLabel(user: UserProfile): string {
 }
 
 function buildDefaultMessages(user: UserProfile): ChatMessage[] {
-  const stage = getStageLabel(user);
-
-  if (user.isPostpartum) {
-    return [
-      {
-        id: "msg-1",
-        sender: "user",
-        text: `Hi Sophia, I've been feeling some cramping today. Is this normal on ${stage}?`,
-        timestamp: "Today, 9:42 AM",
-      },
-      {
-        id: "msg-2",
-        sender: "sophia",
-        text: `Hello! It is completely understandable to check on this. Mild cramping on ${stage} is often your uterus contracting back to size (afterpains), especially if you're breastfeeding. Let's make sure you're safe and comfortable.`,
-        timestamp: "Today, 9:43 AM",
-        triage: {
-          status: "Triage Status: Low Risk / Routine Monitoring",
-          description: "No red flags detected. Rest recommended.",
-          level: "low",
-        },
-        steps: [
-          "Warmth: A warm compress on your lower abdomen can ease afterpain cramping.",
-          "Empty your bladder regularly: A full bladder can worsen cramping and slow recovery.",
-          "Rest lying down: Lying flat for a while can reduce pelvic pressure between feeds.",
-        ],
-      },
-    ];
-  }
-
   return [
     {
       id: "msg-1",
-      sender: "user",
-      text: `Hi Sophia, I've been feeling some mild pelvic pressure today. Is this normal around ${stage}?`,
-      timestamp: "Today, 9:42 AM",
-    },
-    {
-      id: "msg-2",
       sender: "sophia",
-      text: `Hello! It is completely understandable to check on this. Mild pelvic pressure around ${stage} is often caused by the growing uterus and shifting ligaments (like round ligaments). However, let's make sure you're safe and comfortable.`,
-      timestamp: "Today, 9:43 AM",
-      triage: {
-        status: "Triage Status: Low Risk / Routine Monitoring",
-        description: "No red flags detected. Rest recommended.",
-        level: "low",
-      },
-      steps: [
-        "Change Positions: Lie down on your left side to improve blood flow to the uterus and relieve pelvic load.",
-        "Hydrate: Drink a large glass of water. Dehydration can sometimes trigger mild uterine irritability.",
-        "Support Belt: Consider wearing a maternity support band if you are planning to be on your feet today.",
-      ],
+      text: `Hello, I’m Sophia. You’re at ${getStageLabel(user)}. What would you like to ask? I give supportive information, not a diagnosis.`,
+      timestamp: "",
     },
   ];
 }
@@ -174,9 +130,9 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
         }),
         triage: isUrgent
           ? {
-              status: "Triage Status: Clinical Check Advised",
+              status: "Talk to your doctor",
               description:
-                "Please reach out to your lead OB-GYN or call your local emergency number.",
+                "Please reach out to your doctor or call your local emergency number.",
               level: "high",
             }
           : undefined,
@@ -215,6 +171,7 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
       transition={{ duration: 0.35, ease: "easeOut" }}
       className="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-2 pb-28 flex flex-col"
     >
+      <BetaNote />
       {/* Top Banner / Support Care Card */}
       <div className="bg-primary-container text-on-primary-container p-6 rounded-3xl shadow-md relative overflow-hidden mb-6 border border-primary/20">
         <motion.div
@@ -258,7 +215,7 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
 
         <p className="relative z-10 text-sm text-on-primary-container/95 leading-relaxed">
           Your personalized companion for {stageLabel}. I am here to answer
-          clinical questions, provide symptom relief guides, and coordinate with
+          health questions, provide symptom relief guides, and coordinate with
           your care team.
         </p>
       </div>
@@ -418,7 +375,7 @@ export const SophiaScreen: React.FC<SophiaScreenProps> = ({
                   className="w-2 h-2 rounded-full bg-primary"
                 />
               </div>
-              <span>Sophia is crafting clinical guidance...</span>
+              <span>Sophia is writing a reply...</span>
             </div>
           </motion.div>
         )}

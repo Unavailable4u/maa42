@@ -270,7 +270,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             <div className="mt-6 flex items-center gap-2 bg-secondary-fixed/30 px-4 py-2.5 rounded-full text-xs text-secondary font-medium shadow-xs">
               <ShieldCheck className="w-4 h-4" />
-              <span>Your health data is securely encrypted &amp; private</span>
+              <span>Your private health profile is tied to your account</span>
             </div>
           </div>
         ) : mode === 'forgot' ? (

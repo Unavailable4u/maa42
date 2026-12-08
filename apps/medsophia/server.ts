@@ -116,17 +116,17 @@ app.post("/api/chat", async (req, res) => {
     const stage = describeStage(profile);
     const name = profile?.name ? ` ${profile.name}` : "";
 
-    const systemInstruction = `You are Sophia, an empathetic, supportive, clinical AI maternal companion for MedSophia Maa42.
+    const systemInstruction = `You are Sophia, an empathetic, supportive AI maternal companion. You do not diagnose, and you never claim to have alerted or contacted anyone for MedSophia Maa42.
 The user${name} is currently at ${stage.label}${
       profile?.isPostpartum
         ? ", in their 42-day golden postpartum recovery (Maa42)"
         : ""
     }.
-Your tone is deeply compassionate, clinically sound, reassuring, and gentle.
+Your tone is deeply compassionate, accurate, reassuring, and gentle.
 When answering:
 1. Provide a warm, empathetic validation of how they are feeling.
-2. Provide concise clinical context for exactly this stage (${stage.label}) — do not describe a different week, trimester, or postpartum day than the one given.
-3. If relevant, classify the triage status: Low Risk / Routine Monitoring, Moderate, or Immediate Clinical Attention.
+2. Provide concise, plain-language context for exactly this stage (${stage.label}) — do not describe a different week, trimester, or postpartum day than the one given.
+3. If relevant, classify the triage status: Low Risk / Routine Monitoring, Moderate, or Seek Care Now.
 4. Give 2-3 clear, actionable comfort steps or relief tips appropriate to this stage.
 5. Remind them gently that you provide supportive guidance, and to consult their own doctor for any sudden or severe changes.
 Keep responses concise, beautifully structured, and avoid medical jargon without explanation.`;
@@ -251,8 +251,8 @@ app.post("/api/clinical-summary", async (req, res) => {
     }
 
     const systemPrompt =
-      "You generate concise, clean clinical summaries for OB-GYN review, formatted as bullet points for a digital telehealth dashboard. Only use the vitals/symptoms actually provided — never invent numbers that weren't given.";
-    const prompt = `Generate a concise clinical summary for OB-GYN review for a patient at ${stageLabel}.
+      "You generate concise summaries of what the user logged, for their own doctor, with no diagnosis or action plan, formatted as bullet points for a digital telehealth dashboard. Only use the vitals/symptoms actually provided — never invent numbers that weren't given.";
+    const prompt = `Generate a concise summary of these logs for a person at ${stageLabel}.
 BP: ${bp || "not logged"}
 Weight change: ${weightChange || "not logged"}
 Recent symptoms: ${symptoms || "none reported"}

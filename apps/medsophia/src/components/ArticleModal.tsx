@@ -51,7 +51,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose }) 
         <div className="bg-primary-fixed/40 p-4 rounded-2xl border border-primary/20 mb-6">
           <h4 className="text-xs font-bold text-primary uppercase tracking-wider mb-1 flex items-center gap-1.5">
             <Heart className="w-4 h-4 fill-current text-primary" />
-            <span>Clinical Pearl for Week 24</span>
+            <span>Good to know</span>
           </h4>
           <p className="text-xs text-on-primary-fixed-variant leading-relaxed">
             Take 5 minutes every evening after hydration to practice belly breathing with your hands on your lower abdomen. Your baby can sense maternal parasympathetic calming signals.

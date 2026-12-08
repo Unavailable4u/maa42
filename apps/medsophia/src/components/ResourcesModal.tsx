@@ -37,7 +37,7 @@ export const ResourcesModal: React.FC<ResourcesModalProps> = ({
               Maternal Care Resources
             </h2>
             <p className="text-xs text-on-surface-variant">
-              Clinical guides, trimester milestones &amp; audio therapy
+              Reading guides, trimester milestones &amp; relaxation audio
             </p>
           </div>
         </div>
