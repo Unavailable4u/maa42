@@ -1,6 +1,6 @@
 # PATCH-04 — Home page: hero
 
-**Status:** `todo`  ·  **Branch:** `patch/04-home-hero`  ·  **Size:** M  ·  **Depends on:** PATCH-01, PATCH-02
+**Status:** `review`  ·  **Branch:** `patch/04-home-hero`  ·  **Size:** M  ·  **Depends on:** PATCH-01, PATCH-02
 
 ## Goal
 Recreate the template's hero (dark rounded panel, light headline + bold word, connected bullets, phone card, chips) for Maa42.
@@ -29,11 +29,11 @@ Recreate the template's hero (dark rounded panel, light headline + bold word, co
 
 ## Acceptance criteria
 - [ ] Matches the template's structure (compare crops) in Maa42 colours
-- [ ] Looks right at 360 / 768 / 1280
+- [x] Looks right at 360 / 768 / 1280 (also 1024; no horizontal overflow)
 - [ ] Lighthouse a11y ≥ 95 on `/`
-- [ ] No invented facts; beta + not-an-emergency line present
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] No invented facts; beta + not-an-emergency line present
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash
