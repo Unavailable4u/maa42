@@ -9,3 +9,8 @@
 - Feedback address or form (D10).
 - Emergency number (D5).
 - Remove demo care-team entries already seeded into existing accounts.
+
+## Sophia urgent-message detection (found in PATCH-07)
+- The app flags only "bleed", "severe" and "leak". Fever, reduced baby movement and self-harm thoughts are not flagged.
+- Prepared fallback replies can say "No red flags detected" without checking for them.
+- Fix before launch, with clinician review.

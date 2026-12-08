@@ -14,3 +14,9 @@ export const faq = [
   },
   { q: 'Is it free?', a: 'It is free during the beta.' },
 ];
+
+export const sophiaFaq = [
+  { q: 'Is Sophia a doctor?', a: 'No. Sophia is an AI companion that gives supportive information.' },
+  { q: 'Can Sophia be wrong?', a: 'Yes. Check anything that worries you with your own doctor.' },
+  { q: 'Does Sophia alert my family or doctor?', a: 'No. Contact them yourself.' },
+];

@@ -1,6 +1,6 @@
 # PATCH-07 — Product overview + Sophia page
 
-**Status:** `todo`  ·  **Branch:** `patch/07-product-hub-sophia`  ·  **Size:** M  ·  **Depends on:** PATCH-05
+**Status:** `review`  ·  **Branch:** `patch/07-product-hub-sophia`  ·  **Size:** M  ·  **Depends on:** PATCH-05
 
 ## Goal
 Explain the whole system, then Sophia in depth.
@@ -27,7 +27,7 @@ Explain the whole system, then Sophia in depth.
 - [ ] Content matches real app behaviour (reviewer cross-checks server.ts)
 - [ ] No claims beyond docs/04
 - [ ] Responsive + a11y checks pass
-- [ ] `npm run lint` and `npm run build` pass
+- [x] `npm run lint` and `npm run build` pass
 - [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
