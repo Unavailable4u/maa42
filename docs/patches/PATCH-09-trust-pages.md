@@ -1,6 +1,6 @@
 # PATCH-09 — Safety, About & FAQ pages
 
-**Status:** `todo`  ·  **Branch:** `patch/09-trust-pages`  ·  **Size:** M  ·  **Depends on:** PATCH-05
+**Status:** `review`  ·  **Branch:** `patch/09-trust-pages`  ·  **Size:** M  ·  **Depends on:** PATCH-05
 
 ## Goal
 The pages that earn trust.
@@ -23,12 +23,12 @@ The pages that earn trust.
 3. `/faq`: grouped accordion from `content/faq.ts` (drafts in blueprint §15.2; ⚠️ items flagged), anchor links, **FAQPage JSON-LD**.
 
 ## Acceptance criteria
-- [ ] No unverifiable claim
-- [ ] Placeholders never render in production builds
-- [ ] FAQ JSON-LD validates
-- [ ] Safety page prominent in nav/footer
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] No unverifiable claim (owner to confirm one line in the quoted LinkedIn text, see docs/open-questions.md)
+- [x] Placeholders never render in production builds
+- [x] FAQ JSON-LD validates (parsed and checked against the visible answers locally; run validator.schema.org after deploy)
+- [x] Safety page prominent in nav/footer
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash

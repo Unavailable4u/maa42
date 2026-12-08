@@ -25,3 +25,25 @@
 - D3: the MaterniBot waitlist button links to `/contact`. PATCH-10 should include a way to join that waitlist.
 - Confirm the deployed `firestore.rules` match the repo, and whether `VITE_EMERGENCY_NUMBER` is set in production. The Care Circle page says the call button appears only if a number is set up.
 - Reused the hero progress ring: exported `ProgressRing` from `components/home/HeroPhone.tsx` (adds an optional `className`; the hero is unchanged). `App.tsx` was edited only to wire the three routes.
+
+## Trust pages (PATCH-09)
+Found in the app while checking page claims (not fixed here, the app is out of scope):
+- **Fix before launch:** MaterniBot data is not per user. `/api/bot/*` has no authentication and sends no user id, so reminders, symptom entries and the synced due date are shared. `/safety` and `/faq` say so; update both when it is fixed.
+- `/api/chat` and `/api/clinical-summary` have no authentication or rate limit.
+- `firestore.rules` let any signed-in user create a conversation or friendship that includes another user, without an accepted request.
+- The app does not move the pregnancy week or postpartum day forward by itself. `/faq` says so; check the tracker and home copy.
+- Sign-up asks users to agree to Terms and a Privacy Policy that do not exist yet (PATCH-11).
+- Home page says "Always points to human care", but some prepared fallback replies (for example, sleep) do not mention a doctor.
+
+Owner to answer or provide:
+- Founding story (150–250 words) for `content/about.ts` → `story.paragraphs`. The section is absent in production until then.
+- D9: confirm all three people agree to be named; photos and bios need `consentRef` and `verifiedOn` in `content/team.ts`.
+- The official LinkedIn text says "culturally localized guidance". It is quoted word for word, but the app does not show this today.
+- D10: with no safety email, "Report a safety concern" links to LinkedIn. Confirm the page can receive messages, or set `site.email`.
+- Confirm the FAQ answers marked "⚠️ CONFIRM" in `content/faq.ts` (processors and hosting, deletion, MaterniBot status and readings, pricing, languages).
+- `// CLINICIAN_REVIEW`: the "When to seek care now" list, Sophia's level names and "Why 42 days?". Numeric thresholds are left out.
+- `/safety` links to `/privacy`, which is a stub until PATCH-11.
+
+Notes:
+- `App.tsx` was edited only to wire the three routes. Safety was already in the header and footer.
+- The web bundle is now just over Vite's 500 kB warning (about 511 kB, 161 kB gzip). Route splitting fits PATCH-13.

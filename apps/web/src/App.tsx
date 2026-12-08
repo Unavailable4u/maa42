@@ -7,6 +7,9 @@ import Sophia from '@/pages/Sophia';
 import RecoveryTracker from '@/pages/RecoveryTracker';
 import CareCircle from '@/pages/CareCircle';
 import MaterniBot from '@/pages/MaterniBot';
+import Safety from '@/pages/Safety';
+import About from '@/pages/About';
+import Faq from '@/pages/Faq';
 import ComingSoon from '@/pages/ComingSoon';
 import NotFound from '@/pages/NotFound';
 import { routes } from '@/routes';
@@ -19,6 +22,9 @@ const BUILT_PATHS: readonly string[] = [
   '/product/recovery-tracker',
   '/product/care-circle',
   '/product/maternibot',
+  '/safety',
+  '/about',
+  '/faq',
 ];
 
 // Internal design kit (noindex). Lazy so it never weighs on the main bundle.
@@ -42,6 +48,9 @@ export default function App() {
         <Route path="/product/recovery-tracker" element={<RecoveryTracker />} />
         <Route path="/product/care-circle" element={<CareCircle />} />
         <Route path="/product/maternibot" element={<MaterniBot />} />
+        <Route path="/safety" element={<Safety />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/faq" element={<Faq />} />
         {routes
           .filter((r) => !BUILT_PATHS.includes(r.path))
           .map((r) => (
