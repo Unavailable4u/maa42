@@ -63,3 +63,126 @@ export const home = {
 
 export type HeroContent = typeof home.hero;
 export type HeroPhoneContent = HeroContent['phone'];
+
+export const sections = {
+  problem: {
+    title: 'Most of motherhood happens between appointments',
+    items: [
+      'A cramp at week 30, late at night.',
+      'A warm forehead on day 9 after birth.',
+      'A new feeling, and no idea if it is normal.',
+    ],
+  },
+  features: {
+    title: 'Care between visits, with Maa42',
+    bold: 'Maa42',
+    tabsLabel: 'Maa42 features',
+    cta: 'Learn about',
+    example: 'Example screen',
+    tabs: [
+      {
+        id: 'sophia',
+        label: 'Sophia',
+        to: '/product/sophia',
+        text: 'An AI companion for questions that come up at home.',
+        benefits: [
+          'Guidance matched to your week or day',
+          'Plain-language explanations',
+          'Reminds you when to talk to a doctor',
+        ],
+        screen: [
+          'Day 9 after birth',
+          'Is this cramping normal?',
+          'It is often afterpains. If it gets worse, talk to your doctor.',
+        ],
+      },
+      {
+        id: 'tracker',
+        label: '42-Day Tracker',
+        to: '/product/recovery-tracker',
+        text: 'A gentle roadmap through recovery after birth.',
+        benefits: ['See which day you are on', 'Check in on how you feel', 'Keep your logs in one place'],
+        screen: ['Day 9 of 42', 'Mood check-in', 'Hydration'],
+      },
+      {
+        id: 'circle',
+        label: 'Care Circle',
+        to: '/product/care-circle',
+        text: 'Keep the people who support you close.',
+        benefits: [
+          'Save your partner and doctor as contacts',
+          'Prepare a summary for your visit',
+          'You choose what to share',
+        ],
+        screen: ['Your care circle', 'Partner', 'Your own doctor'],
+      },
+      {
+        id: 'bot',
+        label: 'MaterniBot',
+        to: '/product/maternibot',
+        text: 'A companion device, currently a prototype.',
+        benefits: ['Built for reminders', 'Built for symptom logs', 'Offers a Bangla language setting'],
+        screen: ['MaterniBot prototype', 'Reminder', 'Symptom log'],
+      },
+    ],
+  },
+  bento: {
+    title: 'Everything a mother needs, gently',
+    bold: 'gently',
+    stage: {
+      title: 'Stage-aware guidance',
+      text: 'Information that follows your week of pregnancy or your day after birth.',
+    },
+    // CLINICIAN_REVIEW: level names from docs/01 §7.1.
+    triage: {
+      title: 'Clear danger signs',
+      text: 'Example of the three levels of guidance.',
+      labels: { low: 'Routine monitoring', mid: 'Talk to your doctor', high: 'Seek care now' },
+    },
+    privacy: {
+      title: 'Private by design',
+      text: 'Database rules limit your private health profile and logs to your own signed-in account.',
+    },
+    language: {
+      title: 'Speaks your language',
+      text: 'The app is in English today. The MaterniBot screen also offers Bangla.',
+    },
+    share: { title: 'Share with your circle', text: 'Take a summary to your family and your own doctor.' },
+  },
+  how: {
+    title: 'How it works',
+    steps: [
+      { title: 'Tell us where you are', text: 'Your due date or your day after birth.' },
+      { title: 'Ask, log and track', text: 'Sophia gives supportive guidance for your stage.' },
+      { title: 'Share and get care', text: 'Show your circle, and see a doctor with a clear summary.' },
+    ],
+  },
+  scenarios: {
+    title: 'Moments Maa42 is made for',
+    tag: 'Scenario',
+    items: [
+      {
+        title: 'A 3 AM cramp',
+        text: 'You want to understand what you feel and know what would mean calling a doctor.',
+      },
+      {
+        title: 'A fever worry on day 9',
+        text: 'You need a clear nudge toward care, without waiting for the next visit.',
+      },
+      { title: 'A partner who wants to help', text: 'They want to know how you are doing and who to call.' },
+    ],
+  },
+  safety: {
+    title: 'Our safety promise',
+    principles: ['Supportive, not diagnostic', 'Private by design', 'Always points to human care'],
+    link: { label: 'Read about safety', to: '/safety' },
+  },
+  gated: { testimonials: 'In their words', recognition: 'Recognition', stories: 'Stories' },
+  faq: { title: 'Common questions', link: { label: 'All questions', to: '/faq' } },
+  cta: {
+    title: 'Be part of early access',
+    text: 'Maa42 is in beta. Please don’t share medical details when you contact us.',
+    link: { label: 'Get early access', to: '/contact' },
+  },
+};
+export type Sections = typeof sections;

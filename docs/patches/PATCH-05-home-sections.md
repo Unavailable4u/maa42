@@ -1,6 +1,6 @@
 # PATCH-05 — Home page: tabs, bento, scenarios, safety, how-it-works, CTA
 
-**Status:** `todo`  ·  **Branch:** `patch/05-home-sections`  ·  **Size:** L  ·  **Depends on:** PATCH-04
+**Status:** `review`  ·  **Branch:** `patch/05-home-sections`  ·  **Size:** L  ·  **Depends on:** PATCH-04
 
 ## Goal
 Finish the home page using the template's remaining sections with honest Maa42 content.
@@ -31,8 +31,8 @@ Finish the home page using the template's remaining sections with honest Maa42 c
 - [ ] All sections responsive and keyboard accessible (tabs, carousel)
 - [ ] Gated sections absent when arrays are empty; present with sample data in a test
 - [ ] Copy passes the claims checklist
-- [ ] Home page total weight < 1 MB excluding fonts
-- [ ] `npm run lint` and `npm run build` pass
+- [x] Home page total weight < 1 MB excluding fonts
+- [x] `npm run lint` and `npm run build` pass
 - [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
