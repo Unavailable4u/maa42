@@ -1,6 +1,6 @@
 # PATCH-11 — Privacy, Terms & Medical Disclaimer
 
-**Status:** `todo`  ·  **Branch:** `patch/11-legal-pages`  ·  **Size:** S  ·  **Depends on:** PATCH-02
+**Status:** `review`  ·  **Branch:** `patch/11-legal-pages`  ·  **Size:** S  ·  **Depends on:** PATCH-02
 
 ## Goal
 Legal pages scaffolded from the blueprint with clear placeholders, ready for counsel.
@@ -24,11 +24,11 @@ Legal pages scaffolded from the blueprint with clear placeholders, ready for cou
 5. A visible `DRAFT — counsel review required` banner controlled by `legal.status` in content; must be 'final' before launch (PATCH-15 checks).
 
 ## Acceptance criteria
-- [ ] All three pages linked in footer
-- [ ] Placeholders `[ ]` are obvious and counted in a checklist
-- [ ] Processors list matches actual code
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] All three pages linked in footer
+- [x] Placeholders `[ ]` are obvious and counted in a checklist (`docs/legal-checklist.md`)
+- [x] Processors list matches actual code (hosting, form destination and MaterniBot host are not in the code, so they are placeholders)
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash

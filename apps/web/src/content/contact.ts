@@ -104,8 +104,9 @@ export const contact = {
 
   common: {
     noMedical: 'Please don’t share medical details here.',
-    // PATCH-11: once the Privacy Policy exists, refer to it here and bump CONSENT_VERSION in apps/medsophia/leads.ts.
-    consent: 'I agree that Maa42 may keep these details and contact me about this request.',
+    // Bump CONSENT_VERSION in apps/medsophia/leads.ts when this sentence or the final Privacy Policy changes.
+    consent: 'I agree that Maa42 may keep these details and contact me about this request, as the Privacy Policy describes.',
+    privacyLink: { label: 'Read the Privacy Policy (opens in a new tab)', to: '/privacy' },
     optional: '(optional)',
     choose: 'Choose one',
     sending: 'Sending…',

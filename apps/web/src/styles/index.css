@@ -28,3 +28,19 @@
     }
   }
 }
+
+/* Printing a legal page: keep the document, drop the header, footer and bottom bar around it. */
+@media print {
+  div:has(> main .legal-doc) > :not(main) {
+    display: none !important;
+  }
+  body:has(.legal-doc) {
+    background: var(--color-white);
+  }
+  .legal-doc {
+    padding-block: 0;
+  }
+  .legal-doc h2 {
+    break-after: avoid;
+  }
+}

@@ -115,6 +115,15 @@ export function LeadForm({ form }: { form: LeadFormContent }) {
           error={message('consent')}
           onChange={(v) => set('consent', v)}
         />
+        {/* A new tab, so reading the policy does not lose what has been typed. Outside the label on purpose. */}
+        <a
+          href={contact.common.privacyLink.to}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-teal-600 underline underline-offset-4"
+        >
+          {contact.common.privacyLink.label}
+        </a>
 
         <div role="alert">
           {Object.keys(errors).length > 0 && <ErrorText id={`${uid}-summary`}>{contact.errors.summary}</ErrorText>}

@@ -17,7 +17,7 @@ export interface LeadStore {
 }
 
 // Bump when the consent sentence on the website changes (content/contact.ts).
-export const CONSENT_VERSION = "2026-12";
+export const CONSENT_VERSION = "2026-12-08";
 
 type Rule =
   | { kind: "text"; max: number; optional?: boolean; multiline?: boolean }

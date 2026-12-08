@@ -65,3 +65,28 @@ Notes:
 - `/safety` "Report a safety concern" still points to LinkedIn or email; it could now point to `/contact` (outside this patch).
 - Added outside the listed scope: `content/contact.ts` (copy), `apps/medsophia/leads.ts` and `leads.test.ts` (so `server.ts` stays small and testable), and two routes in `App.tsx`.
 - Tests are not part of `npm run lint` or CI. Run `npx tsx --test leads.test.ts src/utils/redFlags.test.ts` in `apps/medsophia`.
+
+## Legal pages (PATCH-11)
+The three pages are drafts. Placeholders and launch steps are in `docs/legal-checklist.md`.
+
+For counsel (D12). From secondary summaries of the Personal Data Protection Act, 2026 (Act No. 63 of 2026), so check the Act itself:
+- It is reported as passed in April 2026 and mostly deemed in force from 6 November 2025, with the complaints and fines sections waiting for a government notice.
+- Health data is reported as sensitive, and anyone under 18 as a child who needs a parent's or guardian's consent. The app has no age check and no parental consent.
+- Check the rules on notices, consent, rights, retention, breach notice and sending data abroad.
+
+Found in the app (not fixed here, the app is out of scope):
+- **Fix before launch:** the sign-up box says "Terms of Service" and "Privacy Policy" but neither is a link (`AuthModal.tsx`). The same sentence says health data "remains secure and private", which docs/04 does not allow.
+- Care contacts without a picture link send the contact's name to `api.dicebear.com` (`CareTeamModal.tsx`). Draw the initials on the device instead, then remove DiceBear from the policy.
+- The app loads Google Fonts (`index.html`), although docs/03 §8 says fonts are self-hosted.
+- "Delete for everyone" leaves the 80-character preview in the other person's notifications.
+- "Remember me" does nothing.
+- There is no report button for messages.
+
+Owner to answer:
+- The MaterniBot service's code is not in this repo. Confirm what it keeps, for how long, who runs it and whether it sends data anywhere else.
+- Set `VITE_FEEDBACK_URL`, or the in-app deletion link the policy mentions stays hidden.
+
+Notes:
+- Added outside the listed scope: `components/legal/LegalPage.tsx`, print rules in `styles/index.css`, three routes in `App.tsx`, `docs/legal-checklist.md`.
+- Follow-up left by PATCH-10: the consent sentence now mentions the Privacy Policy, the forms link to it and `CONSENT_VERSION` is `2026-12-08`.
+- Draft pages are `noindex`.

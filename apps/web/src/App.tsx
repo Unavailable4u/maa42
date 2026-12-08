@@ -12,6 +12,9 @@ import About from '@/pages/About';
 import Faq from '@/pages/Faq';
 import Contact from '@/pages/Contact';
 import ThankYou from '@/pages/ThankYou';
+import Privacy from '@/pages/Privacy';
+import Terms from '@/pages/Terms';
+import MedicalDisclaimer from '@/pages/MedicalDisclaimer';
 import ComingSoon from '@/pages/ComingSoon';
 import NotFound from '@/pages/NotFound';
 import { routes } from '@/routes';
@@ -29,6 +32,9 @@ const BUILT_PATHS: readonly string[] = [
   '/faq',
   '/contact',
   '/thank-you',
+  '/privacy',
+  '/terms',
+  '/medical-disclaimer',
 ];
 
 // Internal design kit (noindex). Lazy so it never weighs on the main bundle.
@@ -57,6 +63,9 @@ export default function App() {
         <Route path="/faq" element={<Faq />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/thank-you" element={<ThankYou />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/medical-disclaimer" element={<MedicalDisclaimer />} />
         {routes
           .filter((r) => !BUILT_PATHS.includes(r.path))
           .map((r) => (
