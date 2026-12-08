@@ -1,6 +1,6 @@
 # PATCH-02 — Layout shell: header, footer, SEO helper, 404
 
-**Status:** `todo`  ·  **Branch:** `patch/02-layout-shell`  ·  **Size:** M  ·  **Depends on:** PATCH-01
+**Status:** `review`  ·  **Branch:** `patch/02-layout-shell`  ·  **Size:** M  ·  **Depends on:** PATCH-01
 
 ## Goal
 Real site chrome used by every page.
@@ -29,13 +29,13 @@ Real site chrome used by every page.
 7. Real 404 page (warm copy per blueprint §7.12) and use it for unknown routes; skip-link and focus management on route change.
 
 ## Acceptance criteria
-- [ ] Header/footer correct at 360/768/1280
-- [ ] Menu is fully keyboard operable
-- [ ] Every route sets a unique title/description
-- [ ] 404 works
-- [ ] No empty footer items
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] AGENTS.md Definition of done satisfied; `STATUS.md` updated
+- [x] Header/footer correct at 360/768/1280
+- [x] Menu is fully keyboard operable
+- [x] Every route sets a unique title/description
+- [x] 404 works
+- [x] No empty footer items
+- [x] `npm run lint` and `npm run build` pass
+- [x] AGENTS.md Definition of done satisfied; `STATUS.md` updated
 
 ## Verify
 ```bash

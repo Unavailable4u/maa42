@@ -1,11 +1,13 @@
 import { site } from '@/content/site';
 import { Button } from '@/components/ui/Button';
+import { Seo } from '@/lib/seo';
 
 // PLACEHOLDER hero that proves the design direction (dark teal, rounded bottom, light headline + one bold word).
 // The real home page is built in PATCH-04 / PATCH-05 — follow docs/02-design-direction.md.
 export default function Home() {
   return (
     <section className="rounded-b-[var(--radius-hero)] bg-teal-950 text-white">
+      <Seo {...site.seo.pages['/']} />
       <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-40 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="mb-5 inline-block rounded-full bg-teal-900 px-4 py-2 text-sm font-semibold text-teal-200">Now in beta · Pregnancy to day 42</p>

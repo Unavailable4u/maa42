@@ -1,46 +1,90 @@
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { site } from '@/content/site';
-import { Button } from '@/components/ui/Button';
+import { EmergencyStrip } from './EmergencyStrip';
+import { Footer } from './Footer';
+import { Header, HEADER_HEIGHT_CLASS } from './Header';
+import { MobileCtaBar } from './MobileCtaBar';
 
-function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <Link to="/" className="flex items-center gap-2 text-2xl font-extrabold" aria-label="Maa42 home">
-      <img src="/logo-mark.svg" alt="" className="size-9" />
-      <span className={light ? 'text-white' : 'text-teal-900'}>Maa<span className="text-coral-500">42</span></span>
-    </Link>
-  );
+// Space to leave above an element we scroll to, so it does not hide under the fixed header (80px + breathing room).
+const SCROLL_OFFSET = 88;
+
+function scrollToElement(el: HTMLElement) {
+  window.scrollTo({
+    top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET),
+    left: 0,
+    behavior: 'instant',
+  });
 }
 
-// Minimal shell. PATCH-02 replaces this with the real header (dark-hero variant, mobile menu), footer, emergency strip.
+/**
+ * Site chrome shared by every page: skip link, header, optional emergency strip, <main>, footer, mobile CTA bar.
+ * Pages render their own <Seo /> and exactly one <h1>.
+ */
 export function Layout() {
-  const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
-  const dark = pathname === '/';
+  const { pathname, hash } = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
+  const previousPath = useRef(pathname);
+
+  const dark = site.header.darkHeroPaths.includes(pathname);
+  const showStrip = site.emergency.stripPaths.includes(pathname);
+
+  // Route change: scroll to the top (or to the #hash target) and move focus into the new page so keyboard and
+  // screen-reader users start at its <h1>. Skipped on first load so the browser keeps its natural behaviour.
+  useEffect(() => {
+    const pathChanged = previousPath.current !== pathname;
+    previousPath.current = pathname;
+
+    if (hash) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) scrollToElement(target);
+      return;
+    }
+    if (!pathChanged) return;
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const main = mainRef.current;
+    const heading = main?.querySelector<HTMLElement>('h1');
+    if (heading) heading.tabIndex = -1;
+    (heading ?? main)?.focus({ preventScroll: true });
+  }, [pathname, hash]);
+
+  const skipToContent = (e: React.MouseEvent) => {
+    // Move focus without adding "#main" to the URL.
+    e.preventDefault();
+    const main = mainRef.current;
+    if (!main) return;
+    main.focus({ preventScroll: true });
+    scrollToElement(main);
+  };
+
   return (
-    <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
-      <header className={dark ? 'absolute inset-x-0 top-0 z-20 text-white' : 'border-b border-line'}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Logo light={dark} />
-          <nav aria-label="Main" className="hidden gap-8 font-semibold md:flex">
-            {site.nav.map((n) => (
-              <NavLink key={n.to} to={n.to} className={dark ? 'text-teal-200 hover:text-white' : 'text-ink-600 hover:text-teal-900'}>{n.label}</NavLink>
-            ))}
-          </nav>
-          <Button to={site.appUrl} external variant={dark ? 'coral' : 'teal'} arrow={false}>
-            Open the app{site.beta ? ' · Beta' : ''}
-          </Button>
-        </div>
-      </header>
-      <main id="main"><Outlet /></main>
-      <footer className="mt-24 border-t border-line bg-ivory-100">
-        <div className="mx-auto max-w-7xl px-6 py-12">
-          <Logo />
-          <p className="mt-3 max-w-md text-ink-600">{site.tagline}</p>
-          <p className="mt-8 text-sm text-ink-600">© {new Date().getFullYear()} Maa42. {site.disclaimer}</p>
-        </div>
-      </footer>
-    </>
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main"
+        onClick={skipToContent}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-6 focus:py-3 focus:font-semibold focus:text-teal-900 focus:shadow-soft"
+      >
+        Skip to content
+      </a>
+
+      <Header dark={dark} />
+      {/* The header is fixed; the light variant reserves its height so content starts below it. The dark variant overlays the hero. */}
+      {!dark && <div aria-hidden className={HEADER_HEIGHT_CLASS} />}
+      {showStrip && <EmergencyStrip />}
+
+      <main
+        id="main"
+        ref={mainRef}
+        tabIndex={-1}
+        className="flex-1 focus:outline-none focus:shadow-none [&_h1:focus-visible]:shadow-none [&_h1:focus-visible]:outline-none"
+      >
+        <Outlet />
+      </main>
+
+      <Footer ref={footerRef} />
+      <MobileCtaBar footerRef={footerRef} />
+    </div>
   );
 }
