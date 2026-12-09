@@ -1,5 +1,5 @@
 > ## ⚠️ Addendum (read first) — what changed since this blueprint was written
-> 1. **The MedSophia app is part of the website** and lives at **`/app`** inside this monorepo (not a separate `app.maa42.com`). See `03-architecture.md`. Where this document says "separate repo / app.maa42.com", ignore it.
+> 1. **The MedSophia app is a separate repo and a separate deploy** (since PATCH-16; it briefly lived at `/app` inside this repo). The website links to it with `VITE_APP_URL`. See `03-architecture.md`. Where this document says "app.maa42.com", that can be the app's address later: change `VITE_APP_URL`.
 > 2. **Beta positioning:** the app is promoted as **"Open the app · Beta"** with a "Get early access" secondary CTA (assumption D1).
 > 3. **Design direction** = the owner's Xenon-style template, re-skinned (see `02-design-direction.md`). Section 9 of this file (design starting point) is superseded by it.
 > 4. **Logo:** use the traced official logo `brand/logo-mark.svg`; logo colours are teal `#0C6E79` / coral `#F36C58`.

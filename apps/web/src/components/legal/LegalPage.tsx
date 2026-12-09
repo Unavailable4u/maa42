@@ -161,7 +161,12 @@ export function LegalPage({ doc, seo }: { doc: LegalDoc; seo: SeoProps }) {
         </nav>
 
         {doc.sections.map((section, i) => (
-          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="mt-10 scroll-mt-24">
+          <section
+            key={section.id}
+            id={section.id}
+            aria-labelledby={`${section.id}-title`}
+            className="mt-10 scroll-mt-24"
+          >
             <h2 id={`${section.id}-title`} className="text-2xl font-bold text-teal-900">
               {`${num(i + 1)}. ${section.title}`}
             </h2>

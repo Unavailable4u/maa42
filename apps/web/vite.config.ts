@@ -5,12 +5,12 @@ import { defineConfig, loadEnv } from 'vite';
 import { bnReview } from './src/content/bn/review';
 import { allReviewed, pendingReviews } from './src/lib/i18n-gate';
 
-// Dev only: the MedSophia server (`npm run dev:app`) listens on :3000. Forwarding /app and /api means
-// http://localhost:5173/app/ works and "Open the app" needs no env (docs/03-architecture.md §3, used by PATCH-03).
-// Regex keys (leading "^") so that e.g. "/apple" is not proxied.
-const appServer = 'http://localhost:3000';
+// Dev only: the website's own server (`npm run dev:server`, forms at /api/leads) listens on :3000, so /api is forwarded
+// to it. The MedSophia app is a separate site with its own address (VITE_APP_URL); it is not proxied.
+// Regex key (leading "^") so that e.g. "/apple" is not proxied.
+const apiServer = 'http://localhost:3000';
 
-// Marketing site is served from "/". The MedSophia app will live under "/app/" (see PATCH-03).
+// The website is served from "/".
 export default defineConfig(({ command, mode, isSsrBuild }) => {
   // Translation review gate (PATCH-12). A production build includes Bangla only when every file in
   // src/content/bn/review.ts is signed off. VITE_BN_PREVIEW=true makes a reviewers' build (noindex, labelled draft).
@@ -41,8 +41,7 @@ export default defineConfig(({ command, mode, isSsrBuild }) => {
     server: {
       port: 5173,
       proxy: {
-        '^/app(/|$)': { target: appServer, ws: true },
-        '^/api(/|$)': { target: appServer },
+        '^/api(/|$)': { target: apiServer },
       },
     },
   };

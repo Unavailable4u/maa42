@@ -1,0 +1,24 @@
+# Optional Render blueprint for the WEBSITE only (this repo). The MedSophia app is deployed from its own repo.
+# Render dashboard → New → Blueprint → pick this repo. Review the plan: a free web service sleeps when idle,
+# so the first visit after a quiet period is slow. Use a paid plan for the public site.
+services:
+  - type: web
+    name: maa42-website
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: TRUST_PROXY_HOPS
+        value: '1'
+      # Where early-access / contact form submissions go (JSON POST, must answer 2xx). Set it in the dashboard.
+      - key: LEADS_WEBHOOK_URL
+        sync: false
+      # Public origin of the site: canonical, hreflang and Open Graph URLs. Set it once the domain is known.
+      - key: VITE_SITE_URL
+        value: https://maa42.com
+      # Where "Open the app" goes. Remove this line to use the built-in default (the live app address).
+      - key: VITE_APP_URL
+        value: https://medsophia-maa42.onrender.com/

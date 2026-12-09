@@ -1,6 +1,4 @@
-# Don't reformat the imported app (AGENTS.md: edit apps/medsophia only in patches that say so), assets,
-# agent-instruction/planning docs, or generated files.
-apps/medsophia
+# Don't reformat assets, agent-instruction/planning docs, or generated files.
 brand
 docs
 AGENTS.md
@@ -9,4 +7,5 @@ README.md
 node_modules
 dist
 dist-ssr
+dist-server
 package-lock.json

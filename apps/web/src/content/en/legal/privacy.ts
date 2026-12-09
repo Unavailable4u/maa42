@@ -270,7 +270,10 @@ export const privacy: LegalDoc = {
       title: 'Security',
       blocks: [
         { type: 'p', text: 'No online service is completely safe, and this one is still in beta.' },
-        { type: 'p', text: 'How data is protected, and what we do after a data breach: [Security and breach statement]' },
+        {
+          type: 'p',
+          text: 'How data is protected, and what we do after a data breach: [Security and breach statement]',
+        },
       ],
     },
     {

@@ -93,7 +93,7 @@ function loadScript(kind: Provider) {
 function isAppLink(link: HTMLAnchorElement): boolean {
   const app = new URL(config.appUrl, window.location.href);
   const url = new URL(link.href, window.location.href);
-  // "/app/" on this site; with an app on another address (dev: VITE_APP_URL), anything on that address.
+  // The app is a separate site (config.appUrl): anything on that address counts. (A path such as "/app/" on this site also works.)
   return (
     url.origin === app.origin &&
     (app.pathname === '/' ? app.origin !== window.location.origin : url.pathname.startsWith(app.pathname))

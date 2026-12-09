@@ -1,4 +1,4 @@
-// Field names, limits and choice values must stay identical to content/en/contact.ts (and apps/medsophia/leads.ts).
+// Field names, limits and choice values must stay identical to content/en/contact.ts (and apps/web/server/leads.ts).
 import type { FieldSpec } from '../../lib/forms';
 import type { Dictionary } from '../types';
 

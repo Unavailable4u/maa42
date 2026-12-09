@@ -1,53 +1,55 @@
-# Maa42 Website (monorepo starter)
+# Maa42 Website
 
-Marketing website for **Maa42** (“AI-assisted care for the moments mothers need it most.”) **plus the MedSophia Maa42 app**, in one repo and one deployable site.
+Marketing website for **Maa42** (“AI-assisted care for the moments mothers need it most.”). This repo is **the website only**.
+The **MedSophia Maa42 app** is a separate project with its own repo and its own deploy; the website links to it.
 
 ```
 maa42-website/
 ├─ apps/
-│  ├─ web/          ← NEW marketing site (Vite + React 19 + TS + Tailwind v4). Served at  /
-│  └─ medsophia/    ← EXISTING app (frontend + Express/Groq server), imported from GitHub. Served at  /app
+│  └─ web/          ← the website (Vite + React 19 + TS + Tailwind v4), prerendered, + a small Node server (forms, serving)
+│     ├─ src/       the site
+│     └─ server/    index.ts (serves the built site + /api/health) · leads.ts (POST /api/leads) · tests
 ├─ brand/           ← official logo (traced to SVG), PNG exports, brand notes
-├─ docs/
-│  ├─ 01-blueprint.md          what the site contains (pages, copy, features, SEO, legal)
-│  ├─ 02-design-direction.md   the Xenon-inspired look, section by section
-│  ├─ 03-architecture.md       how web + app fit together, routing, PWA, deploy
-│  ├─ 04-content-and-claims.md what we may / may not say (health product!)
-│  ├─ 05-decisions.md          open decisions D1–D12 + current assumptions
-│  ├─ reference/               the Xenon template + cropped sections
-│  └─ patches/                 ← THE BUILD PLAN: 16 patches an AI agent (or you) executes one by one
+├─ docs/            ← blueprint, design direction, architecture, claims rules, decisions, patches/ (the build plan)
+├─ render.yaml      ← optional: deploy the website on Render as one Node service
 ├─ AGENTS.md        rules every coding agent must follow (CLAUDE.md points here)
 └─ package.json     npm workspaces
 ```
+
+| | Repo | Address |
+|---|---|---|
+| Website | this repo | https://maa42.com (when launched) |
+| App | `shaikh-dotcom/Maa42` | https://medsophia-maa42.onrender.com/ |
+
+The website finds the app through one setting, `VITE_APP_URL` (default: the address above). Change it, rebuild, done.
 
 ## Quickstart
 
 ```bash
 nvm use            # Node 20+
-npm install        # installs both apps
-npm run dev        # starts BOTH: marketing site (:5173) + MedSophia app/server (:3000)
-npm run dev:web    # marketing site only → http://localhost:5173
-npm run dev:app    # MedSophia app only  → http://localhost:3000   (needs apps/medsophia/.env — see .env.example there)
-npm run build      # builds web (+ prerendered HTML, sitemap.xml, robots.txt) → app → server bundle (one runnable output)
-npm start          # serves everything on :3000 (run npm run build first): / marketing · /app/ product · /api/* backend
-npm run lint       # type-checks both + ESLint (incl. jsx-a11y & react-hooks rules) for apps/web
-npm run format     # Prettier (config: .prettierrc; apps/medsophia and docs/ are ignored)
+npm install
+npm run dev        # website on :5173 + forms server on :3000 (Vite forwards /api to it)
+npm run dev:web    # website only → http://localhost:5173
+npm run dev:server # forms server only → :3000 (prints each lead to the console unless LEADS_WEBHOOK_URL is set)
+npm run build      # website + prerendered HTML, sitemap.xml, robots.txt → then the server bundle
+npm start          # serves the built site and /api/* on :3000 (run npm run build first)
+npm test           # forms server tests
+npm run lint       # type-checks + ESLint (incl. jsx-a11y & react-hooks) + translation check
+npm run format     # Prettier (config: .prettierrc; docs/ and brand/ are ignored)
 ```
 
-### Dev proxy
+Configuration is in `.env.example` (copy what you need to `apps/web/.env`; never commit it). The website needs **no secrets**.
+In production, set `LEADS_WEBHOOK_URL`, or the contact and early-access forms report an error on purpose.
 
-While developing, the web dev server (`:5173`) forwards `/app/*` and `/api/*` to the MedSophia server on `http://localhost:3000`
-(configured in `apps/web/vite.config.ts`). So with `npm run dev` running, `http://localhost:5173/app/` and
-`http://localhost:5173/api/health` work from the marketing site's origin, with no env vars and no CORS. This mirrors the
-production layout (one domain; see `docs/03-architecture.md`). The proxy is dev-only. If the app server isn't running, those
-paths return a proxy error — start it with `npm run dev:app` (or just use `npm run dev`).
+### Deploying the website
+
+`render.yaml` describes one Render web service: build `npm ci && npm run build`, start `npm start`, health check `/api/health`.
+Set `LEADS_WEBHOOK_URL` (and `VITE_SITE_URL` once the domain is known) in the Render dashboard. The app is deployed from its own repo.
 
 ### CI
 
-`.github/workflows/ci.yml` runs on every pull request (and pushes to `main`) with Node 20: `npm ci` → `npm run lint` → `npm run build`.
+`.github/workflows/ci.yml` runs on every pull request (and pushes to `main`) with Node 20: `npm ci` → `npm run lint` → `npm test` → `npm run build`.
 PRs use `.github/pull_request_template.md`, which embeds the Definition of done from `AGENTS.md`.
-
-> The app needs `GROQ_API_KEY` (Sophia) and Firebase config to be fully functional. The marketing site needs no secrets.
 
 ## How to work (patch by patch)
 
@@ -58,9 +60,9 @@ PRs use `.github/pull_request_template.md`, which embeds the Definition of done 
 
 Patches are ordered so that every merge leaves the site working. Don't skip ahead: later patches assume earlier ones.
 
-## Status of this starter
+## Status
 
-- ✅ Both apps install, type-check and build.
-- ✅ Marketing site scaffold: tokens, fonts, routing for all 14 sitemap routes (as “Not built yet” stubs), minimal header/footer, a placeholder hero that proves the direction.
-- ✅ Official logo traced to a clean SVG (`brand/logo-mark.svg`).
-- ✅ The MedSophia app is mounted at `/app/` (PATCH-03). It has launch blockers (fake SOS number, demo data, claim wording…). They are fixed in **PATCH-06**. Do not publicly launch before it’s done.
+- ✅ Website pages, English and Bangla (Bangla stays out of builds until reviewed), SEO, prerendering, forms: see `docs/patches/STATUS.md`.
+- ✅ PATCH-16: this repo is the website only; the app is linked, not bundled.
+- ⚠️ The app's launch blockers (fake SOS number, demo doctors, claim wording…) were fixed in PATCH-06 on a copy of the app that no longer lives here.
+  Make sure those fixes are merged into the app repo **before** the website promotes the app.

@@ -9,7 +9,7 @@ import { sendLead, trackFormSubmit, validate, type ErrorKey, type Values } from 
 import { ContactLinks } from './ContactLinks';
 import { CheckField, ErrorText, Field } from './Field';
 
-// Must match HONEYPOT_FIELD in apps/medsophia/leads.ts. Not a name browsers would autofill.
+// Must match HONEYPOT_FIELD in apps/web/server/leads.ts. Not a name browsers would autofill.
 const HONEYPOT = 'leave_blank';
 
 export function LeadForm({ form }: { form: LeadFormContent }) {

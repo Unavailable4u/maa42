@@ -4,7 +4,7 @@ Agents: build to the **assumption** column, keep the choice behind config/conten
 | # | Decision | Assumption used now | Status |
 |---|---|---|---|
 | D1 | App public or invite-only? | **Public beta with early access.** Primary CTA “Open the app · Beta”; secondary “Get early access”. | assumed |
-| D2 | App URL | Same domain: **`/app`** (site and app ship as one). | decided (owner: app is part of the website) |
+| D2 | App URL | **Its own address** (now https://medsophia-maa42.onrender.com/). The website only links to it, through `VITE_APP_URL`. | decided (owner, PATCH-16; replaces "same domain `/app`") |
 | D3 | MaterniBot = device? | Treat as **prototype / waitlist**; no price, no hardware specs. Copy variant switch in `content/en/maternibot.ts` (and `content/bn/maternibot.ts`). | assumed |
 | D4 | Clinical partner / reviewer | **None claimed.** No doctor names, no “reviewed by”. Safety lists marked “pending clinician review”. | assumed |
 | D5 | Market | **Bangladesh first.** Emergency wording generic until local numbers confirmed. | assumed |

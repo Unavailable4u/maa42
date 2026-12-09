@@ -2,8 +2,10 @@
 // Words people read live in content/en/* and content/bn/*.
 
 const beta = true;
-// The MedSophia app is part of this repo and mounted at /app (PATCH-03). Override in dev with VITE_APP_URL.
-const appUrl = (import.meta.env.VITE_APP_URL as string | undefined) ?? '/app/';
+// The MedSophia app is its own site and its own repo (shaikh-dotcom/Maa42); the website only links to it (PATCH-16).
+// Change the address with VITE_APP_URL when it moves (for example to app.maa42.com). Empty counts as not set.
+const DEFAULT_APP_URL = 'https://medsophia-maa42.onrender.com/';
+const appUrl = (import.meta.env.VITE_APP_URL as string | undefined)?.trim() || DEFAULT_APP_URL;
 // Public origin of the marketing site. Used for canonical + Open Graph absolute URLs (lib/seo.tsx).
 const siteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://maa42.com').replace(/\/+$/, '');
 

@@ -1,5 +1,5 @@
 // Client side of the website forms: field types, validation, sending and the analytics hook.
-// The server (apps/medsophia/leads.ts) validates again and is the one that counts.
+// The server (apps/web/server/leads.ts) validates again and is the one that counts.
 
 export type LeadType = 'waitlist' | 'partner' | 'general';
 

@@ -18,6 +18,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatChip } from '@/components/ui/StatChip';
 import { Tabs } from '@/components/ui/Tabs';
 import { TriageGauge } from '@/components/ui/TriageGauge';
+import { config } from '@/content/config';
 
 // Internal design-kit page (route /_design, noindex). ALL copy here is demo filler — it is not site content and
 // makes no claims. Real copy lives in src/content/* (AGENTS.md).
@@ -255,7 +256,7 @@ export default function DesignKit() {
                   <PillButton to="/product" variant="coral" arrow={false}>
                     No arrow
                   </PillButton>
-                  <PillButton to="/app/" external variant="teal">
+                  <PillButton to={config.appUrl} external variant="teal">
                     External &lt;a&gt;
                   </PillButton>
                   <PillButton onClick={() => undefined} variant="coral">

@@ -20,6 +20,7 @@ Update this file in every patch PR. Statuses: `todo` · `in-progress` · `review
 | [13](PATCH-13-seo-analytics-prerender.md) | SEO, prerendering, analytics & performance | M | PATCH-09 | `review` | `patch/13-seo-analytics-prerender` |
 | [14](PATCH-14-a11y-qa.md) | Accessibility, responsive & end-to-end QA | M | PATCH-10, PATCH-11 | `todo` | |
 | [15](PATCH-15-deploy-launch.md) | Deploy & launch | M | all | `todo` | |
+| [16](PATCH-16-website-only.md) | Website only: the app lives in its own repo | M | PATCH-10 | `review` | `patch/16-website-only` |
 
 ## Suggested order
 `00 → 01 → 02 → 03 → 06 → 04 → 05 → 07 → 08 → 09 → 10 → 11 → 12 (optional for v1) → 13 → 14 → 15`

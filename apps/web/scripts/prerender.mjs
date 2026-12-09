@@ -172,10 +172,9 @@ await writeFile(
 await writeFile(
   path.join(dist, 'robots.txt'),
   [
-    '# Maa42 marketing site. The product (/app/) and the API are not for search engines.',
+    '# Maa42 website. The API is not for search engines. (The app is a separate site with its own robots rules.)',
     'User-agent: *',
     'Allow: /',
-    'Disallow: /app/',
     'Disallow: /api/',
     'Disallow: /_design',
     '',

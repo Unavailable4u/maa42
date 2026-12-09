@@ -6,5 +6,5 @@
   - `logo-lockup.svg` — dark-teal wordmark, for **light** backgrounds.
   - `logo-lockup-light.svg` — white wordmark, for **dark** backgrounds.
   - In the site use `<Logo variant="dark" | "light" />` (`apps/web/src/components/ui/Logo.tsx`).
-- ⚠️ The app's `apps/medsophia/public/logo.svg` is a poor approximation of the real logo; replace it with `logo-mark.svg` (PATCH-06).
+- ⚠️ The app's old `public/logo.svg` was a poor approximation of the real logo; the app repo must use `logo-mark.svg` (PATCH-06, delivered as a separate patch for the app repo).
 - The logo teal/coral differ slightly from the app's UI tokens (`#136B73` / `#F06853`); the website tokens use the logo colours.

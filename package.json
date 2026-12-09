@@ -2,7 +2,7 @@
   "name": "maa42-website",
   "private": true,
   "version": "0.1.0",
-  "description": "Maa42 marketing website + MedSophia app (monorepo)",
+  "description": "Maa42 website (marketing site + its small forms server). The MedSophia app lives in its own repo.",
   "workspaces": [
     "apps/*"
   ],
@@ -10,14 +10,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "concurrently -k -n web,app -c cyan,magenta \"npm:dev:web\" \"npm:dev:app\"",
+    "dev": "concurrently -k -n web,api -c cyan,magenta \"npm:dev:web\" \"npm:dev:server\"",
     "dev:web": "npm run dev -w apps/web",
-    "dev:app": "npm run dev -w apps/medsophia",
+    "dev:server": "npm run dev:server -w apps/web",
+    "build": "npm run build -w apps/web",
     "build:web": "npm run build -w apps/web",
-    "build:app": "npm run build -w apps/medsophia",
-    "build": "npm run build:web && npm run build:app",
-    "start": "npm start -w apps/medsophia",
-    "lint": "npm run lint -w apps/web && npm run lint -w apps/medsophia",
+    "start": "npm start -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "test": "npm test -w apps/web",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

@@ -1,5 +1,5 @@
 // Contact and thank-you copy (docs/01-blueprint.md §7.10, §7.12). Claims rules: docs/04-content-and-claims.md.
-// Field names, limits and choices mirror apps/medsophia/leads.ts. Change both together.
+// Field names, limits and choices mirror apps/web/server/leads.ts. Change both together.
 // Never add a field that asks for health details.
 import type { FieldSpec, LeadType } from '@/lib/forms';
 
@@ -104,8 +104,9 @@ export const contact = {
 
   common: {
     noMedical: 'Please don’t share medical details here.',
-    // Bump CONSENT_VERSION in apps/medsophia/leads.ts when this sentence or the final Privacy Policy changes.
-    consent: 'I agree that Maa42 may keep these details and contact me about this request, as the Privacy Policy describes.',
+    // Bump CONSENT_VERSION in apps/web/server/leads.ts when this sentence or the final Privacy Policy changes.
+    consent:
+      'I agree that Maa42 may keep these details and contact me about this request, as the Privacy Policy describes.',
     privacyLink: { label: 'Read the Privacy Policy (opens in a new tab)', to: '/privacy' },
     optional: '(optional)',
     choose: 'Choose one',

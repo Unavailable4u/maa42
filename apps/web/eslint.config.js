@@ -1,4 +1,4 @@
-// ESLint flat config for the marketing site (apps/web). The MedSophia app is intentionally not linted here.
+// ESLint flat config for the website (apps/web): the React site in src/ and its small Node server in server/.
 import js from '@eslint/js';
 import globals from 'globals';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
@@ -6,7 +6,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-ssr', 'node_modules'] },
+  { ignores: ['dist', 'dist-ssr', 'dist-server', 'node_modules'] },
   {
     files: ['scripts/**/*.mjs'],
     extends: [js.configs.recommended],
@@ -31,7 +31,7 @@ export default tseslint.config(
   },
   {
     // Config files and scripts run in Node, not the browser.
-    files: ['*.config.{js,ts}', 'scripts/**/*.mjs'],
+    files: ['*.config.{js,ts}', 'scripts/**/*.mjs', 'server/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
 );

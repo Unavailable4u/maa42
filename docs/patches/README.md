@@ -20,11 +20,11 @@ A **patch** is one self-contained piece of work (a page, a system, a fix) small 
 | Phase | Patches | Result |
 |---|---|---|
 | Foundation | 00 bootstrap · 01 design system · 02 layout shell | Tooling, components, header/footer |
-| The product (main focus) | 03 integrate app at `/app` · 06 app launch blockers | MedSophia lives inside the site, and is honest and safe |
+| The product (main focus) | 03 integrate app at `/app` (superseded by 16) · 06 app launch blockers | The app is honest and safe |
 | Home | 04 hero · 05 sections | The Xenon-style home page |
 | Pages | 07 product hub + Sophia · 08 tracker/care circle/MaterniBot · 09 safety/about/FAQ · 10 contact · 11 legal | Full sitemap |
 | Quality | 12 Bangla · 13 SEO/prerender/analytics · 14 a11y & QA | Findable, fast, accessible |
-| Ship | 15 deploy & launch | Live |
+| Ship | 15 deploy & launch · 16 website only, app in its own repo | Live |
 
 ## Writing a new patch
 Copy any existing patch file, keep the same headings, add it to `STATUS.md`, and (if it builds a page) to `apps/web/src/routes.ts`.
