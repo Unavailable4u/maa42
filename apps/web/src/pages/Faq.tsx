@@ -69,6 +69,7 @@ export default function Faq() {
                 <details
                   key={item.id}
                   id={item.id}
+                  data-faq
                   className="group scroll-mt-24 rounded-card border border-line bg-white px-6"
                 >
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-teal-900">

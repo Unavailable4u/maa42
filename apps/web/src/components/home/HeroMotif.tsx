@@ -1,6 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react';
-
-// Abstract mother-and-child line art, drawn in on load (docs/02 §2: faint motif behind the hero).
+// Abstract mother-and-child line art, drawn in on load by a CSS animation (styles/index.css: .draw-path, off under
+// prefers-reduced-motion, and it works in the prerendered HTML before any script runs). docs/02 §2: faint motif behind the hero.
 // Purely decorative: hidden from assistive tech, never carries information, strokes stay faint so text contrast is unaffected.
 const lines = [
   // mother: head, then shoulders + torso
@@ -17,7 +16,6 @@ const lines = [
 ];
 
 export function HeroMotif() {
-  const reduce = useReducedMotion();
   return (
     <svg
       aria-hidden
@@ -28,12 +26,12 @@ export function HeroMotif() {
     >
       <g fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         {lines.map((d, i) => (
-          <motion.path
+          <path
             key={d}
             d={d}
-            initial={reduce ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.4, delay: 0.15 + i * 0.12, ease: 'easeInOut' }}
+            pathLength={1}
+            className="draw-path"
+            style={{ animationDelay: `${(0.15 + i * 0.12).toFixed(2)}s` }}
           />
         ))}
       </g>

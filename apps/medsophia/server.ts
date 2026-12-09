@@ -524,8 +524,22 @@ app.post("/api/bot/symptoms", async (req, res) => {
 // Single deployable site (docs/03-architecture.md):
 //   /api/*  → the routes above
 //   /app/*  → the MedSophia SPA (apps/medsophia/dist, built with base "/app/")
-//   /*      → the marketing site (apps/web/dist), SPA fallback to its index.html
+//   /*      → the marketing site (apps/web/dist): one prerendered HTML file per page, 404 page for the rest
 // ---------------------------------------------------------------------------
+
+// Cache policy shared by both sites.
+function cacheHeaders(dist: string) {
+  return (res: express.Response, filePath: string) => {
+    // Vite content-hashes everything in assets/, so it can be cached forever.
+    // index.html, sw.js, manifest.json… must revalidate so deploys (and service
+    // worker updates) are picked up.
+    const hashed = path.relative(dist, filePath).split(path.sep)[0] === "assets";
+    res.setHeader(
+      "Cache-Control",
+      hashed ? "public, max-age=31536000, immutable" : "no-cache",
+    );
+  };
+}
 
 // Serves one built SPA: static files plus a fallback to its own index.html.
 function serveSpa(dist: string): express.Router {
@@ -533,16 +547,7 @@ function serveSpa(dist: string): express.Router {
   router.use(
     express.static(dist, {
       index: false, // "/" is handled by the fallback below
-      setHeaders(res, filePath) {
-        // Vite content-hashes everything in assets/, so it can be cached forever.
-        // index.html, sw.js, manifest.json… must revalidate so deploys (and service
-        // worker updates) are picked up.
-        const hashed = path.relative(dist, filePath).split(path.sep)[0] === "assets";
-        res.setHeader(
-          "Cache-Control",
-          hashed ? "public, max-age=31536000, immutable" : "no-cache",
-        );
-      },
+      setHeaders: cacheHeaders(dist),
     }),
   );
   router.get("*", (req, res) => {
@@ -553,6 +558,48 @@ function serveSpa(dist: string): express.Router {
     }
     res.setHeader("Cache-Control", "no-cache");
     res.sendFile(path.join(dist, "index.html"));
+  });
+  return router;
+}
+
+// Serves the prerendered marketing site (PATCH-13, apps/web/scripts/prerender.mjs): every page is its own file,
+// /safety → dist/safety/index.html, /bn/safety → dist/bn/safety/index.html. The browser then hydrates the page.
+// An address with no page gets the prerendered 404 page with a real 404 status (not the home page with a 200).
+function servePrerendered(dist: string): express.Router {
+  const router = express.Router();
+  router.use(
+    express.static(dist, {
+      index: false,
+      redirect: false, // "/safety" must not be sent to "/safety/"
+      setHeaders: cacheHeaders(dist),
+    }),
+  );
+  router.get("*", (req, res) => {
+    if (path.extname(req.path)) {
+      return res.status(404).type("text/plain").send("Not found");
+    }
+    // One address per page: "/safety/" → "/safety" (the canonical URL has no trailing slash).
+    if (req.path.length > 1 && req.path.endsWith("/")) {
+      return res.redirect(301, req.path.replace(/\/+$/, "") + req.url.slice(req.path.length));
+    }
+    res.setHeader("Cache-Control", "no-cache");
+
+    let pagePath: string;
+    try {
+      pagePath = decodeURIComponent(req.path);
+    } catch {
+      pagePath = "\0"; // malformed escape: no such page
+    }
+    const page = path.join(dist, pagePath, "index.html");
+    if (page.startsWith(dist + path.sep) && fs.existsSync(page)) {
+      return res.sendFile(page);
+    }
+
+    // Bangla has its own 404 page when Bangla is in the build; otherwise "/bn/…" is an unknown English address.
+    const bangla = fs.existsSync(path.join(dist, "bn", "404.html")) && /^\/bn(\/|$)/.test(req.path);
+    const notFound = path.join(dist, bangla ? "bn" : "", "404.html");
+    if (fs.existsSync(notFound)) return res.status(404).sendFile(notFound);
+    res.status(404).type("text/plain").send("Not found");
   });
   return router;
 }
@@ -595,7 +642,7 @@ async function startServer() {
       res.redirect(302, `/app/${req.url.slice(req.path.length)}`);
     });
     app.use("/app", serveSpa(appDist)); // must come before the marketing site
-    app.use(serveSpa(webDist));
+    app.use(servePrerendered(webDist));
   }
 
   app.listen(PORT, "0.0.0.0", () => {

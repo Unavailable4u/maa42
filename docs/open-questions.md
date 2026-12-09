@@ -105,3 +105,15 @@ Owner to answer:
 Follow-ups:
 - A comment in `apps/medsophia/leads.ts` still points to `content/contact.ts` (now `content/en/contact.ts`). Not edited: the app is out of scope.
 - PATCH-13: prerendering and the sitemap must include `/bn` only when the review gate is open.
+
+## SEO, prerender, analytics & performance (PATCH-13)
+- Analytics: choose Plausible or Umami and set `VITE_ANALYTICS_*` on the production host (`.env.example`). Nothing is sent until then. In Plausible, add the event names from `lib/analytics.ts` as goals (and `metric`, `depth`, `place` as custom properties) to see them in the dashboard.
+- Re-run Lighthouse on the deployed domain (PATCH-15). The numbers in the patch file come from a local server without CDN compression: enable gzip/brotli at the host or CDN (Express does not compress).
+- Staging should not be indexed: `robots.txt` always allows the site. PATCH-15 should block crawlers on non-production hosts.
+- The Home title is 66 characters (blueprint §11.1: ≤ 60). Changing it means changing the Bangla title too and resetting its review flag, so it was left alone.
+- Per-page share images exist for English only. Bangla pages use `og-default.png` until Bangla is published; then add Bangla versions (`scripts/og/`). Redo an image when its page H1 changes.
+- Search Console / Bing verification (blueprint §11.1) needs a meta tag or DNS record from the owner.
+- `pwa_install_guide_view` is defined in `lib/analytics.ts`, but nothing calls it until the install guide page exists (phase 2).
+- The Organization schema has no address, founding date or e-mail (the e-mail follows decision D10). Add them only from facts the owner confirms.
+- First-screen blocks no longer fade in on load (needed so prerendered HTML is visible at once). If the owner wants the entrance animation back, it must be CSS-only.
+

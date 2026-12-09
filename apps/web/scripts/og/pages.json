@@ -1,0 +1,51 @@
+{
+  "_note": "Headlines are the pages' own H1s (src/content/en). Regenerate with scripts/og/generate.py after changing one.",
+  "footer": "Pregnancy to day 42 · Supportive guidance, not diagnosis",
+  "pages": [
+    {
+      "file": "product",
+      "eyebrow": "Product",
+      "before": "One gentle space for pregnancy and the",
+      "bold": "fourth trimester",
+      "after": ""
+    },
+    { "file": "sophia", "eyebrow": "Sophia", "before": "Sophia, a calm voice at", "bold": "3 AM", "after": "" },
+    {
+      "file": "recovery-tracker",
+      "eyebrow": "42-day tracker",
+      "before": "42 days. One gentle",
+      "bold": "roadmap.",
+      "after": ""
+    },
+    {
+      "file": "care-circle",
+      "eyebrow": "Care Circle",
+      "before": "The people who care for you, in",
+      "bold": "one place",
+      "after": ""
+    },
+    {
+      "file": "maternibot",
+      "eyebrow": "MaterniBot · Prototype",
+      "before": "MaterniBot, a companion in",
+      "bold": "prototype",
+      "after": ""
+    },
+    {
+      "file": "safety",
+      "eyebrow": "Safety & responsible AI",
+      "before": "Supportive care,",
+      "bold": "honest limits",
+      "after": ""
+    },
+    { "file": "about", "eyebrow": "About", "before": "Built in Dhaka, for", "bold": "mothers", "after": "" },
+    { "file": "faq", "eyebrow": "FAQ", "before": "Common", "bold": "questions", "after": "" },
+    {
+      "file": "contact",
+      "eyebrow": "Contact & early access",
+      "before": "Contact and",
+      "bold": "early access",
+      "after": ""
+    }
+  ]
+}

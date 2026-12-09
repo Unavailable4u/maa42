@@ -2,15 +2,20 @@ import { Bento, Problem, ProductTabs } from '@/components/home/Features';
 import { EarlyAccess, Faq, HowItWorks, SafetyPromise, Scenarios } from '@/components/home/Closing';
 import { Awards, Stories, Testimonials } from '@/components/home/Gated';
 import { Hero } from '@/components/home/Hero';
-import { useContent } from '@/lib/i18n';
-import { Seo } from '@/lib/seo';
+import { useI18n } from '@/lib/i18n';
+import { JsonLd, Seo } from '@/lib/seo';
+import { organizationSchema, softwareApplicationSchema, websiteSchema } from '@/lib/structured-data';
 
 // Section order follows docs/patches/PATCH-05. Gated sections render nothing while their arrays are empty.
 export default function Home() {
-  const { site, home, sections: s, faq, recognition, stories, testimonials } = useContent();
+  const { locale, content } = useI18n();
+  const { site, home, sections: s, faq, recognition, stories, testimonials } = content;
   return (
     <>
       <Seo {...site.seo.pages['/']} />
+      <JsonLd
+        data={[organizationSchema(content), websiteSchema(locale, content), softwareApplicationSchema(locale, content)]}
+      />
       <Hero content={home.hero} />
       <Problem {...s.problem} />
       <ProductTabs {...s.features} />

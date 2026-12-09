@@ -14,6 +14,11 @@ export function localeFromPathname(pathname: string): Locale {
   return /^\/bn(\/|$)/.test(pathname) ? 'bn' : DEFAULT_LOCALE;
 }
 
+/** The path without the language prefix ("/bn/safety" → "/safety", "/bn" → "/"). */
+export function stripLocale(pathname: string): string {
+  return pathname.replace(/^\/bn(?=\/|$)/, '') || '/';
+}
+
 /** React Router `basename` for a language, so every internal <Link> stays in that language by itself. */
 export function basenameFor(locale: Locale): string {
   return locale === DEFAULT_LOCALE ? '/' : `/${locale}`;

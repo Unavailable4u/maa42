@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 type Props = {
   children: ReactNode;
@@ -11,22 +10,48 @@ type Props = {
 };
 
 /**
- * Fade-up when scrolled into view (≤ 400 ms, once). With `prefers-reduced-motion` it renders a plain <div>: no
- * transform, no opacity change, content visible immediately.
- * NOTE for PATCH-13 (prerender): the motion branch starts at opacity 0, so prerendered HTML is hidden until hydration.
+ * Fade-up when scrolled into view (400 ms, once) for content BELOW the first screen.
+ *
+ * The page is prerendered, so everything is visible in the HTML before any script runs. After hydration, only the blocks
+ * that are still below the fold are hidden and then revealed on scroll: what the visitor already sees is never hidden
+ * again, so there is no flash and no wait for JavaScript before the hero is readable (LCP). The hiding is done on the DOM
+ * element, not through React, so React's HTML is reused as it is. With `prefers-reduced-motion` nothing is hidden or moved.
  */
 export function Reveal({ children, delay = 0, y = 16, className }: Props) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof el.animate !== 'function' || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen, or above it
+
+    el.style.opacity = '0';
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        el.animate(
+          [
+            { opacity: 0, transform: `translateY(${y}px)` },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 400, delay: delay * 1000, easing: 'ease-out', fill: 'backwards' },
+        );
+        el.style.opacity = '';
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      el.style.opacity = '';
+    };
+  }, [delay, y]);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.4, delay, ease: 'easeOut' }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

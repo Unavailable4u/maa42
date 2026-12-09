@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { config } from '@/content/config';
 import { useI18n } from '@/lib/i18n';
-import { localePath, LOCALES, type Locale } from '@/lib/i18n-paths';
+import { DEFAULT_LOCALE, localePath, LOCALES, type Locale } from '@/lib/i18n-paths';
 
 /** Turn a site path ("/safety") into an absolute URL on the public origin. Absolute URLs pass through. */
 export function absoluteUrl(pathOrUrl: string): string {
@@ -27,7 +27,7 @@ export type SeoProps = {
   description?: string;
   /** Path ("/safety", without the language prefix) or absolute URL. Defaults to the current route without query, hash or trailing slash. */
   canonical?: string;
-  /** Path or absolute URL of a 1200×630 image. Defaults to /og-default.png. */
+  /** Path or absolute URL of a 1200×630 image. Defaults to the page's image in config.ogImages (English), else /og-default.png. */
   ogImage?: string;
   /** Alt text for `ogImage`. Defaults to the site's default alt text. */
   ogImageAlt?: string;
@@ -46,7 +46,10 @@ export type SeoProps = {
  * <Seo title="Safety & responsible AI" description="…" />
  * ```
  *
- * NOTE for PATCH-13 (prerender): these tags are produced on the client only until prerendering is added.
+ * The build prerenders every page (scripts/prerender.mjs), so these tags are in the HTML that crawlers and link previews
+ * read, and React keeps them in sync after hydration. A page kept out of search (`noindex`, unreviewed Bangla, the 404
+ * page) declares no canonical URL, `og:url` or hreflang: it has nothing to point at, and the 404 page is the same HTML for
+ * every address that is not found, so these tags must not depend on the address.
  */
 export function Seo({
   title,
@@ -67,23 +70,25 @@ export function Seo({
       : `${title}${site.seo.titleSuffix}`;
   const desc = description ?? site.seo.defaultDescription;
   const path = cleanPath(pathname);
+  const hidden = noindex || (locale === 'bn' && !__BN_REVIEWED__);
   const url = !canonical
     ? urlFor(locale, path)
     : canonical.startsWith('/')
       ? urlFor(locale, canonical)
       : absoluteUrl(canonical);
-  const hidden = noindex || (locale === 'bn' && !__BN_REVIEWED__);
   // hreflang must only point at public, indexable pages.
   const alternates = __BN_REVIEWED__ && !hidden && !canonical;
-  const customImage = ogImage !== undefined;
-  const image = absoluteUrl(ogImage ?? config.ogImage);
-  const imageAlt = ogImageAlt ?? (customImage ? fullTitle : site.seo.ogImageAlt);
+  // Image: the caller's, else this page's own (English only), else the site default. Only our own images have known sizes.
+  const pageImage = ogImage === undefined && locale === DEFAULT_LOCALE ? config.ogImages[path] : undefined;
+  const image = absoluteUrl(ogImage ?? pageImage ?? config.ogImage);
+  const imageAlt = ogImageAlt ?? (ogImage !== undefined || pageImage !== undefined ? fullTitle : site.seo.ogImageAlt);
+  const knownSize = ogImage === undefined;
 
   return (
     <>
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
-      <link rel="canonical" href={url} />
+      {!hidden && <link rel="canonical" href={url} />}
       {alternates &&
         LOCALES.map((l) => <link key={l.code} rel="alternate" hrefLang={l.code} href={urlFor(l.code, path)} />)}
       {alternates && <link rel="alternate" hrefLang="x-default" href={urlFor('en', path)} />}
@@ -98,11 +103,11 @@ export function Seo({
         ))}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={desc} />
-      <meta property="og:url" content={url} />
+      {!hidden && <meta property="og:url" content={url} />}
       <meta property="og:image" content={image} />
       <meta property="og:image:alt" content={imageAlt} />
-      {!customImage && <meta property="og:image:width" content="1200" />}
-      {!customImage && <meta property="og:image:height" content="630" />}
+      {knownSize && <meta property="og:image:width" content="1200" />}
+      {knownSize && <meta property="og:image:height" content="630" />}
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
@@ -111,4 +116,13 @@ export function Seo({
       <meta name="twitter:image:alt" content={imageAlt} />
     </>
   );
+}
+
+/**
+ * Structured data (schema.org, JSON-LD). `<` is escaped so no string can close the tag. Pass one object or a list.
+ * Never put anything a visitor typed, or any health data, in it (AGENTS.md).
+ */
+export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }

@@ -64,7 +64,7 @@ const EVENTS: Record<LeadType, string> = {
 
 /**
  * Analytics hook (docs/01 §4.3). Announces that a form was sent, with the event name only: never add form values.
- * Nothing listens yet; PATCH-13 connects an analytics tool with `window.addEventListener('maa42:analytics', …)`.
+ * lib/analytics.ts listens for it (when analytics is configured) and counts the event.
  */
 export function trackFormSubmit(type: LeadType): void {
   window.dispatchEvent(new CustomEvent('maa42:analytics', { detail: { name: EVENTS[type] } }));

@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { config } from '@/content/config';
+import { useScrollDepth } from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
 import { EmergencyStrip } from './EmergencyStrip';
 import { Footer } from './Footer';
@@ -28,6 +29,7 @@ export function Layout() {
   const mainRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
+  useScrollDepth(pathname);
 
   const dark = config.darkHeroPaths.includes(pathname);
   const showStrip = config.stripPaths.includes(pathname);
@@ -82,7 +84,10 @@ export function Layout() {
         tabIndex={-1}
         className="flex-1 focus:outline-none focus:shadow-none [&_h1:focus-visible]:shadow-none [&_h1:focus-visible]:outline-none"
       >
-        <Outlet />
+        {/* Pages are loaded on demand (pages/registry.ts). Navigation keeps the old page on screen until the new one is ready. */}
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <Footer ref={footerRef} />

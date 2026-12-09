@@ -15,6 +15,21 @@ export const config = {
   social: { linkedin: 'https://www.linkedin.com/company/maa42/' },
   email: '', // decision D10 — leave empty until confirmed; components must hide empty values
   ogImage: '/og-default.png', // 1200×630, public/og-default.png
+  /**
+   * Share images of single pages (1200×630, public/og/, English). Keyed by route path; every other page, and every page in
+   * Bangla, uses `ogImage`. They are drawn from each page's H1 with scripts/og/generate.py: redo them when that H1 changes.
+   */
+  ogImages: {
+    '/product': '/og/product.png',
+    '/product/sophia': '/og/sophia.png',
+    '/product/recovery-tracker': '/og/recovery-tracker.png',
+    '/product/care-circle': '/og/care-circle.png',
+    '/product/maternibot': '/og/maternibot.png',
+    '/safety': '/og/safety.png',
+    '/about': '/og/about.png',
+    '/faq': '/og/faq.png',
+    '/contact': '/og/contact.png',
+  } as Readonly<Record<string, string>>,
 
   /** Routes (without the language prefix) whose first section is a dark hero: the header is transparent over it. */
   darkHeroPaths: ['/'] as readonly string[],

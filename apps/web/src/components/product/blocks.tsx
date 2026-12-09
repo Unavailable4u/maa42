@@ -28,7 +28,10 @@ export function Hero({ title, text, badge, cta }: HeroProps) {
       </SectionHeading>
       <div className="mt-8 text-center">
         {cta ? (
-          <PillButton to={cta.to}>{cta.label}</PillButton>
+          // The only page that overrides the button is MaterniBot's, which leads to the waitlist form (lib/analytics.ts counts it).
+          <PillButton to={cta.to} data-track={cta.to.startsWith('/contact') ? 'cta_join_waitlist' : undefined}>
+            {cta.label}
+          </PillButton>
         ) : (
           <PillButton to={site.appCta.to} external>
             {site.appCta.label}

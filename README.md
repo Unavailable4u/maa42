@@ -28,7 +28,7 @@ npm install        # installs both apps
 npm run dev        # starts BOTH: marketing site (:5173) + MedSophia app/server (:3000)
 npm run dev:web    # marketing site only → http://localhost:5173
 npm run dev:app    # MedSophia app only  → http://localhost:3000   (needs apps/medsophia/.env — see .env.example there)
-npm run build      # builds web → app → server bundle (one runnable output)
+npm run build      # builds web (+ prerendered HTML, sitemap.xml, robots.txt) → app → server bundle (one runnable output)
 npm start          # serves everything on :3000 (run npm run build first): / marketing · /app/ product · /api/* backend
 npm run lint       # type-checks both + ESLint (incl. jsx-a11y & react-hooks rules) for apps/web
 npm run format     # Prettier (config: .prettierrc; apps/medsophia and docs/ are ignored)

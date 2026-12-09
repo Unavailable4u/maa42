@@ -81,7 +81,7 @@ export function Faq({ title, link, items }: Sections['faq'] & { items: { q: stri
       </SectionHeading>
       <div className="mt-8 space-y-3">
         {items.slice(0, 4).map((f) => (
-          <details key={f.q} className="group rounded-card border border-line bg-white px-6">
+          <details key={f.q} data-faq className="group rounded-card border border-line bg-white px-6">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-teal-900">
               {f.q}
               <ChevronDown aria-hidden className="shrink-0 group-open:rotate-180" />
@@ -107,7 +107,10 @@ export function EarlyAccess({ title, text, link }: Sections['cta']) {
           {title}
         </SectionHeading>
         <p className="mx-auto my-6 max-w-xl text-ink-600">{text}</p>
-        <PillButton to={link.to}>{link.label}</PillButton>
+        {/* data-track: counted by lib/analytics.ts (event name only). */}
+        <PillButton to={link.to} data-track="cta_join_waitlist">
+          {link.label}
+        </PillButton>
       </Section>
     </Container>
   );

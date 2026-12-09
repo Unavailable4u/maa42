@@ -9,7 +9,7 @@ https://maa42.com/api/*      → apps/medsophia/server.ts (Express: Sophia chat,
 The owner wants the MedSophia frontend to be **part of the website**; this layout does that literally while keeping the SEO-friendly marketing site separate from the logged-in SPA.
 
 ## 2. Build & serve model (v1: single Node service)
-- `apps/web` → `vite build` → `apps/web/dist` (served at `/`, SPA fallback to `index.html`; PATCH-13 adds prerendered HTML per route).
+- `apps/web` → `vite build` + `vite build --ssr` + `scripts/prerender.mjs` (PATCH-13) → `apps/web/dist`: one prerendered HTML file per page and language (`/safety` → `safety/index.html`, `/bn/safety` → `bn/safety/index.html`), `404.html`, `sitemap.xml`, `robots.txt`. Served at `/`; the browser hydrates each page. Unknown URLs get `404.html` with status 404.
 - `apps/medsophia` → `vite build` with **`base: '/app/'`** → `apps/medsophia/dist` (served at `/app/`, fallback to its own `index.html`).
 - The existing Express server (`apps/medsophia/server.ts`) becomes the **single production entry**: `express.static` for both dist folders + `/api/*`. (Today it serves only the app at `/`.) One deploy (e.g. Render), one domain, no CORS.
   `npm run build` (web → app → server bundle) writes the server to `apps/medsophia/dist-server/server.cjs` — deliberately outside both `dist` folders so the bundle and its source map are never served. `npm start` runs it (the bundle defaults `NODE_ENV` to `production`). Missing files with an extension 404; extension-less URLs fall back to the owning SPA's `index.html`; unknown `/api/*` returns a JSON 404.

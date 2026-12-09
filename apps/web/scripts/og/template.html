@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      /* Same look as public/og-default.png: ivory background, lockup top left, light headline with one bold phrase,
+         coral rule, short footer line, tinted tile with the official mark on the right. Colours are the tokens in
+         src/styles/tokens.css. */
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        src: url('__FONT__') format('woff2');
+        font-weight: 200 800;
+      }
+      :root {
+        --ivory: #fcf9f4;
+        --teal-950: #00262b;
+        --teal-900: #004349;
+        --teal-50: #e3f6f8;
+        --coral-500: #f36c58;
+        --coral-700: #a43d23;
+        --ink-600: #3f484a;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        background: var(--ivory);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        position: relative;
+        overflow: hidden;
+      }
+      .lockup {
+        position: absolute;
+        left: 80px;
+        top: 62px;
+        height: 68px;
+      }
+      .eyebrow {
+        position: absolute;
+        left: 80px;
+        top: 168px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--coral-700);
+      }
+      h1 {
+        position: absolute;
+        left: 80px;
+        top: 208px;
+        width: 640px;
+        font-size: 64px;
+        line-height: 1.16;
+        font-weight: 300;
+        letter-spacing: -0.01em;
+        color: var(--teal-900);
+      }
+      h1 b {
+        font-weight: 800;
+        color: var(--teal-950);
+      }
+      .rule {
+        position: absolute;
+        left: 80px;
+        top: 496px;
+        width: 96px;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--coral-500);
+      }
+      .footer {
+        position: absolute;
+        left: 80px;
+        top: 528px;
+        font-size: 24px;
+        color: var(--ink-600);
+      }
+      .tile {
+        position: absolute;
+        right: 80px;
+        top: 150px;
+        width: 330px;
+        height: 330px;
+        border-radius: 80px;
+        background: var(--teal-50);
+        display: grid;
+        place-items: center;
+      }
+      .tile img {
+        width: 220px;
+        height: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="lockup" src="__LOCKUP__" alt="" />
+    <p class="eyebrow">__EYEBROW__</p>
+    <h1>__BEFORE__ <b>__BOLD__</b> __AFTER__</h1>
+    <div class="rule"></div>
+    <p class="footer">__FOOTER__</p>
+    <div class="tile"><img src="__MARK__" alt="" /></div>
+  </body>
+</html>

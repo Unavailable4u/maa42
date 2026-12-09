@@ -1,11 +1,12 @@
-import { motion, useReducedMotion } from 'motion/react';
+import type { CSSProperties } from 'react';
 import { CalendarDays, Check, CircleCheck, House, MessageCircle, Sparkles, Users } from 'lucide-react';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
 import type { HeroPhoneContent } from '@/content/en/home';
 import { useI18n } from '@/lib/i18n';
 
 /**
- * 42-day progress ring. The number and text carry the meaning; the arc is a graphic (it "draws" on load).
+ * 42-day progress ring. The number and text carry the meaning; the arc is a graphic (a CSS animation "draws" it on load,
+ * styles/index.css: .draw-ring).
  * Exported for reuse (the tracker page passes a larger `className`, keeping `-rotate-90` so the arc starts at the top).
  */
 export function ProgressRing({
@@ -17,21 +18,19 @@ export function ProgressRing({
   total: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
   return (
     <svg aria-hidden focusable="false" viewBox="0 0 64 64" className={className}>
       <circle cx={32} cy={32} r={26} fill="none" strokeWidth={7} className="stroke-ivory-200" />
-      <motion.circle
+      <circle
         cx={32}
         cy={32}
         r={26}
         fill="none"
         strokeWidth={7}
         strokeLinecap="round"
-        className="stroke-coral-500"
-        initial={reduce ? false : { pathLength: 0 }}
-        animate={{ pathLength: day / total }}
-        transition={{ duration: 1.1, delay: 0.6, ease: 'easeOut' }}
+        pathLength={1}
+        className="draw-ring stroke-coral-500"
+        style={{ '--ring-fill': day / total } as CSSProperties}
       />
     </svg>
   );

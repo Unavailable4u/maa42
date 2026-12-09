@@ -11,7 +11,7 @@ import { allReviewed, pendingReviews } from './src/lib/i18n-gate';
 const appServer = 'http://localhost:3000';
 
 // Marketing site is served from "/". The MedSophia app will live under "/app/" (see PATCH-03).
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ command, mode, isSsrBuild }) => {
   // Translation review gate (PATCH-12). A production build includes Bangla only when every file in
   // src/content/bn/review.ts is signed off. VITE_BN_PREVIEW=true makes a reviewers' build (noindex, labelled draft).
   const reviewed = allReviewed(bnReview);
@@ -31,6 +31,12 @@ export default defineConfig(({ command, mode }) => {
     define: {
       __BN_AVAILABLE__: JSON.stringify(available),
       __BN_REVIEWED__: JSON.stringify(reviewed),
+    },
+    build: {
+      // The prerender script reads the manifest to preload the chunk of the page it writes (scripts/prerender.mjs).
+      manifest: !isSsrBuild,
+      // The server build (src/entry-server.tsx) is only read by the prerender script; public/ files belong to the client build.
+      copyPublicDir: !isSsrBuild,
     },
     server: {
       port: 5173,

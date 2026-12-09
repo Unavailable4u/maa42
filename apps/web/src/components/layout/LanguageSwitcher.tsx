@@ -36,6 +36,7 @@ export function LanguageSwitcher({ tone = 'light', className }: Props) {
             key={l.code}
             href={`${localePath(l.code, pathname)}${search}${hash}`}
             hrefLang={l.code}
+            data-track="lang_switch"
             lang={l.code}
             aria-current={active ? 'true' : undefined}
             aria-label={l.name}

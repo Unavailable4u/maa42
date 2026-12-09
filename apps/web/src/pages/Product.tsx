@@ -5,14 +5,16 @@ import { Card } from '@/components/ui/Card';
 import { Carousel } from '@/components/ui/Carousel';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
 import { useI18n } from '@/lib/i18n';
-import { Seo } from '@/lib/seo';
+import { JsonLd, Seo } from '@/lib/seo';
+import { softwareApplicationSchema } from '@/lib/structured-data';
 
 export default function Product() {
-  const { content, num } = useI18n();
+  const { locale, content, num } = useI18n();
   const { site, sections, product: p } = content;
   return (
     <>
       <Seo {...site.seo.pages['/product']} />
+      <JsonLd data={softwareApplicationSchema(locale, content)} />
       <Hero {...p.hero} />
       <Block id="loop" title={p.loop.title}>
         <div className="grid items-center gap-8 md:grid-cols-2">
