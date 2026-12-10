@@ -43,19 +43,34 @@ const prototype = {
     text: 'The app can send your due date and language to MaterniBot, and shows your week on the app and on MaterniBot, side by side. Set your due date in your profile first.',
   },
 
-  // Source: BotScreen.tsx dashboard. Reading values are left as "—", the app's own empty state, so no health numbers are
-  // shown that could be mistaken for real data.
+  // Source: BotScreen.tsx dashboard (connection banner, "Pregnancy Profile Sync" card, "Live Readings" tiles, "Reminders").
+  // Reading values are left as "—" and the sync card shows the app's own empty states ("No due date set", "Not set yet"), so
+  // no health numbers or dates are shown that could be mistaken for real data. Strings the app itself shows are copied as they
+  // are in the app (English).
   preview: {
     title: 'A look at the dashboard',
     tag: 'Example screen',
     label:
-      'Illustrative example of the MaterniBot dashboard in the Maa42 app: a connected status, four reading tiles with no values yet, and one reminder.',
+      'Illustrative example of the MaterniBot screen in the Maa42 app: a connected status, the profile sync card, four reading tiles with no values yet, and one reminder.',
     name: 'MaterniBot',
     status: 'Connected to your desktop companion',
+    sync: {
+      title: 'Pregnancy Profile Sync',
+      onApp: 'On this app',
+      onBot: 'On MaterniBot',
+      appValue: 'Day 9',
+      noDueDate: 'No due date set',
+      notSet: 'Not set yet',
+      language: 'English',
+      button: 'Sync to Bot',
+    },
+    readingsTitle: 'Live Readings',
+    lastReading: 'Last reading never',
     tiles: ['Heart Rate', 'SpO2', 'Room Temp', 'Humidity'],
     empty: '—',
     caption: 'Values appear here when a MaterniBot prototype is connected.',
     remindersTitle: 'Reminders',
+    add: 'Add',
     reminder: { text: 'Drink some water', kind: 'Water' },
   },
 

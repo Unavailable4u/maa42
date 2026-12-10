@@ -1,4 +1,4 @@
-import { Linkedin } from 'lucide-react';
+import { Linkedin, User } from 'lucide-react';
 import { EarlyAccess } from '@/components/home/Closing';
 import { Awards } from '@/components/home/Gated';
 import { Block, Hero } from '@/components/product/blocks';
@@ -14,8 +14,24 @@ function TeamCard({ member }: { member: TeamMember }) {
   const consented = Boolean(member.consentRef && member.verifiedOn);
   return (
     <Card as="li" tone="ivory">
-      {consented && member.photo && (
-        <img src={member.photo} alt={member.name} className="mb-4 aspect-square w-full rounded-2xl object-cover" />
+      {consented && member.photo ? (
+        <img
+          src={member.photo}
+          alt={member.name}
+          width={800}
+          height={800}
+          loading="lazy"
+          className="mb-4 aspect-square w-full rounded-2xl object-cover"
+        />
+      ) : (
+        // No photo yet (or no recorded consent): a blank, clearly-empty square, never a stock face.
+        <div
+          role="img"
+          aria-label={a.team.photoPending(member.name)}
+          className="mb-4 grid aspect-square w-full place-items-center rounded-2xl bg-ivory-200 text-ink-600"
+        >
+          <User aria-hidden size={48} strokeWidth={1.5} />
+        </div>
       )}
       <h3 className="text-xl font-bold text-teal-900">{member.name}</h3>
       <p className="mt-1 font-semibold text-coral-700">{member.role}</p>

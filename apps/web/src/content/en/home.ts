@@ -39,12 +39,13 @@ export const home = {
       right: { value: 'Pregnancy → Day 42' },
     },
 
-    // Illustrative phone mock, rendered in React (not a screenshot). It mirrors the app's real afterpains example
-    // (apps/medsophia SophiaScreen.tsx) and is labelled "Example screen" so it is never mistaken for real user data.
+    // Illustrative phone mock, rendered in React (not a screenshot). It mirrors the layout of the app's Sophia screen
+    // (apps/medsophia SophiaScreen.tsx, header and tab bar in components/ui/AppChrome.tsx) with an afterpains example, and is
+    // labelled "Example screen" so it is never mistaken for real user data.
     phone: {
       exampleTag: 'Example screen',
       label:
-        'Illustrative example of the Maa42 app. A mother asks Sophia about cramping on day 9 after birth. Sophia explains it is often afterpains, lists three simple comfort steps and says to talk to a doctor if it gets worse. The level shown is routine monitoring, with day 9 of 42 on the recovery ring.',
+        'Illustrative example of the Maa42 app. A mother asks Sophia about cramping on day 9 after birth. Sophia explains it is often afterpains, lists three simple comfort steps and says to talk to a doctor if it gets worse. The level shown is routine monitoring.',
       assistant: { name: 'Sophia', role: 'AI companion' },
       userMessage: 'I’ve had some cramping today. Is this normal on day 9?',
       // CLINICIAN_REVIEW — medical wording pending clinician review (docs/04 §4). No "reviewed by" claim is made.
@@ -56,12 +57,6 @@ export const home = {
       },
       // CLINICIAN_REVIEW — level name from docs/01 §7.1 (Routine monitoring → Talk to your doctor → Seek care now).
       triageLabel: 'Routine monitoring',
-      ring: {
-        title: '42-day recovery',
-        day: 9,
-        total: 42,
-        progress: (day: string, total: string) => `Day ${day} of ${total}`,
-      },
     },
   },
 };

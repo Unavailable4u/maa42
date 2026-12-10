@@ -15,7 +15,7 @@ export const config = {
   appUrl,
   beta,
   social: { linkedin: 'https://www.linkedin.com/company/maa42/' },
-  email: '', // decision D10 — leave empty until confirmed; components must hide empty values
+  email: 'mdemonchawdhury72@gmail.com', // decision D10 — owner-provided public contact; components still hide it if emptied
   ogImage: '/og-default.png', // 1200×630, public/og-default.png
   /**
    * Share images of single pages (1200×630, public/og/, English). Keyed by route path; every other page, and every page in
@@ -32,6 +32,32 @@ export const config = {
     '/faq': '/og/faq.png',
     '/contact': '/og/contact.png',
   } as Readonly<Record<string, string>>,
+
+  /**
+   * The app's own bottom navigation and screen titles, copied from the app repo (apps/medsophia: BottomNav.tsx, Header.tsx).
+   * The app is in English, so these are NOT translated, in Bangla too (docs/translation-review.md). Used by the phone
+   * mock-ups (components/ui/AppChrome.tsx). When the app's tabs change, change this list.
+   * `resources` opens a panel in the app instead of a screen, so it has no title below.
+   */
+  appNav: [
+    { id: 'home', label: 'Home' },
+    { id: 'sophia', label: 'Sophia' },
+    { id: 'tracker', label: 'Tracker' },
+    { id: 'bot', label: 'MaterniBot' },
+    { id: 'resources', label: 'Resources' },
+    { id: 'messages', label: 'Messages' },
+    { id: 'circle', label: 'Care Circle' },
+  ] as const,
+  appTitles: {
+    home: 'Home Dashboard',
+    sophia: 'Sophia AI Chat',
+    tracker: 'Maa42 Tracker',
+    bot: 'MaterniBot',
+    messages: 'Messages',
+    circle: 'Care Circle',
+  } as const,
+  /** Sub-title the app shows under the screen title. Same example mother in every mock-up: day 9 after birth. */
+  appExampleSubtitle: 'Fourth Trimester • Day 9 of 42',
 
   /** Routes (without the language prefix) whose first section is a dark hero: the header is transparent over it. */
   darkHeroPaths: ['/'] as readonly string[],

@@ -6,7 +6,7 @@
 - Full solution: authenticated server endpoint using the Firebase Admin SDK to delete the user's documents, subcollections, social records and Auth account.
 
 ## Other
-- Feedback address or form (D10).
+- Feedback address or form: answered by D10 (PATCH-17). Confirm the mailbox is monitored and fine to publish (it is a personal Gmail address).
 - Emergency number (D5).
 - Remove demo care-team entries already seeded into existing accounts.
 
@@ -37,9 +37,9 @@ Found in the app while checking page claims (not fixed here, the app is out of s
 
 Owner to answer or provide:
 - Founding story (150–250 words) for `content/about.ts` → `story.paragraphs`. The section is absent in production until then.
-- D9: confirm all three people agree to be named; photos and bios need `consentRef` and `verifiedOn` in `content/team.ts`.
+- D9: the team list was replaced by the owner's list (PATCH-17). Confirm all three people agree to be named. Shuaib's photo is live with a `consentRef` that says the owner supplied it; record his own confirmation. Emon and Jannatul show blank placeholders until photos arrive.
 - The official LinkedIn text says "culturally localized guidance". It is quoted word for word, but the app does not show this today.
-- D10: with no safety email, "Report a safety concern" links to LinkedIn. Confirm the page can receive messages, or set `site.email`.
+- D10: answered (PATCH-17): "Report a safety concern" now opens an email to `config.email`.
 - Confirm the FAQ answers marked "⚠️ CONFIRM" in `content/faq.ts` (processors and hosting, deletion, MaterniBot status and readings, pricing, languages).
 - `// CLINICIAN_REVIEW`: the "When to seek care now" list, Sophia's level names and "Why 42 days?". Numeric thresholds are left out.
 - `/safety` links to `/privacy`, which is a stub until PATCH-11.
@@ -56,7 +56,7 @@ Before the forms go live:
 
 Owner to answer:
 - "I am: expecting / a new mother" comes from blueprint §7.10, but it reveals pregnancy status. Keep it, or drop those two choices? (D12, counsel.)
-- Reply time (`contact.details.replyTime`) and public email (D10) are empty, so both are hidden.
+- Reply time (`contact.details.replyTime`) is empty, so it is hidden. The public email (D10) is now set.
 
 Notes:
 - Rate limit: 5 sends per IP per 10 minutes, in memory. Mobile networks often share IP addresses, so watch for real visitors being limited.
@@ -114,6 +114,13 @@ Follow-ups:
 - Per-page share images exist for English only. Bangla pages use `og-default.png` until Bangla is published; then add Bangla versions (`scripts/og/`). Redo an image when its page H1 changes.
 - Search Console / Bing verification (blueprint §11.1) needs a meta tag or DNS record from the owner.
 - `pwa_install_guide_view` is defined in `lib/analytics.ts`, but nothing calls it until the install guide page exists (phase 2).
-- The Organization schema has no address, founding date or e-mail (the e-mail follows decision D10). Add them only from facts the owner confirms.
+- The Organization schema has no address or founding date. It now includes the e-mail (D10, PATCH-17). Add the others only from facts the owner confirms.
 - First-screen blocks no longer fade in on load (needed so prerendered HTML is visible at once). If the owner wants the entrance animation back, it must be CSS-only.
 
+## App visuals, contact and team (PATCH-17)
+- Legal drafts still contain `[Privacy contact email]` and `[Legal contact email]`. Decide with counsel which address serves as the privacy and legal contact before filling them.
+- Photo for Emon Chowdhury is missing. An unlabeled portrait (`IMG_6489.PNG`) was supplied but not matched to a person, so it is not used. Send the name with it.
+- The app repo (`shaikh-dotcom/Maa42`) still has the pre-PATCH-06 problems: a placeholder SOS number (`+18005556224`, "1-800-555-MAA42"), and the wording "Verified by Care Team" and "Clinically verified". The website mock-ups copy the app's layout but not that wording. Merge the PATCH-06 fixes into the app before promoting it.
+- MaterniBot's backend forces English replies (`FORCE_ENGLISH_REPLIES = True` in `llm.py`), while the app's language setting offers English, Bangla and Japanese. Keep the website wording to "a language setting" until replies follow it.
+- Not built, so not claimed on the site: a hands-free Bangla voice assistant, voice-tone distress detection, automatic call/SMS to family or a helpline, GPS location sharing. The MaterniBot backend has a `/voice` endpoint and a red-flag check; there is no device firmware in either repo. Add any of these to the copy only after they exist and the owner confirms.
+- The phone mock-ups use the app's tab names and screen titles from `config.appNav` / `config.appTitles`. Update them when the app's navigation changes.

@@ -35,7 +35,11 @@ export const about: Dictionary['about'] = {
     ],
   },
 
-  team: { title: 'আমাদের দল', linkedinLabel: (name: string) => `${name}-এর LinkedIn প্রোফাইল (নতুন ট্যাবে খুলবে)` },
+  team: {
+    title: 'আমাদের দল',
+    photoPending: (name: string) => `${name}-এর ছবি পরে যোগ করা হবে`,
+    linkedinLabel: (name: string) => `${name}-এর LinkedIn প্রোফাইল (নতুন ট্যাবে খুলবে)`,
+  },
 
   timeline: {
     title: 'সময়রেখা',

@@ -39,13 +39,27 @@ export const maternibot: Dictionary['maternibot'] = {
   preview: {
     title: 'ড্যাশবোর্ডের এক ঝলক',
     tag: 'অনূদিত উদাহরণ',
-    label: 'Maa42 অ্যাপের MaterniBot ড্যাশবোর্ডের উদাহরণচিত্র: সংযুক্ত অবস্থা, মানবিহীন চারটি রিডিং ঘর এবং একটি রিমাইন্ডার।',
+    label:
+      'Maa42 অ্যাপের MaterniBot স্ক্রিনের উদাহরণচিত্র: সংযুক্ত অবস্থা, প্রোফাইল সিঙ্ক কার্ড, মানবিহীন চারটি রিডিং ঘর এবং একটি রিমাইন্ডার।',
     name: 'MaterniBot',
     status: 'আপনার ডেস্কটপ সঙ্গীর সাথে সংযুক্ত',
+    sync: {
+      title: 'গর্ভাবস্থার প্রোফাইল সিঙ্ক',
+      onApp: 'এই অ্যাপে',
+      onBot: 'MaterniBot-এ',
+      appValue: 'দিন ৯',
+      noDueDate: 'প্রসবের তারিখ দেওয়া নেই',
+      notSet: 'এখনও সেট করা হয়নি',
+      language: 'English',
+      button: 'Sync to Bot',
+    },
+    readingsTitle: 'লাইভ রিডিং',
+    lastReading: 'সর্বশেষ রিডিং: এখনও নেই',
     tiles: ['হৃৎস্পন্দন', 'SpO2', 'ঘরের তাপ', 'আর্দ্রতা'],
     empty: '—',
     caption: 'MaterniBot প্রোটোটাইপ যুক্ত থাকলে এখানে মান দেখা যায়।',
     remindersTitle: 'রিমাইন্ডার',
+    add: 'Add',
     reminder: { text: 'একটু পানি পান করুন', kind: 'পানি' },
   },
 

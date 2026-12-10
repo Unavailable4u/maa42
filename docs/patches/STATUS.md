@@ -21,6 +21,7 @@ Update this file in every patch PR. Statuses: `todo` · `in-progress` · `review
 | [14](PATCH-14-a11y-qa.md) | Accessibility, responsive & end-to-end QA | M | PATCH-10, PATCH-11 | `todo` | |
 | [15](PATCH-15-deploy-launch.md) | Deploy & launch | M | all | `todo` | |
 | [16](PATCH-16-website-only.md) | Website only: the app lives in its own repo | M | PATCH-10 | `review` | `patch/16-website-only` |
+| [17](PATCH-17-app-visuals-contact-team.md) | Phone mock-ups match the real app; public email; team list | M | PATCH-16 | `review` | `patch/17-app-visuals-and-contact` |
 
 ## Suggested order
 `00 → 01 → 02 → 03 → 06 → 04 → 05 → 07 → 08 → 09 → 10 → 11 → 12 (optional for v1) → 13 → 14 → 15`

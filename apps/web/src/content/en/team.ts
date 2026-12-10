@@ -13,10 +13,20 @@ export type TeamMember = {
   verifiedOn?: string;
 };
 
-const source = 'Maa42 LinkedIn page, as recorded in docs/05-decisions.md D9';
+const source = 'Team list supplied by the project owner on 2026-12-10 (replaces the LinkedIn-based list in docs/05-decisions.md D9)';
 
 export const team: TeamMember[] = [
-  { name: 'Emon Chowdhury', role: 'Co-Founder & CEO', source },
-  { name: 'Rafia Antara', role: 'Co-Founder', source },
-  { name: 'Arib Labib', role: 'Engineering', source },
+  // No photo yet: the card shows a blank placeholder until one is added (with consentRef + verifiedOn).
+  { name: 'Emon Chowdhury', role: 'Co-Founder & Chief Executive Officer', source },
+  // No photo yet: blank placeholder, as requested. Add `photo`, `consentRef` and `verifiedOn` when the real image arrives.
+  { name: 'Jannatul Ferdous', role: 'Co-Founder & Chief Technology Officer', source },
+  {
+    name: 'S.M. Shuaib Islam Sayad',
+    role: 'Co-Founder & Lead Hardware Engineer',
+    source,
+    photo: '/team/shuaib-islam.webp',
+    consentRef:
+      'Photo and name supplied by the project owner for the About page, 2026-12-10. The person\'s own confirmation still to be recorded.',
+    verifiedOn: '2026-12-10',
+  },
 ];

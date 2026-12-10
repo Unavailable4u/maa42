@@ -1,6 +1,20 @@
-import { Bell, ClipboardList, Cpu, Droplets, HeartPulse, Languages, Thermometer, Wind } from 'lucide-react';
+import {
+  Bell,
+  ClipboardList,
+  Cpu,
+  Droplets,
+  HeartPulse,
+  Languages,
+  Plus,
+  RefreshCw,
+  Thermometer,
+  Trash2,
+  Wifi,
+  Wind,
+} from 'lucide-react';
 import { EarlyAccess, Faq } from '@/components/home/Closing';
 import { Block, Hero } from '@/components/product/blocks';
+import { AppScreen } from '@/components/ui/AppChrome';
 import { Card } from '@/components/ui/Card';
 import { IconChip } from '@/components/ui/IconChip';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
@@ -37,36 +51,104 @@ export default function MaterniBot() {
 
       <Block id="preview" title={preview.title}>
         <figure>
-          <PhoneFrame label={preview.label} className="w-64">
-            <div className="space-y-3 px-3 text-xs">
-              <div className="rounded-2xl bg-teal-50 p-3">
-                <p className="flex items-center gap-1.5 text-sm font-bold text-teal-900">
-                  <Cpu size={16} strokeWidth={1.75} aria-hidden />
-                  {preview.name}
+          <PhoneFrame label={preview.label} className="w-72">
+            <AppScreen tab="bot" className="space-y-3 text-xs">
+              {/* connection banner (app: teal-800 panel, Cpu tile, Wi-Fi icon, refresh button) */}
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-teal-900/20 bg-teal-800 p-3 text-teal-300">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-teal-300/15">
+                    <Cpu size={18} strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="flex items-center gap-1 text-sm font-bold">
+                      {preview.name}
+                      <Wifi size={12} strokeWidth={1.75} aria-hidden />
+                    </p>
+                    <p className="opacity-80">{preview.status}</p>
+                  </div>
+                </div>
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-ivory-50/60 text-teal-900">
+                  <RefreshCw size={12} strokeWidth={1.75} aria-hidden />
+                </span>
+              </div>
+
+              {/* profile sync card (app: "Pregnancy Profile Sync", two columns, language select, Sync to Bot) */}
+              <div className="rounded-2xl border border-ivory-200 bg-ivory-100 p-3">
+                <p className="mb-2 flex items-center gap-1.5 font-bold">
+                  <Languages size={14} strokeWidth={1.75} aria-hidden className="text-teal-900" />
+                  {preview.sync.title}
                 </p>
-                <p className="mt-1 text-ink-600">{preview.status}</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-xl border border-ivory-200 bg-ivory-50 p-2">
+                    <p className="text-[9px] font-semibold uppercase tracking-wide text-ink-600">{preview.sync.onApp}</p>
+                    <p className="text-sm font-bold">{preview.sync.appValue}</p>
+                    <p className="text-[10px] text-ink-600">{preview.sync.noDueDate}</p>
+                  </div>
+                  <div className="rounded-xl border border-ivory-200 bg-ivory-50 p-2">
+                    <p className="text-[9px] font-semibold uppercase tracking-wide text-ink-600">{preview.sync.onBot}</p>
+                    <p className="text-[10px] text-ink-600">{preview.sync.notSet}</p>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="flex-1 rounded-full border border-ivory-200 bg-ivory-50 px-3 py-1.5 text-[10px] font-medium">
+                    {preview.sync.language}
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1 rounded-full bg-teal-900 px-3 py-1.5 text-[10px] font-semibold text-white">
+                    <RefreshCw size={10} strokeWidth={1.75} aria-hidden />
+                    {preview.sync.button}
+                  </span>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                {preview.tiles.map((tile, i) => {
-                  const Icon = tileIcons[i];
-                  return (
-                    <div
-                      key={tile}
-                      className="grid justify-items-center gap-1 rounded-2xl bg-white p-3 ring-1 ring-line"
-                    >
-                      <Icon size={18} strokeWidth={1.75} aria-hidden className="text-teal-600" />
-                      <p className="text-sm font-bold text-teal-900">{preview.empty}</p>
-                      <p className="text-ink-600">{tile}</p>
-                    </div>
-                  );
-                })}
+
+              {/* live readings: values stay "—", the app's own empty state */}
+              <div>
+                <div className="mb-2 flex items-center justify-between">
+                  <p className="font-bold text-teal-900">{preview.readingsTitle}</p>
+                  <p className="text-[10px] text-ink-600">{preview.lastReading}</p>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {preview.tiles.map((tile, i) => {
+                    const Icon = tileIcons[i];
+                    return (
+                      <div
+                        key={tile}
+                        className="grid justify-items-center gap-1 rounded-2xl border border-ivory-200 bg-ivory-100 p-2"
+                      >
+                        <span className="grid size-7 place-items-center rounded-full bg-coral-400/40 text-coral-700">
+                          <Icon size={14} strokeWidth={1.75} aria-hidden />
+                        </span>
+                        <p className="text-sm font-bold">{preview.empty}</p>
+                        <p className="text-[10px] font-medium text-ink-600">{tile}</p>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              <p className="font-bold text-teal-900">{preview.remindersTitle}</p>
-              <div className="rounded-2xl bg-white p-3 ring-1 ring-line">
-                <p className="font-semibold text-teal-900">{preview.reminder.text}</p>
-                <p className="text-ink-600">{preview.reminder.kind}</p>
+
+              {/* reminders (app: bell tile, name, category, remove) */}
+              <div>
+                <div className="mb-2 flex items-center justify-between">
+                  <p className="flex items-center gap-1.5 font-bold text-teal-900">
+                    <Bell size={12} strokeWidth={1.75} aria-hidden />
+                    {preview.remindersTitle}
+                  </p>
+                  <p className="flex items-center gap-0.5 font-semibold text-teal-900">
+                    <Plus size={12} strokeWidth={1.75} aria-hidden />
+                    {preview.add}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 rounded-2xl border border-ivory-200 bg-ivory-100 p-2">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-teal-800 text-teal-300">
+                    <Bell size={14} strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold">{preview.reminder.text}</p>
+                    <p className="truncate text-[10px] text-ink-600">{preview.reminder.kind}</p>
+                  </div>
+                  <Trash2 size={14} strokeWidth={1.75} aria-hidden className="shrink-0 text-ink-600" />
+                </div>
               </div>
-            </div>
+            </AppScreen>
           </PhoneFrame>
           <figcaption className="mt-3 text-center text-sm text-ink-600">{preview.tag}</figcaption>
         </figure>

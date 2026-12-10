@@ -1,12 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Block, Hero, List } from '@/components/product/blocks';
 import { EarlyAccess } from '@/components/home/Closing';
+import { AppScreen, type AppScreenId } from '@/components/ui/AppChrome';
 import { Card } from '@/components/ui/Card';
 import { Carousel } from '@/components/ui/Carousel';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
 import { useI18n } from '@/lib/i18n';
 import { JsonLd, Seo } from '@/lib/seo';
 import { softwareApplicationSchema } from '@/lib/structured-data';
+
+// Which app screen each `tour.screens` entry shows (same order as content/*/product.ts). Presentation, not copy.
+const tourTabs: readonly AppScreenId[] = ['home', 'sophia', 'tracker', 'circle', 'messages', 'bot'];
 
 export default function Product() {
   const { locale, content, num } = useI18n();
@@ -79,17 +83,16 @@ export default function Product() {
       </Block>
       <Block id="tour" title={p.tour.title}>
         <Carousel label={p.tour.title}>
-          {p.tour.screens.map((s) => (
+          {p.tour.screens.map((s, i) => (
             <figure key={s.name}>
-              <PhoneFrame className="w-56">
-                <div className="space-y-3 p-3 text-sm">
-                  <p className="font-bold text-teal-900">{s.name}</p>
+              <PhoneFrame className="w-72">
+                <AppScreen tab={tourTabs[i] ?? 'home'} className="space-y-3 text-sm">
                   {s.lines.map((l) => (
-                    <p key={l} className="rounded-2xl bg-white p-3 ring-1 ring-line">
+                    <p key={l} className="rounded-2xl border border-ivory-200 bg-ivory-100 p-3">
                       {l}
                     </p>
                   ))}
-                </div>
+                </AppScreen>
               </PhoneFrame>
               <figcaption className="mt-3 text-center text-sm text-ink-600">{`${p.tour.tag}: ${s.name}`}</figcaption>
             </figure>

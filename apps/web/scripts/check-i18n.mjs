@@ -18,7 +18,7 @@ const problems = [];
 const fail = (path, message) => problems.push(`${path}: ${message}`);
 
 /** String fields that are not copy and must be identical in both languages. */
-const SAME = new Set(['to', 'id', 'type', 'autoComplete', 'href', 'photo', 'linkedin']);
+const SAME = new Set(['to', 'id', 'type', 'autoComplete', 'href', 'photo', 'linkedin', 'consentRef']);
 // Names that are data only in one place: a form choice's value and a legal history version.
 const DATA_PATH = /(\.options\[\d+\]\.value|\.history\[\d+\]\.version)$/;
 const placeholders = (text) => (text.match(/\[[^\]]+\]/g) ?? []).length;
@@ -50,8 +50,10 @@ function compare(en, bn, path, key, parent) {
   }
   if (en.trim() && !bn.trim()) fail(path, 'empty in Bangla');
   if (placeholders(en) !== placeholders(bn)) fail(path, 'different number of [placeholders]');
-  // Two or more English words left exactly as they were. Names of people, products and companies are allowed.
-  const names = /^(Maa42.*|Emon Chowdhury|Rafia Antara|Arib Labib|Care Circle|Google \(Firebase.*|Google Fonts)$/;
+  // Two or more English words left exactly as they were. Names of people, products and companies are allowed,
+  // and so are names of the app's own screens and buttons (the app is in English: docs/translation-review.md).
+  const names =
+    /^(Maa42.*|Emon Chowdhury|Jannatul Ferdous|S\.M\. Shuaib Islam Sayad|Care Circle|Sync to Bot|Google \(Firebase.*|Google Fonts)$/;
   if (en === bn && /[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(en) && !names.test(en) && key !== 'source') {
     fail(path, `not translated: "${en}"`);
   }

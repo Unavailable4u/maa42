@@ -46,7 +46,11 @@ export const about = {
     ],
   },
 
-  team: { title: 'The team', linkedinLabel: (name: string) => `LinkedIn profile of ${name} (opens in a new tab)` },
+  team: {
+    title: 'The team',
+    photoPending: (name: string) => `Photo of ${name} to be added`,
+    linkedinLabel: (name: string) => `LinkedIn profile of ${name} (opens in a new tab)`,
+  },
 
   // Verified dates only. Add a milestone only with a date that can be proven.
   timeline: {
