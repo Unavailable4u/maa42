@@ -37,7 +37,7 @@ Found in the app while checking page claims (not fixed here, the app is out of s
 
 Owner to answer or provide:
 - Founding story (150–250 words) for `content/about.ts` → `story.paragraphs`. The section is absent in production until then.
-- D9: the team list was replaced by the owner's list (PATCH-17). Confirm all three people agree to be named. Shuaib's photo is live with a `consentRef` that says the owner supplied it; record his own confirmation. Emon and Jannatul show blank placeholders until photos arrive.
+- D9: the team list was replaced by the owner's list (PATCH-17). Shuaib supplied his own photo. Emon's photo was supplied by Shuaib: record Emon's own confirmation. Jannatul shows a blank placeholder until her photo arrives, and her consent is still to be recorded.
 - The official LinkedIn text says "culturally localized guidance". It is quoted word for word, but the app does not show this today.
 - D10: answered (PATCH-17): "Report a safety concern" now opens an email to `config.email`.
 - Confirm the FAQ answers marked "⚠️ CONFIRM" in `content/faq.ts` (processors and hosting, deletion, MaterniBot status and readings, pricing, languages).
@@ -119,7 +119,6 @@ Follow-ups:
 
 ## App visuals, contact and team (PATCH-17)
 - Legal drafts still contain `[Privacy contact email]` and `[Legal contact email]`. Decide with counsel which address serves as the privacy and legal contact before filling them.
-- Photo for Emon Chowdhury is missing. An unlabeled portrait (`IMG_6489.PNG`) was supplied but not matched to a person, so it is not used. Send the name with it.
 - The app repo (`shaikh-dotcom/Maa42`) still has the pre-PATCH-06 problems: a placeholder SOS number (`+18005556224`, "1-800-555-MAA42"), and the wording "Verified by Care Team" and "Clinically verified". The website mock-ups copy the app's layout but not that wording. Merge the PATCH-06 fixes into the app before promoting it.
 - MaterniBot's backend forces English replies (`FORCE_ENGLISH_REPLIES = True` in `llm.py`), while the app's language setting offers English, Bangla and Japanese. Keep the website wording to "a language setting" until replies follow it.
 - Not built, so not claimed on the site: a hands-free Bangla voice assistant, voice-tone distress detection, automatic call/SMS to family or a helpline, GPS location sharing. The MaterniBot backend has a `/voice` endpoint and a red-flag check; there is no device firmware in either repo. Add any of these to the copy only after they exist and the owner confirms.
