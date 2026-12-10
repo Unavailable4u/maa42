@@ -7,8 +7,9 @@ import { Logo } from '@/components/ui/Logo';
 import { useI18n } from '@/lib/i18n';
 import { EmergencyStrip } from './EmergencyStrip';
 
+// min-w-11: short labels such as "FAQ" would otherwise be narrower than a 44px tap target.
 const linkClass =
-  'inline-flex min-h-11 items-center text-teal-200 underline-offset-4 transition-colors hover:text-white hover:underline';
+  'inline-flex min-h-11 min-w-11 items-center text-teal-200 underline-offset-4 transition-colors hover:text-white hover:underline';
 
 type Item = { label: string; to: string };
 type ConnectItem = { key: string; label: string; href: string; icon: LucideIcon; external: boolean };
@@ -48,23 +49,24 @@ export function Footer({ ref }: { ref?: Ref<HTMLElement> }) {
   return (
     <footer ref={ref} className="mt-24 rounded-t-hero bg-teal-950 text-teal-200">
       <Container className="pb-10 pt-16">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_3fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1.5fr_3fr]">
           <div>
             <Link to="/" aria-label={ui.homeLink} className="inline-flex min-h-11 items-center">
               <Logo variant="light" />
             </Link>
             <p className="mt-4 max-w-xs text-lead text-teal-200">{site.tagline}</p>
             {site.address && <p className="mt-3 text-teal-300">{site.address}</p>}
+            {/* An e-mail address has no break points: the grid track is minmax(0,1fr) and the text may wrap anywhere, or at 320px (WCAG 1.4.10) it pushes the whole page sideways. */}
             {connect.length > 0 && (
               <ul className="mt-4">
                 {connect.map(({ key, label, href, icon: Icon, external }) => (
                   <li key={key}>
                     <a
                       href={href}
-                      className={`${linkClass} gap-2`}
+                      className={`${linkClass} gap-2 [overflow-wrap:anywhere]`}
                       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : null)}
                     >
-                      <Icon size={18} strokeWidth={1.75} aria-hidden />
+                      <Icon size={18} strokeWidth={1.75} aria-hidden className="shrink-0" />
                       {label}
                       {external && <span className="sr-only"> {ui.newTab}</span>}
                     </a>

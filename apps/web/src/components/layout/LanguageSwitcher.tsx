@@ -24,7 +24,7 @@ export function LanguageSwitcher({ tone = 'light', className }: Props) {
       role="group"
       aria-label={content.ui.language}
       className={cx(
-        'inline-flex items-center rounded-full border p-1',
+        'inline-flex items-center rounded-full border p-0.5',
         dark ? 'border-teal-300' : 'border-teal-600',
         className,
       )}
@@ -39,9 +39,11 @@ export function LanguageSwitcher({ tone = 'light', className }: Props) {
             data-track="lang_switch"
             lang={l.code}
             aria-current={active ? 'true' : undefined}
-            aria-label={l.name}
+            // WCAG 2.5.3 (Label in Name): the accessible name must start with the visible text. "EN" alone is read as letters,
+            // and a name of just "English" does not contain it, so speech control ("click EN") would miss the link.
+            aria-label={l.label === l.name ? undefined : `${l.label} (${l.name})`}
             className={cx(
-              'inline-flex min-h-9 min-w-11 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors',
+              'inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors',
               active
                 ? dark
                   ? 'bg-white text-teal-950'

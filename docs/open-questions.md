@@ -123,3 +123,21 @@ Follow-ups:
 - MaterniBot's backend forces English replies (`FORCE_ENGLISH_REPLIES = True` in `llm.py`), while the app's language setting offers English, Bangla and Japanese. Keep the website wording to "a language setting" until replies follow it.
 - Not built, so not claimed on the site: a hands-free Bangla voice assistant, voice-tone distress detection, automatic call/SMS to family or a helpline, GPS location sharing. The MaterniBot backend has a `/voice` endpoint and a red-flag check; there is no device firmware in either repo. Add any of these to the copy only after they exist and the owner confirms.
 - The phone mock-ups use the app's tab names and screen titles from `config.appNav` / `config.appTitles`. Update them when the app's navigation changes.
+
+## Accessibility & QA (PATCH-14)
+Full results and limits: `docs/qa-report.md`.
+
+Owner to do before launch:
+- Have a person use the site with **VoiceOver (iPhone) and TalkBack (Android)**, and test **Safari and Firefox**. The suite only runs Chromium and reads the accessibility tree; it cannot tell how the page sounds. Do the same on the Bangla build once it is reviewed.
+- Read the copy against the claims checklist (`docs/04` §6). The test only blocks known-bad wording; "can we prove it?" needs a person.
+- Watch the first CI run: the suite passes locally but has not run on GitHub's runners yet.
+
+Owner to answer:
+- "Open the app · Beta" opens another domain in the same tab. Keep it, or open a new tab / say so in the link text?
+- On wide screens the carousel's arrows show but are both disabled (everything fits). Hide them then? (Needs care so phones do not jump.)
+- Should `npm run test:e2e` be part of the Definition of done for every patch that touches UI? `AGENTS.md` now says so for pages, layout and styles.
+
+Follow-ups:
+- `docs/04` §3 lists `partners.ts`, which does not exist. Add it (with the gated fields) when partners exist, then add it to `e2e/claims.spec.ts`.
+- If Bangla goes live, add `VITE_BN_PREVIEW=true` e2e to CI, or run the main suite against a build that includes Bangla.
+- Non-text contrast (icons, field borders) is only checked where axe checks it.

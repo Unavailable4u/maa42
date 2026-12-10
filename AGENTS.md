@@ -30,9 +30,9 @@ Never add yourself as author or co author. always keep the actual author as Unav
 
 ## Commands
 ```
-npm run dev | dev:web | dev:server | build | lint | test
+npm run dev | dev:web | dev:server | build | lint | test | test:e2e
 ```
-A patch is not done unless `npm run lint`, `npm test` and `npm run build` all pass.
+A patch is not done unless `npm run lint`, `npm test` and `npm run build` all pass. If the patch changes pages, layout or styles, also run `npm run test:e2e` (after the build): it checks accessibility, responsive layout and the claims wording.
 
 ## Git workflow
 One patch = one branch (`patch/NN-slug`) = one PR. Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`). Update `docs/patches/STATUS.md` in the same PR.

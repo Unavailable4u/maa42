@@ -6,9 +6,9 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-ssr', 'dist-server', 'node_modules'] },
+  { ignores: ['dist', 'dist-ssr', 'dist-server', 'node_modules', 'playwright-report', 'test-results'] },
   {
-    files: ['scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'e2e/**/*.mjs'],
     extends: [js.configs.recommended],
   },
   {
@@ -31,7 +31,7 @@ export default tseslint.config(
   },
   {
     // Config files and scripts run in Node, not the browser.
-    files: ['*.config.{js,ts}', 'scripts/**/*.mjs', 'server/**/*.ts'],
+    files: ['*.config.{js,ts}', 'scripts/**/*.mjs', 'e2e/**/*.mjs', 'server/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
 );

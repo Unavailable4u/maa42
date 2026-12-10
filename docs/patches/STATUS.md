@@ -18,7 +18,7 @@ Update this file in every patch PR. Statuses: `todo` · `in-progress` · `review
 | [11](PATCH-11-legal-pages.md) | Privacy, Terms & Medical Disclaimer | S | PATCH-02 | `review` | `patch/11-legal-pages` |
 | [12](PATCH-12-i18n-bangla.md) | Internationalisation (English + বাংলা) | M | PATCH-09 | `review` | `patch/12-i18n-bangla` |
 | [13](PATCH-13-seo-analytics-prerender.md) | SEO, prerendering, analytics & performance | M | PATCH-09 | `review` | `patch/13-seo-analytics-prerender` |
-| [14](PATCH-14-a11y-qa.md) | Accessibility, responsive & end-to-end QA | M | PATCH-10, PATCH-11 | `todo` | |
+| [14](PATCH-14-a11y-qa.md) | Accessibility, responsive & end-to-end QA | M | PATCH-10, PATCH-11 | `review` | `patch/14-a11y-qa` |
 | [15](PATCH-15-deploy-launch.md) | Deploy & launch | M | all | `todo` | |
 | [16](PATCH-16-website-only.md) | Website only: the app lives in its own repo | M | PATCH-10 | `review` | `patch/16-website-only` |
 | [17](PATCH-17-app-visuals-contact-team.md) | Phone mock-ups match the real app; public email; team list | M | PATCH-16 | `review` | `patch/17-app-visuals-and-contact` |

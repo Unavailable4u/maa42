@@ -4,6 +4,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* WCAG 2.2 SC 2.4.11 (Focus Not Obscured): the header is fixed, and below the lg breakpoint so is the bottom
+       "Open the app" bar (components/layout/MobileCtaBar.tsx). Without this, Shift+Tab and in-page links can leave the
+       focused element underneath them. 5.5rem = 88px = SCROLL_OFFSET in Layout.tsx (the header is 64-80px tall). */
+    scroll-padding-top: 5.5rem;
+  }
+  @media (max-width: 63.999rem) {
+    html {
+      /* The bar is about 77px tall, plus the device's bottom inset. */
+      scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    }
   }
   body {
     @apply bg-ivory-50 text-ink-900 font-sans text-body antialiased;

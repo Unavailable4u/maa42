@@ -63,7 +63,9 @@ export function Carousel({
     'grid size-12 place-items-center rounded-full border border-teal-600 text-teal-900 transition-colors hover:bg-teal-50 aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-transparent';
 
   return (
-    <section aria-roledescription="carousel" aria-label={label} className={className}>
+    // A named group, not a <section>: a <section> with a name is a "region" landmark, and here it would repeat the name of
+    // the section that holds the carousel (landmarks must have unique names). ARIA APG allows either role for a carousel.
+    <div role="group" aria-roledescription="carousel" aria-label={label} className={className}>
       <div
         ref={track}
         // The scroll container itself must be keyboard-focusable (WCAG 2.1.1) so ←/→ can scroll it.
@@ -106,6 +108,6 @@ export function Carousel({
           <ChevronRight size={22} strokeWidth={1.75} aria-hidden />
         </button>
       </div>
-    </section>
+    </div>
   );
 }

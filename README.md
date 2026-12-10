@@ -34,6 +34,7 @@ npm run dev:server # forms server only → :3000 (prints each lead to the consol
 npm run build      # website + prerendered HTML, sitemap.xml, robots.txt → then the server bundle
 npm start          # serves the built site and /api/* on :3000 (run npm run build first)
 npm test           # forms server tests
+npm run test:e2e   # Playwright + axe against the built site (npm run build first; npx playwright install chromium once)
 npm run lint       # type-checks + ESLint (incl. jsx-a11y & react-hooks) + translation check
 npm run format     # Prettier (config: .prettierrc; docs/ and brand/ are ignored)
 ```
@@ -46,9 +47,17 @@ In production, set `LEADS_WEBHOOK_URL`, or the contact and early-access forms re
 `render.yaml` describes one Render web service: build `npm ci && npm run build`, start `npm start`, health check `/api/health`.
 Set `LEADS_WEBHOOK_URL` (and `VITE_SITE_URL` once the domain is known) in the Render dashboard. The app is deployed from its own repo.
 
+### End-to-end and accessibility tests
+
+`npm run test:e2e` (after `npm run build`) starts the real server and runs `apps/web/e2e/` in Chromium on a desktop and a 360 px phone profile:
+all routes, navigation, forms (through `/api/leads` into a stub webhook), keyboard, axe-core on every route and state, layout at 320–1280 px,
+a throttled low-end profile, and an automated claims check. Results and what is **not** covered: `docs/qa-report.md`.
+Bangla is left out of production builds, so check it with `VITE_BN_PREVIEW=true npm run build && npm run test:e2e`.
+The suite uses ports 3100 and 3199 (`E2E_PORT`, `E2E_WEBHOOK_PORT` change them).
+
 ### CI
 
-`.github/workflows/ci.yml` runs on every pull request (and pushes to `main`) with Node 20: `npm ci` → `npm run lint` → `npm test` → `npm run build`.
+`.github/workflows/ci.yml` runs on every pull request (and pushes to `main`) with Node 20: `npm ci` → `npm run lint` → `npm test` → `npm run build` → `npm run test:e2e` (a failing run uploads the Playwright report).
 PRs use `.github/pull_request_template.md`, which embeds the Definition of done from `AGENTS.md`.
 
 ## How to work (patch by patch)

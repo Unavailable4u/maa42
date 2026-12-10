@@ -39,8 +39,9 @@ export function ProductTabs({ title, bold, tabsLabel, cta, example, tabs }: Sect
         tabs={tabs.map((t) => ({
           id: t.id,
           label: t.label,
+          // minmax(0,1fr): an auto track would grow to the phone mock (17.5rem + padding) and push the page sideways at 320px.
           panel: (
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
               <Card padding="lg" className="flex flex-col items-start gap-5">
                 <h3 className="text-2xl font-bold text-teal-900">{t.label}</h3>
                 <p className="text-ink-600">{t.text}</p>

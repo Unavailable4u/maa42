@@ -95,9 +95,13 @@ export function Layout() {
 
       {/* Never reaches production by default: unreviewed Bangla is only in development and preview builds. */}
       {locale === 'bn' && !__BN_REVIEWED__ && (
-        <p className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-triage-mid px-2 text-center text-[0.6875rem] font-semibold leading-4 text-triage-mid-text lg:inset-x-auto lg:bottom-3 lg:left-3 lg:top-auto lg:rounded-full lg:border-2 lg:border-triage-mid-accent lg:px-3 lg:py-1 lg:text-xs">
+        // An <aside>, so the notice is inside a landmark like the rest of the page (axe "region").
+        <aside
+          aria-label={content.ui.unreviewedTranslation}
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-triage-mid px-2 text-center text-[0.6875rem] font-semibold leading-4 text-triage-mid-text lg:inset-x-auto lg:bottom-3 lg:left-3 lg:top-auto lg:rounded-full lg:border-2 lg:border-triage-mid-accent lg:px-3 lg:py-1 lg:text-xs"
+        >
           {content.ui.unreviewedTranslation}
-        </p>
+        </aside>
       )}
     </div>
   );

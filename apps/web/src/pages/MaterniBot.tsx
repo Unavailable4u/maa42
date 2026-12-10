@@ -64,7 +64,8 @@ export default function MaterniBot() {
                       {preview.name}
                       <Wifi size={12} strokeWidth={1.75} aria-hidden />
                     </p>
-                    <p className="opacity-80">{preview.status}</p>
+                    {/* teal-200 (6.0:1 on teal-800), not teal-300 at opacity-80, which blends down to 3.5:1 (WCAG 1.4.3) */}
+                    <p className="text-teal-200">{preview.status}</p>
                   </div>
                 </div>
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-ivory-50/60 text-teal-900">

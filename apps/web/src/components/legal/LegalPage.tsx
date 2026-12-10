@@ -9,7 +9,8 @@ import { useI18n } from '@/lib/i18n';
 import { Seo, type SeoProps } from '@/lib/seo';
 
 const PLACEHOLDER = /(\[[^\]]+\])/;
-const linkClass = 'inline-flex min-h-11 items-center font-semibold text-teal-600 underline underline-offset-4';
+// min-w-11: a one-word contents entry ("Age") would otherwise be narrower than a 44px tap target.
+const linkClass = 'inline-flex min-h-11 min-w-11 items-center font-semibold text-teal-600 underline underline-offset-4';
 
 /** Highlights [placeholders]. The brackets and dashed border carry the meaning without colour. */
 function Text({ children }: { children: string }) {
